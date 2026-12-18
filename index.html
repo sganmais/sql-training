@@ -139,6 +139,16 @@ details summary{cursor:pointer;color:var(--accent)}
 .cm-info .bsp{font-family:var(--mono);font-size:.9rem;background:#f4f4f1;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0;white-space:pre-wrap}
 .cm-info ul{margin:6px 0;padding-left:20px}
 
+.merkekasten{margin:10px 0;border:1px solid #e6cf6b;background:#fffbe6;border-radius:8px;padding:0 12px}
+.merkekasten summary{cursor:pointer;font-weight:700;padding:8px 0;color:#5c4a00}
+.merkekasten[open] summary{border-bottom:1px solid #f0e2a0;margin-bottom:6px}
+.merkekasten ul{margin:6px 0 8px;padding-left:20px}
+.merkekasten li{margin:3px 0}
+.merkekasten pre{margin:6px 0 10px}
+.klasse{margin:6px 0 10px;padding:7px 10px;border-radius:6px;background:#f4f6f9;border:1px dashed #b9c3d1;font-size:.88rem}
+.klasse div+div{margin-top:3px}
+.erk-schritte{margin:6px 0 10px;padding-left:22px}
+.erk-schritte li{margin:5px 0}
 .merke{margin-top:8px;padding:6px 10px;background:#fff;border-left:4px solid var(--ok);color:var(--ink);border-radius:4px}
 .subnav{display:flex;gap:6px;flex-wrap:wrap}
 table.klick caption{caption-side:top;text-align:left;font-weight:700;font-size:1.05rem;padding:4px 8px;border-radius:4px;display:table-caption}
@@ -262,7 +272,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
       <div class="zus" id="zus"></div>
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
-        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. In jeder Stufe gibt es <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Am Ende wird aus dem Entwurf ein CREATE TABLE.</li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
@@ -1434,6 +1444,259 @@ const JAVA = [
 
 </script>
 
+<script>
+/* =====================================================================
+   Erkunden-Aufgaben (nach Brinda) und Merke-Kästen (Fachwissen)
+   Ergänzt am 18.12.2026.
+
+   Aufgabenklassen nach Torsten Brinda: Eine Aufgabe besteht aus einem
+   Aufgabengerüst (Gegeben → Gesucht) und einem Beispielkontext (hier die
+   Buchhandlung). Aufgaben mit gleichem Gerüst bilden eine Aufgabenklasse.
+   Die Klassen unten sind auf SQL übertragen (eigene Übertragung, Brinda
+   hat die Klassen für objektorientiertes Modellieren beschrieben).
+
+   Erkunden-Aufgaben folgen dem Muster von Brindas Explorationsmodulen
+   und den „Einstieg“-Seiten auf inf-schule.de:
+     Schritt 1 Erkunden: lauffähige Abfrage ausführen, gezielt eine Sache
+               ändern, Wirkung beobachten.
+     Schritt 2 Beschreiben: Aussagen über die Wirkung beurteilen.
+     Schritt 3 Übertragen: eine neue Frage selbst mit SQL beantworten.
+   Danach folgt der Merke-Kasten der Stufe (wie „Fachkonzept“ auf inf-schule).
+   Neue Aufgaben HINTEN anhängen (Fortschritt wird per Index gespeichert).
+   ===================================================================== */
+
+/* Aufgabenklasse je Aufgabentyp der SQL-Stufen */
+const TYPKLASSE = {
+  erkunden:  {k:"Abfrage erkunden", g:"eine lauffähige Abfrage", s:"eine Regel, was ein Teil der Abfrage bewirkt"},
+  bau:       {k:"Abfrage konstruieren", g:"eine Frage in Worten und Bausteine", s:"die passende Abfrage"},
+  vor:       {k:"Abfrage analysieren", g:"eine Abfrage und die Tabellen", s:"das Ergebnis, ohne die Abfrage auszuführen"},
+  fehler:    {k:"Abfrage korrigieren", g:"eine fehlerhafte Abfrage und ihr Ziel", s:"Fehlerstelle, Erklärung und Korrektur"},
+  beurteilen:{k:"Abfragen bewerten", g:"mehrere Lösungsvorschläge", s:"ein begründetes Urteil"},
+  psv:       {k:"Abfrage strukturieren", g:"eine Abfrage", s:"Projektion, Selektion und Verbund darin"}
+};
+
+const ERKUNDEN = [
+ {stufe:1, topic:"WHERE, SELECT und ORDER BY",
+  klasse:"Abfrage erkunden",
+  gegeben:"eine lauffähige Abfrage auf der Tabelle Buch",
+  gesucht:"Regeln, was SELECT, WHERE und ORDER BY jeweils bewirken",
+  kompetenz:"Ich kann beschreiben, welcher Teil einer Abfrage Zeilen auswählt, welcher Spalten auswählt und welcher sortiert.",
+  sql:"SELECT Titel, Preis\nFROM Buch\nWHERE Preis < 13.5\nORDER BY Preis",
+  schritte:[
+   {t:"Führe die Abfrage aus. Wie viele Zeilen hat das Ergebnis?"},
+   {t:"Ändere < in <=. Welche Bücher kommen dazu? Warum?", v:"SELECT Titel, Preis\nFROM Buch\nWHERE Preis <= 13.5\nORDER BY Preis"},
+   {t:"Lösche die Zeile mit WHERE. Was ändert sich an der Zahl der Zeilen, was an den Spalten?", v:"SELECT Titel, Preis\nFROM Buch\nORDER BY Preis"},
+   {t:"Schreibe hinter ORDER BY Preis noch DESC.", v:"SELECT Titel, Preis\nFROM Buch\nORDER BY Preis DESC"},
+   {t:"Ersetze Titel, Preis durch Titel, Autor, Jahr. Was ändert sich, was bleibt gleich?", v:"SELECT Titel, Autor, Jahr\nFROM Buch\nORDER BY Preis DESC"}
+  ],
+  rows:[
+   {t:"WHERE bestimmt, welche Zeilen im Ergebnis stehen.", ok:"stimmt", why:"Mit WHERE waren es 3 Zeilen, ohne WHERE alle 12 Bücher."},
+   {t:"Mit Preis < 13.5 erscheinen auch die Bücher, die genau 13,50 € kosten.", ok:"stimmt nicht", why:"„Der Hobbit“ und „Der Hund der Baskervilles“ kosten genau 13,50 €. Sie erscheinen erst mit <=."},
+   {t:"Ändert man die Spalten hinter SELECT, ändert sich auch die Anzahl der Zeilen.", ok:"stimmt nicht", why:"SELECT wählt nur aus, welche Spalten angezeigt werden. Die Zeilen bleiben dieselben."},
+   {t:"ORDER BY ändert nur die Reihenfolge, nicht, welche Zeilen im Ergebnis stehen.", ok:"stimmt", why:"Mit und ohne DESC stehen dieselben Bücher im Ergebnis, nur andersherum sortiert."}
+  ],
+  transfer:"Gib Titel und Jahr aller Bücher aus, die 2022 oder später erschienen sind, die neuesten zuerst.",
+  sol:"SELECT Titel, Jahr FROM Buch WHERE Jahr >= 2022 ORDER BY Jahr DESC", ord:1,
+  merke:"WHERE wählt Zeilen aus (Selektion), SELECT wählt Spalten aus (Projektion), ORDER BY legt nur die Reihenfolge fest."},
+
+ {stufe:1, topic:"Fehlende Werte (NULL)",
+  klasse:"Abfrage erkunden",
+  gegeben:"zwei Abfragen, die zusammen alle Bücher liefern sollten",
+  gesucht:"eine Erklärung, warum ein Buch fehlt, und eine Regel für fehlende Werte",
+  kompetenz:"Ich kann erklären, wie sich NULL in Bedingungen verhält, und fehlende Werte richtig abfragen.",
+  sql:"SELECT Titel, Genre\nFROM Buch\nWHERE Genre = 'Fantasy'",
+  schritte:[
+   {t:"Führe die Abfrage aus und zähle die Zeilen."},
+   {t:"Ändere = in <> (ungleich). Zähle wieder.", v:"SELECT Titel, Genre\nFROM Buch\nWHERE Genre <> 'Fantasy'"},
+   {t:"Zähle alle Bücher. Passen die beiden Zahlen von oben dazu?", v:"SELECT COUNT(*)\nFROM Buch"},
+   {t:"Suche das fehlende Buch mit IS NULL.", v:"SELECT Titel, Genre\nFROM Buch\nWHERE Genre IS NULL"},
+   {t:"Probiere zum Vergleich WHERE Genre = NULL.", v:"SELECT Titel, Genre\nFROM Buch\nWHERE Genre = NULL"}
+  ],
+  rows:[
+   {t:"Jedes Buch ist entweder Fantasy oder nicht. Deshalb liefern = 'Fantasy' und <> 'Fantasy' zusammen alle 12 Bücher.", ok:"stimmt nicht", why:"6 + 5 = 11. „Buch der Lieder“ hat kein Genre (NULL) und erscheint in keiner der beiden Abfragen."},
+   {t:"Ein Vergleich mit NULL ist weder wahr noch falsch. Deshalb fällt das Tupel bei WHERE weg.", ok:"stimmt", why:"Ob ein unbekannter Wert gleich oder ungleich 'Fantasy' ist, weiß niemand. WHERE behält nur Zeilen, bei denen die Bedingung wahr ist."},
+   {t:"WHERE Genre = NULL findet die Bücher ohne Genre.", ok:"stimmt nicht", why:"Das Ergebnis ist leer. Fehlende Werte findet nur IS NULL."},
+   {t:"NULL bedeutet dasselbe wie die Zahl 0 oder ein leerer Text.", ok:"stimmt nicht", why:"NULL heißt: Es gibt keinen Wert. 0 und '' sind dagegen echte Werte."}
+  ],
+  transfer:"Gib die Titel aller Bücher aus, die nicht zum Genre Fantasy gehören. Auch Bücher ohne Genre sollen erscheinen.",
+  sol:"SELECT Titel FROM Buch WHERE Genre <> 'Fantasy' OR Genre IS NULL",
+  merke:"NULL bedeutet „kein Wert“. Ein Vergleich mit NULL ist nie wahr, das Tupel fällt dann weg. Fehlende Werte prüft man mit IS NULL oder IS NOT NULL."},
+
+ {stufe:2, topic:"Vom kartesischen Produkt zum Join",
+  klasse:"Abfrage erkunden",
+  gegeben:"eine Abfrage über zwei Tabellen ohne Verknüpfungsbedingung",
+  gesucht:"eine Regel, wie man zwei Tabellen richtig verknüpft",
+  kompetenz:"Ich kann erklären, wie ein Join aus dem kartesischen Produkt entsteht, und beide Schreibweisen verwenden.",
+  sql:"SELECT *\nFROM Buch, Verlag",
+  schritte:[
+   {t:"Führe die Abfrage aus. Wie viele Zeilen sind es? Wie hängt die Zahl mit 12 Büchern und 4 Verlagen zusammen?"},
+   {t:"Suche im Ergebnis die Zeilen zu „Momo“. Welche davon ist sinnvoll? Vergleiche die beiden Spalten VerlagID."},
+   {t:"Ergänze die Verknüpfungsbedingung mit WHERE.", v:"SELECT *\nFROM Buch, Verlag\nWHERE Buch.VerlagID = Verlag.VerlagID"},
+   {t:"Schreibe dieselbe Abfrage mit JOIN … ON. Vergleiche die Ergebnisse.", v:"SELECT *\nFROM Buch JOIN Verlag\n  ON Buch.VerlagID = Verlag.VerlagID"},
+   {t:"Beginne mit Verlag und nimm LEFT JOIN. Welcher Verlag taucht neu auf? Was steht in seinen Buch-Spalten?", v:"SELECT Verlag.Name, Buch.Titel\nFROM Verlag LEFT JOIN Buch\n  ON Verlag.VerlagID = Buch.VerlagID"}
+  ],
+  rows:[
+   {t:"Ohne Verknüpfungsbedingung wird jedes Buch mit jedem Verlag kombiniert: 12 · 4 = 48 Zeilen.", ok:"stimmt", why:"Das ist das kartesische Produkt. Die meisten dieser Zeilen sind sinnlos."},
+   {t:"Die Bedingung Buch.VerlagID = Verlag.VerlagID behält genau die Paare, die zusammengehören.", ok:"stimmt", why:"Übrig bleiben 12 Zeilen: jedes Buch mit seinem eigenen Verlag."},
+   {t:"FROM Buch, Verlag WHERE … und FROM Buch JOIN Verlag ON … liefern verschiedene Ergebnisse.", ok:"stimmt nicht", why:"Beide Schreibweisen sind gleichwertig. Sie liefern dieselben 12 Zeilen."},
+   {t:"Beim normalen JOIN erscheint auch der Verlag Buchfink, obwohl er keine Bücher hat.", ok:"stimmt nicht", why:"Der normale JOIN braucht einen Partner. Erst der LEFT JOIN ab Verlag zeigt Buchfink, mit NULL beim Titel."}
+  ],
+  transfer:"Gib Titel, Verlagsname und Ort aller Bücher aus, deren Verlag in Köln sitzt. Du darfst eine der beiden Schreibweisen wählen.",
+  sol:"SELECT Titel, Name, Ort FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID WHERE Ort = 'Köln'",
+  merke:"Ein Join ist ein kartesisches Produkt mit Verknüpfungsbedingung (Fremdschlüssel = Primärschlüssel). JOIN … ON und FROM a, b WHERE … sind gleichwertig."},
+
+ {stufe:3, topic:"Gruppen bilden",
+  klasse:"Abfrage erkunden",
+  gegeben:"eine Abfrage mit GROUP BY und COUNT",
+  gesucht:"Regeln, wie Gruppen entstehen und was Aggregatfunktionen darin berechnen",
+  kompetenz:"Ich kann beschreiben, wie GROUP BY Gruppen bildet und was COUNT, MIN und MAX je Gruppe liefern.",
+  sql:"SELECT Genre, COUNT(*)\nFROM Buch\nGROUP BY Genre",
+  schritte:[
+   {t:"Führe die Abfrage aus. Vergleiche dann mit der Liste aller Bücher, nach Genre sortiert. Wie viele Bücher hat jede Gruppe?", v:"SELECT Genre, Titel\nFROM Buch\nORDER BY Genre"},
+   {t:"Ergänze im SELECT den kleinsten und den größten Preis je Genre.", v:"SELECT Genre, COUNT(*), MIN(Preis), MAX(Preis)\nFROM Buch\nGROUP BY Genre"},
+   {t:"Ersetze COUNT(*) durch COUNT(Genre). Was passiert in der Zeile mit NULL?", v:"SELECT Genre, COUNT(Genre), MIN(Preis), MAX(Preis)\nFROM Buch\nGROUP BY Genre"},
+   {t:"Lass GROUP BY und Genre ganz weg. Wie viele Zeilen bleiben?", v:"SELECT COUNT(*), MIN(Preis), MAX(Preis)\nFROM Buch"},
+   {t:"Gruppiere nach Autor statt nach Genre. Welche Autoren haben mehr als ein Buch?", v:"SELECT Autor, COUNT(*)\nFROM Buch\nGROUP BY Autor"}
+  ],
+  rows:[
+   {t:"GROUP BY Genre liefert genau eine Ergebniszeile pro Genre.", ok:"stimmt", why:"Alle Bücher mit gleichem Genre landen in einer Gruppe, jede Gruppe wird zu einer Zeile."},
+   {t:"Bücher ohne Genre (NULL) fallen beim Gruppieren weg.", ok:"stimmt nicht", why:"„Buch der Lieder“ bildet eine eigene Gruppe mit NULL."},
+   {t:"In der NULL-Gruppe ergibt COUNT(Genre) 0, COUNT(*) dagegen 1.", ok:"stimmt", why:"COUNT(Genre) zählt nur Zeilen, in denen Genre einen Wert hat. COUNT(*) zählt alle Zeilen."},
+   {t:"Ohne GROUP BY fasst eine Aggregatfunktion alle Zeilen zu einer einzigen Ergebniszeile zusammen.", ok:"stimmt", why:"Ohne GROUP BY gibt es nur eine Gruppe: die ganze Tabelle."}
+  ],
+  transfer:"Gib für jeden Wohnort die Anzahl der Kunden aus.",
+  sol:"SELECT Wohnort, COUNT(*) FROM Kunde GROUP BY Wohnort",
+  merke:"GROUP BY bildet je Wert eine Gruppe, auch für NULL. Aggregatfunktionen rechnen dann je Gruppe. Im SELECT stehen nur Gruppierungsattribute und Aggregatfunktionen."},
+
+ {stufe:4, topic:"WHERE oder HAVING?",
+  klasse:"Abfrage erkunden",
+  gegeben:"eine Abfrage mit WHERE und GROUP BY",
+  gesucht:"eine Regel, wann eine Bedingung in WHERE und wann in HAVING steht",
+  kompetenz:"Ich kann erklären, wann eine Bedingung in WHERE und wann in HAVING gehört, und eine Unterabfrage mit einem Wert verwenden.",
+  sql:"SELECT Genre, COUNT(*)\nFROM Buch\nWHERE Preis > 15\nGROUP BY Genre",
+  schritte:[
+   {t:"Führe die Abfrage aus. Welche Bücher wurden gezählt? Vergleiche mit der Abfrage ohne WHERE.", v:"SELECT Genre, COUNT(*)\nFROM Buch\nGROUP BY Genre"},
+   {t:"Filtere jetzt ganze Gruppen: nur Genres mit mindestens 2 Büchern.", v:"SELECT Genre, COUNT(*)\nFROM Buch\nGROUP BY Genre\nHAVING COUNT(*) >= 2"},
+   {t:"Kombiniere beides. Warum bleibt nur noch ein Genre übrig?", v:"SELECT Genre, COUNT(*)\nFROM Buch\nWHERE Preis > 15\nGROUP BY Genre\nHAVING COUNT(*) >= 2"},
+   {t:"Schreibe die Bedingung mit COUNT in WHERE. Lies die Fehlermeldung.", v:"SELECT Genre, COUNT(*)\nFROM Buch\nWHERE COUNT(*) >= 2\nGROUP BY Genre"},
+   {t:"Berechne den Durchschnittspreis allein. Setze diese Abfrage danach in Klammern in eine andere ein.", v:"SELECT AVG(Preis)\nFROM Buch"},
+   {t:"Unterabfrage: Welche Bücher sind teurer als der Durchschnitt?", v:"SELECT Titel, Preis\nFROM Buch\nWHERE Preis > (SELECT AVG(Preis) FROM Buch)"}
+  ],
+  rows:[
+   {t:"WHERE filtert einzelne Zeilen, bevor Gruppen gebildet werden.", ok:"stimmt", why:"Mit WHERE Preis > 15 werden billige Bücher schon vor dem Zählen entfernt. Fantasy hat dann nur noch 3 statt 6 Bücher."},
+   {t:"HAVING filtert ganze Gruppen, nachdem gezählt wurde.", ok:"stimmt", why:"HAVING COUNT(*) >= 2 entfernt die Gruppen Märchen und NULL, weil sie nur ein Buch haben."},
+   {t:"WHERE COUNT(*) >= 2 ist erlaubt, wenn GROUP BY in der Abfrage steht.", ok:"stimmt nicht", why:"Beim Auswerten von WHERE gibt es noch keine Gruppen und keine Anzahl. Die Datenbank meldet einen Fehler."},
+   {t:"Die Unterabfrage in Klammern wird zuerst ausgewertet und liefert hier genau einen Wert.", ok:"stimmt", why:"SELECT AVG(Preis) FROM Buch liefert 17. Danach wird jedes Buch mit 17 verglichen."}
+  ],
+  transfer:"Gib jedes Genre mit dem Preis seines billigsten Buches aus. Es sollen nur Genres erscheinen, deren billigstes Buch mehr als 12 € kostet.",
+  sol:"SELECT Genre, MIN(Preis) FROM Buch GROUP BY Genre HAVING MIN(Preis) > 12",
+  merke:"WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach. Bedingungen mit Aggregatfunktionen stehen in HAVING oder in einer Unterabfrage."}
+];
+
+/* Erkunden im Bereich 3: Anomalien an der nicht normalisierten Tabelle */
+ENTWURF.find(s => s.key === "nf-anom").items.push(
+ {type:"erkunden", db:"nf", topic:"Anomalien erkunden",
+  klasse:"Modell erkunden",
+  gegeben:"eine nicht normalisierte Tabelle und Änderungsbefehle",
+  gesucht:"eine Erklärung, wie Redundanz zu Widersprüchen und Datenverlust führt",
+  kompetenz:"Ich kann an einer Tabelle zeigen, wie Änderungs- und Löschanomalien entstehen.",
+  hinweis:"Hier arbeitest du mit der nicht normalisierten Tabelle Bestelluebersicht. Jede Ausführung startet mit frischen Daten, deine Änderungen gehen also nichts kaputt.",
+  sql:"SELECT BestellNr, Kunde, Wohnort, Titel\nFROM Bestelluebersicht\nWHERE Kunde = 'Lina Schulz'",
+  schritte:[
+   {t:"Führe die Abfrage aus. In wie vielen Zeilen steht Linas Wohnort?"},
+   {t:"Lina zieht nach Bonn. Jemand ändert nur die Zeile von Bestellung 103. Führe beide Anweisungen zusammen aus.", v:"UPDATE Bestelluebersicht SET Wohnort = 'Bonn' WHERE BestellNr = 103;\nSELECT BestellNr, Kunde, Wohnort, Titel\nFROM Bestelluebersicht\nWHERE Kunde = 'Lina Schulz'"},
+   {t:"Frage nach dem Wohnort von Lina. Was antwortet die Datenbank?", v:"UPDATE Bestelluebersicht SET Wohnort = 'Bonn' WHERE BestellNr = 103;\nSELECT DISTINCT Wohnort\nFROM Bestelluebersicht\nWHERE Kunde = 'Lina Schulz'"},
+   {t:"Bestellung 105 wird storniert und gelöscht. Suche danach „Der Zauberberg“.", v:"DELETE FROM Bestelluebersicht WHERE BestellNr = 105;\nSELECT *\nFROM Bestelluebersicht\nWHERE Titel = 'Der Zauberberg'"}
+  ],
+  options:["stimmt","stimmt nicht"],
+  rows:[
+   {t:"Linas Wohnort ist mehrfach gespeichert (Redundanz).", ok:"stimmt", why:"Er steht in drei Zeilen, einmal je bestelltem Buch."},
+   {t:"Nach dem UPDATE einer einzigen Zeile widerspricht sich die Tabelle: Lina wohnt in Köln und in Bonn.", ok:"stimmt", why:"Das ist eine Änderungsanomalie. Die Datenbank liefert zwei Wohnorte für dieselbe Person."},
+   {t:"Nach dem Löschen von Bestellung 105 ist „Der Zauberberg“ noch in der Datenbank gespeichert.", ok:"stimmt nicht", why:"Das Buch stand nur in den Zeilen von Bestellung 105. Mit der Bestellung ist auch das Buch weg: eine Löschanomalie."},
+   {t:"In der normalisierten Buchhandlung müsste man Linas Wohnort nur in einer Zeile ändern.", ok:"stimmt", why:"Dort steht der Wohnort nur in der Relation Kunde, einmal pro Kunde."}
+  ],
+  merke:"Redundanz (dieselbe Information mehrfach) führt zu Anomalien. Normalisieren heißt: Tabellen so zerlegen, dass jede Information nur einmal gespeichert ist."}
+);
+
+/* ---------------------------------------------------------------------
+   Merke-Kästen: Fachwissen zum Nachlesen (wie „Fachkonzept“ auf inf-schule)
+   p: Liste von Merksätzen (HTML erlaubt), bsp: Beispiel-SQL (optional)
+   --------------------------------------------------------------------- */
+const MERKEKASTEN = {
+ grundlagen:{t:"Grundbegriffe",
+  p:["Eine <b>Relation</b> ist eine Tabelle. Ein <b>Attribut</b> ist eine Spalte, ein <b>Tupel</b> eine Zeile, ein <b>Attributwert</b> eine Zelle.",
+     "Der <b>Primärschlüssel</b> identifiziert jedes Tupel eindeutig. Er darf nicht doppelt vorkommen und nicht fehlen. Er kann aus mehreren Attributen bestehen.",
+     "Ein <b>Fremdschlüssel</b> verweist auf den Primärschlüssel einer anderen Relation. So werden Tabellen miteinander verbunden.",
+     "Im <b>Relationenschema</b> wird der Primärschlüssel unterstrichen, ein Fremdschlüssel bekommt einen Pfeil ↑: Buch(<u>ISBN</u>, Titel, Autor, Preis, Jahr, Genre, ↑VerlagID)."]},
+ sql:{
+  1:{t:"Aufbau einer Abfrage",
+   p:["Reihenfolge der Klauseln: <code>SELECT</code> Spalten <code>FROM</code> Tabelle <code>WHERE</code> Bedingung <code>ORDER BY</code> Spalte.",
+      "<code>SELECT</code> wählt Spalten aus (Projektion). <code>WHERE</code> wählt Zeilen aus (Selektion).",
+      "Vergleiche: <code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code>, <code>BETWEEN 12 AND 15</code> (Grenzen gehören dazu), <code>LIKE 'Der%'</code> (% = beliebig viele Zeichen, _ = genau ein Zeichen). Texte stehen in 'einfachen Anführungszeichen'.",
+      "<code>AND</code>: beide Bedingungen müssen gelten. <code>OR</code>: mindestens eine. Mischt man beide, setzt man Klammern.",
+      "<code>NULL</code> heißt „kein Wert“. Man prüft mit <code>IS NULL</code> oder <code>IS NOT NULL</code>, nie mit <code>= NULL</code>.",
+      "<code>DISTINCT</code> entfernt doppelte Zeilen. <code>ORDER BY … DESC</code> sortiert absteigend, <code>ASC</code> (Standard) aufsteigend."],
+   bsp:"SELECT Titel, Preis\nFROM Buch\nWHERE Genre = 'Fantasy' AND Preis < 20\nORDER BY Preis DESC"},
+  2:{t:"Tabellen verknüpfen (Join)",
+   p:["Stehen zwei Tabellen ohne Bedingung in FROM, entsteht das <b>kartesische Produkt</b>: jede Zeile mit jeder (12 Bücher · 4 Verlage = 48 Zeilen).",
+      "Ein <b>Verbund (Join)</b> behält nur die Paare, die zusammengehören: <b>Fremdschlüssel = Primärschlüssel</b>.",
+      "Zwei gleichwertige Schreibweisen: <code>FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID</code> oder <code>FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID</code>.",
+      "Bei n Tabellen braucht man n − 1 Verknüpfungsbedingungen. Den Weg findet man im Schema über die Pfeile ↑.",
+      "Kommt ein Attributname in mehreren Tabellen vor, schreibt man <code>Tabelle.Attribut</code>. Mit <code>AS</code> gibt man einer Tabelle einen kurzen Namen.",
+      "<code>LEFT JOIN</code> behält alle Zeilen der linken Tabelle. Fehlt der Partner, steht NULL in den Spalten der rechten Tabelle."],
+   bsp:"SELECT Buch.Titel, Verlag.Name\nFROM Buch JOIN Verlag\n  ON Buch.VerlagID = Verlag.VerlagID"},
+  3:{t:"Zählen und Gruppieren",
+   p:["<b>Aggregatfunktionen</b> fassen viele Zeilen zu einem Wert zusammen: <code>COUNT</code> (Anzahl), <code>SUM</code> (Summe), <code>MIN</code>, <code>MAX</code>.",
+      "<code>COUNT(*)</code> zählt alle Zeilen, <code>COUNT(Attribut)</code> nur Zeilen, in denen das Attribut nicht NULL ist.",
+      "Ohne <code>GROUP BY</code> gibt es genau eine Ergebniszeile.",
+      "<code>GROUP BY Genre</code> bildet für jeden Wert eine Gruppe (auch für NULL) und liefert eine Zeile pro Gruppe.",
+      "Im SELECT stehen dann nur Gruppierungsattribute und Aggregatfunktionen.",
+      "Soll „je Kunde“ gezählt werden, gruppiert man nach dem Primärschlüssel (KundenNr), nicht nach einem Namen."],
+   bsp:"SELECT Genre, COUNT(*), MAX(Preis)\nFROM Buch\nGROUP BY Genre"},
+  4:{t:"AVG, HAVING und Unterabfragen",
+   p:["<code>AVG</code> berechnet den Durchschnitt. NULL-Werte zählen dabei nicht mit.",
+      "<code>WHERE</code> filtert Zeilen <b>vor</b> dem Gruppieren, <code>HAVING</code> filtert Gruppen <b>danach</b>. Bedingungen mit Aggregatfunktionen gehören in HAVING.",
+      "Reihenfolge der Auswertung: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.",
+      "Eine <b>Unterabfrage</b> steht in Klammern und wird zuerst ausgewertet.",
+      "Liefert sie genau einen Wert, vergleicht man mit <code>=</code>, <code>&lt;</code> oder <code>&gt;</code>. Liefert sie mehrere Werte, nimmt man <code>IN</code> oder <code>NOT IN</code>."],
+   bsp:"SELECT Titel\nFROM Buch\nWHERE Preis > (SELECT AVG(Preis) FROM Buch)"},
+  5:{t:"Vorgehen bei großen Abfragen",
+   p:["1. Welche Tabellen brauche ich? Den Weg im Schema über die Fremdschlüssel suchen.",
+      "2. Tabellen verknüpfen (Join). 3. Zeilen filtern (WHERE).",
+      "4. Gruppieren (GROUP BY). 5. Gruppen filtern (HAVING).",
+      "6. Spalten auswählen (SELECT) und sortieren (ORDER BY).",
+      "Zum Schluss prüfen: Stimmt die Abfrage auch für andere Daten, z. B. für zwei Kunden mit gleichem Nachnamen oder einen Kunden ohne Bestellung?"]}
+ },
+ entwurf:{
+  er:{t:"ER-Modell (Chen-Notation)",
+   p:["<b>Rechteck</b> = Entitätstyp (z. B. Kunde), <b>Ellipse</b> = Attribut, <b>Raute</b> = Beziehungstyp (z. B. gibtAuf). Schlüsselattribute werden unterstrichen.",
+      "<b>Kardinalitäten</b> 1:1, 1:n, n:m. Man liest beide Richtungen: Ein Kunde gibt n Bestellungen auf, eine Bestellung gehört zu 1 Kunde.",
+      "Umsetzen in Tabellen: Jeder Entitätstyp wird eine Relation.",
+      "1:n: Der Fremdschlüssel kommt auf die n-Seite (Buch bekommt ↑VerlagID).",
+      "n:m: eine eigene Relation mit beiden Fremdschlüsseln als gemeinsamem Primärschlüssel, dazu die Attribute der Beziehung (Bestellposten mit Anzahl).",
+      "1:1: Fremdschlüssel auf einer der beiden Seiten."]},
+  nf:{t:"Normalisierung",
+   p:["<b>Redundanz</b> (dieselbe Information mehrfach) führt zu <b>Anomalien</b>: Einfügen geht nicht ohne fremde Daten, Ändern muss an vielen Stellen passieren, Löschen nimmt fremde Daten mit.",
+      "<b>1. NF</b>: Jeder Attributwert ist atomar (keine Listen, keine zusammengesetzten Werte in einer Zelle).",
+      "<b>2. NF</b>: 1. NF, und jedes Nichtschlüsselattribut hängt vom <b>ganzen</b> Primärschlüssel ab. Das kann nur bei zusammengesetzten Schlüsseln verletzt sein.",
+      "<b>3. NF</b>: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (z. B. Verlagsort hängt vom Verlag ab, nicht vom Buch).",
+      "Zerlegen: Die abhängigen Attribute kommen in eine eigene Relation. In der alten Relation bleibt ihr Schlüssel als Fremdschlüssel stehen."]},
+  ddl:{t:"Tabellen anlegen und füllen",
+   p:["<code>CREATE TABLE</code> legt eine Relation an: Attribute mit Datentyp, Primärschlüssel und Fremdschlüssel.",
+      "Datentypen hier: <code>INTEGER</code> (ganze Zahl), <code>REAL</code> (Kommazahl), <code>TEXT</code>. Andere Datenbanksysteme nutzen z. B. <code>VARCHAR(50)</code> oder <code>DECIMAL</code>.",
+      "<code>INSERT INTO Tabelle VALUES (…)</code> fügt ein Tupel ein. Die Werte stehen in derselben Reihenfolge wie die Attribute."],
+   bsp:"CREATE TABLE Verlag (\n  VerlagID INTEGER PRIMARY KEY,\n  Name TEXT NOT NULL,\n  Ort TEXT\n);\nCREATE TABLE Buch (\n  ISBN TEXT PRIMARY KEY,\n  Titel TEXT,\n  VerlagID INTEGER,\n  FOREIGN KEY (VerlagID) REFERENCES Verlag(VerlagID)\n);"}
+ },
+ java:{t:"SQL in Java",
+  p:["Java schickt die SQL-Anweisung als Text ab: <code>dbc.executeStatement(\"SELECT …\")</code>.",
+     "<code>dbc.getCurrentQueryResult()</code> liefert das Ergebnis als QueryResult. Bei einem Fehler ist es <code>null</code>, dann steht der Grund in <code>dbc.getErrorMessage()</code>.",
+     "<code>getData()</code> liefert ein zweidimensionales String-Array: <code>getData()[zeile][spalte]</code>. Gezählt wird ab 0.",
+     "<code>getRowCount()</code> und <code>getColumnCount()</code> liefern die Größe, <code>getColumnNames()</code> die Spaltennamen.",
+     "Alle Werte sind Strings. Zum Rechnen umwandeln: <code>Integer.parseInt(…)</code>, <code>Double.parseDouble(…)</code>."]}
+};
+
+</script>
+
 <script type="text/plain" id="nf-sql">
 -- =====================================================================
 -- Buchhandlung: bewusst NICHT normalisierte Varianten (Normalisierungsaufgaben)
@@ -1918,7 +2181,7 @@ function routeLabel(route){
 const doneCount = sec => Object.keys(prog[sec]||{}).length;
 function sqlDoneTotal(stufe){
   let d = 0, n = 0;
-  [["bau",BAU],["vor",VOR],["fehler",FEHLER],["beurteilen",BEURTEIL]].forEach(([sec,arr]) => arr.forEach((x,i) => { if (stufe && x.stufe !== stufe) return; n++; if (isDone(sec,i)) d++; }));
+  [["erkunden",ERKUNDEN],["bau",BAU],["vor",VOR],["fehler",FEHLER],["beurteilen",BEURTEIL]].forEach(([sec,arr]) => arr.forEach((x,i) => { if (stufe && x.stufe !== stufe) return; n++; if (isDone(sec,i)) d++; }));
   if (!stufe || stufe === 2) { n += PSV.length; d += doneCount("psv"); }
   return [d, n];
 }
@@ -1953,8 +2216,8 @@ function navBtns(i, n, go){
 }
 
 /* ---------- Bereich 2: SQL-Stufenleiter ---------- */
-const TYPNAMEN = {bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", beurteilen:"Abfragen beurteilen", psv:"Projektion, Selektion, Verbund"};
-const sqlState = {stufe:1, typ:"bau"};
+const TYPNAMEN = {erkunden:"Erkunden", bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", beurteilen:"Abfragen beurteilen", psv:"Projektion, Selektion, Verbund"};
+const sqlState = {stufe:1, typ:"erkunden"};
 const stageIdx = arr => arr.map((_,i)=>i).filter(i => arr[i].stufe === sqlState.stufe);
 const posS = (arr, gi) => stageIdx(arr).indexOf(gi) + 1;
 function pillsS(sec, arr, cur, onPick){
@@ -1967,6 +2230,7 @@ function navS(arr, cur, go){
 }
 function sqlTypen(){
   const t = [];
+  if (ERKUNDEN.some(x=>x.stufe===sqlState.stufe)) t.push("erkunden");
   if (BAU.some(x=>x.stufe===sqlState.stufe)) t.push("bau");
   if (VOR.some(x=>x.stufe===sqlState.stufe)) t.push("vor");
   if (FEHLER.some(x=>x.stufe===sqlState.stufe)) t.push("fehler");
@@ -1977,8 +2241,8 @@ function sqlTypen(){
 function setStufe(s){
   sqlState.stufe = s;
   const fix = (arr, i) => arr[i] && arr[i].stufe === s ? i : (stageIdx(arr)[0] ?? 0);
-  bauIdx = fix(BAU, bauIdx); vorIdx = fix(VOR, vorIdx); fIdx = fix(FEHLER, fIdx); bIdx = fix(BEURTEIL, bIdx);
-  if (!sqlTypen().includes(sqlState.typ)) sqlState.typ = "bau";
+  bauIdx = fix(BAU, bauIdx); vorIdx = fix(VOR, vorIdx); fIdx = fix(FEHLER, fIdx); bIdx = fix(BEURTEIL, bIdx); eIdx = fix(ERKUNDEN, eIdx);
+  if (!sqlTypen().includes(sqlState.typ)) sqlState.typ = sqlTypen()[0];
 }
 function sqlHeadRender(){
   const h = $("#sql-head"); h.innerHTML = "";
@@ -1991,18 +2255,18 @@ function sqlHeadRender(){
       el("span",{class:"st-p"}, `${d}/${n}`));
   }));
   const typen = sqlTypen();
-  const cnt = typ => { const arr = {bau:BAU, vor:VOR, fehler:FEHLER, beurteilen:BEURTEIL}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
+  const cnt = typ => { const arr = {erkunden:ERKUNDEN, bau:BAU, vor:VOR, fehler:FEHLER, beurteilen:BEURTEIL}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
   const tabs = el("div",{class:"subnav"}, typen.map(typ => el("button",{class:"b"+(sqlState.typ===typ?" primary":""), onclick:()=>{ sqlState.typ = typ; sqlRender(); }}, TYPNAMEN[typ], " ", el("span",{class:"count"}, cnt(typ)))));
   const daten = datenDetails();
   h.append(areaHead("sql", el("div",{},
     el("p",{class:"small muted", style:"margin:8px 0 4px"},"Die Stufen bauen aufeinander auf. Was du in Stufe 1 gelernt hast, brauchst du in allen weiteren Stufen."),
     leiter,
     el("div",{class:"stufe-info"}, el("b",{}, sqlState.stufe===5 ? "Gemischte Runde: " : `Stufe ${S.n} – ${S.t.replace(/^\+ /,"")}: `), S.k, el("br"), el("span",{class:"muted"}, "Du brauchst: " + S.need + ".")),
-    tabs, daten)));
+    tabs, typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), daten)));
 }
 function sqlRender(){
   sqlHeadRender();
-  ({bau:bauRender, vor:vorRender, fehler:fehlerRender, beurteilen:beurtRender, psv:psvRender})[sqlState.typ]();
+  ({erkunden:erkRender, bau:bauRender, vor:vorRender, fehler:fehlerRender, beurteilen:beurtRender, psv:psvRender})[sqlState.typ]();
 }
 
 /* Projektion, Selektion, Verbund */
@@ -2050,14 +2314,14 @@ function renderArea(area){
       el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()"),
       el("div",{class:"subnav"}, subs.map(subBtn)), datenDetails());
   }
-  root.append(areaHead(area, nav));
+  root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.gruppe]))));
   const card = el("div",{class:"card"});
   const goI = j => { S.idx[sub.key] = j; renderArea(area); };
   card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
   const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
-  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler})[item.type](card, item, st, done, i, () => renderArea(area));
+  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, i, () => renderArea(area));
   card.append(el("div",{class:"btns"}, ...navBtns(i, sub.items.length, goI)));
   root.append(card);
 }
@@ -2580,6 +2844,99 @@ function fehlerRender(){
   root.append(card);
 }
 
+/* ---------- Merke-Kästen, Aufgabenklassen, Erkunden (nach Brinda) ---------- */
+function merkeKasten(M, open){
+  if (!M) return null;
+  const d = el("details",{class:"merkekasten"}); if (open) d.open = true;
+  d.append(el("summary",{}, "📌 Merke-Kasten: " + M.t),
+    el("ul",{}, M.p.map(x => el("li",{html:x}))), M.bsp ? el("pre",{class:"sql"}, M.bsp) : null);
+  return d;
+}
+function typKlasse(typ){
+  const K = TYPKLASSE[typ]; if (!K) return null;
+  return el("div",{class:"small muted", style:"margin-top:6px"}, el("b",{},"Aufgabenklasse: "), K.k, " · Gegeben: ", K.g, " · Gesucht: ", K.s);
+}
+function klasseBox(T){
+  return el("div",{class:"klasse"},
+    el("div",{}, el("b",{},"Aufgabenklasse: "), T.klasse, " · ", el("b",{},"Gegeben: "), T.gegeben, " · ", el("b",{},"Gesucht: "), T.gesucht),
+    T.kompetenz ? el("div",{}, el("b",{},"Kompetenz: "), T.kompetenz) : null);
+}
+function erkundenCore(card, T, st, done, rerender, kasten){
+  const mkDb = () => { const d = new SQL.Database(); d.run(T.db === "nf" ? $("#nf-sql").textContent : DB_SQL); return d; };
+  const runX = sql => { const d = mkDb(); const r = run(sql, d); d.close(); return r; };
+  if (st.text === undefined) st.text = T.sql;
+  st.sel ||= {};
+  const options = T.options || ["stimmt","stimmt nicht"];
+  card.append(el("div",{class:"topic"}, T.topic), klasseBox(T));
+  if (T.hinweis) card.append(el("div",{class:"small muted", style:"margin-bottom:6px"}, T.hinweis));
+  /* Schritt 1 */
+  card.append(el("h3",{},"Schritt 1: Erkunden"), el("div",{class:"small"},"Ändere immer nur eine Sache. Führe die Abfrage aus und vergleiche mit dem Ergebnis davor. Du kannst selbst tippen oder einen Vorschlag einsetzen."));
+  const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text;
+  ta.addEventListener("input",()=>{ st.text = ta.value; });
+  const out = el("div",{});
+  const exec = () => { st.lastRun = st.text; out.innerHTML = ""; out.append(resultTable(runX(st.text))); };
+  card.append(el("ol",{class:"erk-schritte"}, T.schritte.map(s => el("li",{}, s.t, " ",
+    s.v ? el("button",{class:"b small", onclick:()=>{ st.text = s.v; ta.value = s.v; exec(); }},"Vorschlag einsetzen") : null))));
+  card.append(ta, el("div",{class:"btns"},
+    el("button",{class:"b primary", onclick:exec},"Ausführen"),
+    el("button",{class:"b", onclick:()=>{ st.text = T.sql; ta.value = T.sql; exec(); }},"Zurück zur Startabfrage")), out);
+  if (st.lastRun) out.append(resultTable(runX(st.lastRun)));
+  /* Schritt 2 */
+  card.append(el("h3",{},"Schritt 2: Beschreiben – stimmt die Aussage?"));
+  const box = el("div",{class:"liste"});
+  T.rows.forEach((r,k) => {
+    const row = el("div",{class:"liste-row"}, el("div",{class:"liste-t"}, r.t),
+      el("div",{class:"psv-btns"}, options.map(o => el("button",{class:"b small"+(st.sel[k]===o?(o===r.ok?" right":" wrong"):""), onclick:()=>{ st.sel[k]=o; rerender(); }}, o))));
+    if (st.sel[k]) row.append(el("div",{class:"fb show "+(st.sel[k]===r.ok?"ok":"bad")}, st.sel[k]===r.ok ? el("span",{}, el("b",{},"Richtig. "), r.why) : "Nicht ganz. Probiere es in Schritt 1 aus und schau genau hin."));
+    box.append(row);
+  });
+  card.append(box);
+  const listeOk = T.rows.every((r,k) => st.sel[k] === r.ok);
+  /* Schritt 3 */
+  let transferOk = true;
+  if (T.transfer) {
+    card.append(el("h3",{},"Schritt 3: Übertragen"), el("div",{class:"task"}, T.transfer));
+    if (st.t3 === undefined) st.t3 = "";
+    const ta3 = el("textarea",{class:"sql", spellcheck:"false", placeholder:"Deine Abfrage …"}); ta3.value = st.t3;
+    ta3.addEventListener("input",()=>{ st.t3 = ta3.value; });
+    const fb3 = el("div",{class:"fb"}), out3 = el("div",{});
+    transferOk = false;
+    if (st.t3checked) {
+      const exp = runX(T.sol), got = runX(st.t3);
+      let c = compare(exp, got, false);
+      if (c.ok && T.ord !== undefined && exp.rows.map(r=>norm(r[T.ord])).join("|") !== got.rows.map(r=>norm(r[T.ord])).join("|")) c = {ok:false, msg:"Die richtigen Zeilen, aber in der falschen Reihenfolge."};
+      if (c.ok) { transferOk = true; fb3.className = "fb ok show"; fb3.append(el("b",{},"Richtig! "), "Deine Abfrage liefert das gesuchte Ergebnis."); }
+      else { fb3.className = "fb bad show"; fb3.textContent = c.msg; }
+      if (!got.error) out3.append(resultTable(got));
+    }
+    card.append(ta3, el("div",{class:"btns"},
+      el("button",{class:"b primary", onclick:()=>{ st.t3checked = true; rerender(); }},"Prüfen"),
+      el("button",{class:"b", onclick:()=>{ fb3.className="fb info show"; fb3.innerHTML=""; fb3.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, T.sol)); }},"Lösung zeigen")), fb3, out3);
+  }
+  if (listeOk && transferOk) {
+    const f = el("div",{});
+    okFb(f, "Geschafft!", "Du hast die Regel selbst herausgefunden." + (kasten ? " Im Merke-Kasten unten steht das Fachwissen dazu." : ""), T.merke);
+    card.append(f);
+    if (kasten) card.append(merkeKasten(kasten, true));
+    done();
+  } else if (listeOk && !transferOk) card.append(el("div",{class:"small muted", style:"margin-top:8px"},"Schritt 2 ist fertig. Löse noch Schritt 3."));
+}
+function itemErkunden(card, item, st, done, i, rerender){
+  erkundenCore(card, item, st, done, rerender, null);
+}
+let eIdx = 0;
+const erkState = {};
+function erkRender(){
+  const T = ERKUNDEN[eIdx], root = $("#sql-body"); root.innerHTML = "";
+  const st = erkState[eIdx] ||= {};
+  const card = el("div",{class:"card"});
+  card.append(pillsS("erkunden", ERKUNDEN, eIdx, i=>{eIdx=i; erkRender();}));
+  card.append(el("div",{class:"small muted"}, `Aufgabe ${posS(ERKUNDEN,eIdx)}: Erst ausprobieren, dann die Regel finden.`));
+  erkundenCore(card, T, st, () => { if (!isDone("erkunden", eIdx)) { markDone("erkunden", eIdx); card.querySelector(".pills").replaceWith(pillsS("erkunden", ERKUNDEN, eIdx, i=>{eIdx=i; erkRender();})); } }, erkRender, MERKEKASTEN.sql[T.stufe]);
+  card.append(el("div",{class:"btns"}, ...navS(ERKUNDEN, eIdx, i=>{eIdx=i; erkRender();})));
+  root.append(card);
+}
+
 /* ---------- Abfragen beurteilen ---------- */
 let bIdx = 0;
 const beurtState = {};
@@ -2658,7 +3015,8 @@ function begriffeRender(){
   const head = el("div",{class:"card"},
     el("h2",{},"Grundbegriffe relationaler Datenbanken"),
     el("p",{class:"small muted"},"Relation, Attribut, Tupel, Attributwert, Primär- und Fremdschlüssel, Relationenschema – an der Buchhandlung geübt."),
-    el("div",{class:"subnav"}, B_SUBS.map(([k,l]) => el("button",{class:"b"+(bSub===k?" primary":""), onclick:()=>{bSub=k; begriffeRender();}}, l))));
+    el("div",{class:"subnav"}, B_SUBS.map(([k,l]) => el("button",{class:"b"+(bSub===k?" primary":""), onclick:()=>{bSub=k; begriffeRender();}}, l))),
+    merkeKasten(MERKEKASTEN.grundlagen));
   root.append(head);
   ({klick:klickRender, detektiv:detRender, fk:fkRender, schema:schemaRender, zuordnen:zuRender})[bSub](root);
 }
