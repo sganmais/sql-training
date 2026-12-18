@@ -230,6 +230,12 @@ button.b.small{padding:5px 10px;font-size:.85rem}
 .baustelle .schild{font-size:3.5rem;line-height:1}
 .baustelle h2{font-size:1.3rem;margin:10px 0}
 .baustelle p{max-width:560px;margin:8px auto;background:#fff;padding:4px 8px;border-radius:6px}
+details.aufbau>summary{list-style:none;cursor:pointer;color:var(--ink)}
+details.aufbau>summary::-webkit-details-marker{display:none}
+details.aufbau>summary h2{display:inline;margin:0}
+details.aufbau>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--muted);transition:transform .15s}
+details.aufbau[open]>summary::before{transform:rotate(90deg)}
+details.aufbau[open]>summary{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -251,8 +257,8 @@ button.b.small{padding:5px 10px;font-size:.85rem}
   <div id="loading" class="card">Datenbank wird geladen …</div>
 
   <section id="tab-start" hidden>
-    <div class="card">
-      <h2>So ist die Übung aufgebaut</h2>
+    <details class="card aufbau">
+      <summary><h2>So ist die Übung aufgebaut</h2></summary>
       <p>Die Übung hat vier Bereiche. Sie gehören zusammen: Im Mittelpunkt steht SQL.</p>
       <div class="zus" id="zus"></div>
       <ul class="tight">
@@ -265,7 +271,7 @@ button.b.small{padding:5px 10px;font-size:.85rem}
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline.</p>
       <div id="overall"></div>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
-    </div>
+    </details>
     <div class="card">
       <h2>Abitur 2027 im Überblick (Leistungskurs)</h2>
       <p class="small muted">Die fünf Inhaltsfelder des Kernlehrplans mit ihren Schwerpunkten, nach den Abiturvorgaben 2027. Alles davon kann im Abitur drankommen.</p>
