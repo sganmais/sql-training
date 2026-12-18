@@ -91,6 +91,31 @@ ul.tight{margin:6px 0;padding-left:20px}
 ul.tight li{margin:3px 0}
 .kbd{font-family:var(--mono);background:#efeee9;border-radius:3px;padding:0 4px}
 details summary{cursor:pointer;color:var(--accent)}
+.cm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cm-wrap svg{display:block;width:100%;min-width:880px;height:auto}
+.cm-node{cursor:pointer}
+.cm-node rect{stroke-width:1.5}
+.cm-node:hover rect,.cm-node:focus rect{filter:brightness(.95);stroke-width:2.5}
+.cm-node:focus{outline:none}
+.cm-node.sel rect{stroke-width:3}
+.cm-node text{font-size:14px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;pointer-events:none}
+.cm-area-t{font-size:15px;font-weight:700;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.cm-edge path{fill:none;stroke:#9aa1a9;stroke-width:1.4}
+.cm-edge text{font-size:11.5px;fill:#5d6670;font-style:italic;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.cm-edge .lbg{fill:#fff;opacity:.9}
+.cm-edge.eq path{stroke:#b42318;stroke-opacity:.45;stroke-dasharray:5 4}
+.cm-edge.eq text,.cm-edge.eq .lbg{display:none}
+.cm-edge.eq.hl text,.cm-edge.eq.hl .lbg{display:inline}
+.cm-edge.eq.hl path{stroke:#b42318;stroke-opacity:1}
+.cm-dim .cm-edge,.cm-dim .cm-node{opacity:.25}
+.cm-dim .cm-edge.hl,.cm-dim .cm-node.hl{opacity:1}
+.cm-edge.hl path{stroke:#1f2328;stroke-width:2.2}
+.cm-edge.hl text{fill:#1f2328;font-weight:600}
+.cm-info{margin-top:12px;min-height:84px;padding:12px 14px;border-radius:8px;background:#fcfcfa;border:1px solid var(--line)}
+.cm-info h3{margin:0 0 6px}
+.cm-info .bsp{font-family:var(--mono);font-size:.9rem;background:#f4f4f1;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0;white-space:pre-wrap}
+.cm-info ul{margin:6px 0;padding-left:20px}
+
 .merke{margin-top:8px;padding:6px 10px;background:#fff;border-left:4px solid var(--ok);color:var(--ink);border-radius:4px}
 .subnav{display:flex;gap:6px;flex-wrap:wrap}
 table.klick caption{caption-side:top;text-align:left;font-weight:700;font-size:1.05rem;padding:4px 8px;border-radius:4px;display:table-caption}
@@ -148,6 +173,12 @@ table.zu select{font-size:.9rem;padding:3px}
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline.</p>
       <div id="overall"></div>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
+    </div>
+    <div class="card">
+      <h2>Concept Map: Datenbanken und SQL</h2>
+      <p class="small muted">Alle Begriffe der Reihe auf einen Blick. Die Pfeile zeigen, wie die Begriffe zusammenhängen. Tippe auf einen Begriff: Dann siehst du eine kurze Erklärung, ein Beispiel aus der Buchhandlung und seine Verbindungen.</p>
+      <div class="cm-wrap"><svg id="cm" viewBox="0 0 1200 945" role="img" aria-label="Concept Map Datenbanken und SQL"></svg></div>
+      <div class="cm-info" id="cm-info"></div>
     </div>
     <div class="card">
       <h2>Relationenschema</h2>
@@ -564,6 +595,175 @@ const ZU_MERKE = "Relation = Tabelle, Attribut = Spalte, Tupel = Zeile, Attribut
 
 </script>
 
+<script>
+/* ============================================================
+   Concept Map: Datenbanken und SQL (Startseite)
+   Bereiche (areas) mit Begriffen (nodes) und beschrifteten
+   Verbindungen (edges). Koordinaten im viewBox 1200 x 900.
+   ueb: Reiter, in dem der Begriff geübt wird (optional).
+   ============================================================ */
+const CM_AREAS = [
+  {id:"er",   t:"ER-Modell (Chen-Notation)",        x:20,  y:20,  w:380, h:310, c:"#7a2e9a", bg:"#f6eefa"},
+  {id:"rel",  t:"Relationales Modell",              x:420, y:20,  w:420, h:310, c:"#1d5fa8", bg:"#eaf1fa"},
+  {id:"nf",   t:"Normalisierung",                   x:860, y:20,  w:320, h:310, c:"#8a5a00", bg:"#fdf5e2"},
+  {id:"ddl",  t:"SQL: Tabellen anlegen & ändern",   x:20,  y:350, w:270, h:340, c:"#0f6e6e", bg:"#e7f4f3"},
+  {id:"dql",  t:"SQL: Daten abfragen",              x:310, y:350, w:870, h:340, c:"#1e7a3c", bg:"#eaf5ed"},
+  {id:"db",   t:"Datenbanksystem",                  x:20,  y:710, w:570, h:220, c:"#5d6670", bg:"#f1f1ee"},
+  {id:"java", t:"Java-Anbindung",                   x:610, y:710, w:570, h:220, c:"#3b4a9c", bg:"#eef0fa"},
+];
+
+const CM_NODES = [
+  /* ER-Modell */
+  {id:"ent",  a:"er", x:300, y:80,  t:"Entitätstyp",
+   e:"Eine Art von Dingen der realen Welt, über die man Daten speichern will. Im Chen-Diagramm ein Rechteck.", b:"Buch, Kunde, Verlag"},
+  {id:"bez",  a:"er", x:110, y:80,  t:"Beziehungstyp",
+   e:"Verbindet Entitätstypen miteinander. Im Chen-Diagramm eine Raute, beschriftet mit einem Verb.", b:"Verlag – gibtAuf – Buch"},
+  {id:"eatt", a:"er", x:300, y:160, t:"Attribut (ER)",
+   e:"Eine Eigenschaft eines Entitätstyps. Im Chen-Diagramm eine Ellipse; Schlüsselattribute werden unterstrichen.", b:"Titel, Preis, ISBN (unterstrichen)"},
+  {id:"kard", a:"er", x:110, y:160, t:"Kardinalität",
+   e:"Gibt an, mit wie vielen Entitäten der anderen Seite eine Entität in Beziehung stehen kann.", b:"Ein Verlag gibt viele Bücher heraus, ein Buch hat genau einen Verlag: 1 : n"},
+  {id:"k11",  a:"er", x:55, y:240, t:"1 : 1",
+   e:"Jeder Entität ist höchstens eine Entität der anderen Seite zugeordnet. Der Fremdschlüssel kommt auf eine der beiden Seiten.", b:"Person – besitzt – Personalausweis"},
+  {id:"k1n",  a:"er", x:120, y:240, t:"1 : n",
+   e:"Eine Entität auf der 1-Seite gehört zu vielen auf der n-Seite. Im Relationenschema bekommt die n-Seite den Fremdschlüssel.", b:"Buch(ISBN, …, ↑VerlagID)"},
+  {id:"knm",  a:"er", x:185, y:240, t:"n : m",
+   e:"Viele zu viele. Im Relationenschema wird daraus eine eigene Tabelle mit zwei Fremdschlüsseln.", b:"Bestellposten(↑BestellNr, ↑ISBN, Anzahl)"},
+
+  /* Relationales Modell */
+  {id:"relt", a:"rel", x:730, y:80,  t:"Relation (Tabelle)", ueb:"begriffe",
+   e:"Eine Tabelle mit einem Namen. Jede Zeile beschreibt ein Objekt, jede Spalte eine Eigenschaft.", b:"Die Tabelle Buch"},
+  {id:"ratt", a:"rel", x:560, y:160,  t:"Attribut (Spalte)", ueb:"begriffe",
+   e:"Eine Spalte der Tabelle. Alle Werte einer Spalte haben denselben Datentyp.", b:"Preis"},
+  {id:"tup",  a:"rel", x:750, y:160, t:"Tupel (Datensatz)", ueb:"begriffe",
+   e:"Eine Zeile der Tabelle, also ein einzelnes Objekt mit all seinen Werten.", b:"('978-…', 'Der Hobbit', 'J. R. R. Tolkien', …)"},
+  {id:"wert", a:"rel", x:750, y:240, t:"Attributwert", ueb:"begriffe",
+   e:"Ein einzelner Eintrag in einer Zelle: der Wert eines Attributs in einem Tupel. Fehlt er, steht dort NULL.", b:"'Der Hobbit'"},
+  {id:"pk",   a:"rel", x:560, y:240, t:"Primärschlüssel", ueb:"begriffe",
+   e:"Attribut (oder Kombination von Attributen), das jedes Tupel eindeutig kennzeichnet. Im Schema unterstrichen.", b:"ISBN in Buch, KundenNr in Kunde"},
+  {id:"fk",   a:"rel", x:560, y:305, t:"Fremdschlüssel", ueb:"begriffe",
+   e:"Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist. So werden Tabellen verknüpft. Im Schema mit ↑ markiert.", b:"Buch.VerlagID verweist auf Verlag.VerlagID"},
+  {id:"schema", a:"rel", x:505, y:80, t:"Relationenschema", ueb:"begriffe",
+   e:"Kurzschreibweise für den Aufbau einer Tabelle: Name, Attribute, Schlüssel. Alle Schemata zusammen ergeben das Datenbankschema.", b:"Buch(ISBN, Titel, Autor, Preis, Jahr, Genre, ↑VerlagID)"},
+
+  /* Normalisierung */
+  {id:"red",  a:"nf", x:1020, y:80,  t:"Redundanz",
+   e:"Dieselbe Information ist mehrfach gespeichert. Das kostet Platz und führt leicht zu Widersprüchen.", b:"Verlagsort steht bei jedem Buch des Verlags erneut"},
+  {id:"anom", a:"nf", x:1020, y:160, t:"Anomalien",
+   e:"Probleme in schlecht aufgebauten Tabellen: Einfüge-, Lösch- und Änderungsanomalie.", b:"Ändert ein Verlag seinen Ort, müssen viele Zeilen geändert werden."},
+  {id:"nf1",  a:"nf", x:940, y:240, t:"1. NF",
+   e:"Alle Attributwerte sind atomar: In jeder Zelle steht nur ein einzelner Wert.", b:"Nicht: Autor = 'Pratchett, Gaiman'"},
+  {id:"nf2",  a:"nf", x:1020, y:240, t:"2. NF",
+   e:"1. NF und jedes Nicht-Schlüsselattribut hängt vom ganzen Primärschlüssel ab, nicht nur von einem Teil.", b:"Titel hängt nur von ISBN ab, nicht von (BestellNr, ISBN)"},
+  {id:"nf3",  a:"nf", x:1100, y:240, t:"3. NF",
+   e:"2. NF und kein Nicht-Schlüsselattribut hängt von einem anderen Nicht-Schlüsselattribut ab.", b:"Verlagsort hängt von VerlagID ab → eigene Tabelle Verlag"},
+
+  /* SQL: anlegen & ändern */
+  {id:"create", a:"ddl", x:155, y:420, t:"CREATE TABLE", ueb:"frei",
+   e:"Legt eine neue Tabelle mit ihren Attributen und Datentypen an.", b:"CREATE TABLE Buch (ISBN TEXT, Titel TEXT, Preis REAL)"},
+  {id:"keys",  a:"ddl", x:155, y:495, t:"PRIMARY KEY · FOREIGN KEY", ueb:"frei",
+   e:"Legt beim Anlegen fest, welches Attribut Primärschlüssel ist und welches auf eine andere Tabelle verweist.", b:"FOREIGN KEY (VerlagID) REFERENCES Verlag(VerlagID)"},
+  {id:"ins",   a:"ddl", x:75, y:580, t:"INSERT", ueb:"frei",
+   e:"Fügt neue Datensätze in eine Tabelle ein.", b:"INSERT INTO Kunde VALUES (9, 'Mia', 'Lang', 'Bonn')"},
+  {id:"upd",   a:"ddl", x:155, y:580, t:"UPDATE", ueb:"frei",
+   e:"Ändert Werte in vorhandenen Datensätzen. Ohne WHERE werden alle Zeilen geändert!", b:"UPDATE Buch SET Preis = 12.99 WHERE ISBN = '…'"},
+  {id:"del",   a:"ddl", x:235, y:580, t:"DELETE", ueb:"frei",
+   e:"Löscht Datensätze. Ohne WHERE werden alle Zeilen gelöscht!", b:"DELETE FROM Kunde WHERE KundenNr = 9"},
+
+  /* SQL: abfragen */
+  {id:"sel",   a:"dql", x:790, y:515, t:"SELECT … FROM", ueb:"bau",
+   e:"Grundgerüst jeder Abfrage: SELECT nennt die Spalten, FROM die Tabelle(n). Das Ergebnis ist wieder eine Tabelle.", b:"SELECT Titel, Preis FROM Buch"},
+  {id:"where", a:"dql", x:430, y:575, t:"WHERE", ueb:"bau",
+   e:"Filtert Zeilen: Nur Datensätze, die die Bedingung erfüllen, kommen ins Ergebnis.", b:"SELECT Titel FROM Buch WHERE Genre = 'Krimi'"},
+  {id:"order", a:"dql", x:720, y:410, t:"ORDER BY", ueb:"bau",
+   e:"Sortiert das Ergebnis, aufsteigend (ASC) oder absteigend (DESC).", b:"… ORDER BY Preis DESC"},
+  {id:"dist",  a:"dql", x:900, y:410, t:"DISTINCT", ueb:"bau",
+   e:"Entfernt doppelte Zeilen aus dem Ergebnis.", b:"SELECT DISTINCT Wohnort FROM Kunde"},
+  {id:"alias", a:"dql", x:1110, y:410, t:"AS (Alias)", ueb:"frei",
+   e:"Gibt einer Spalte oder Tabelle im Ergebnis einen anderen Namen.", b:"SELECT COUNT(*) AS Anzahl FROM Buch"},
+  {id:"sub",   a:"dql", x:1110, y:515, t:"Unterabfrage", ueb:"bau",
+   e:"Eine Abfrage in einer Abfrage. Das Ergebnis der inneren Abfrage wird in der äußeren verwendet, oft mit IN oder einem Vergleich.", b:"… WHERE Preis > (SELECT AVG(Preis) FROM Buch)"},
+  {id:"logik", a:"dql", x:380, y:650, t:"AND · OR · NOT", ueb:"fehler",
+   e:"Verknüpft Bedingungen. AND: beide müssen gelten. OR: mindestens eine. NOT: verneint.", b:"WHERE Genre = 'Krimi' OR Genre = 'Roman'"},
+  {id:"like",  a:"dql", x:540, y:650, t:"LIKE · BETWEEN · IN", ueb:"frei",
+   e:"Besondere Vergleiche: Textmuster mit % (LIKE), Bereiche (BETWEEN), Werte aus einer Liste (IN).", b:"WHERE Titel LIKE 'Harry%'"},
+  {id:"null",  a:"dql", x:660, y:575, t:"IS NULL", ueb:"fehler",
+   e:"NULL heißt: kein Wert vorhanden. Mit = NULL findet man nichts, man schreibt IS NULL.", b:"WHERE Autor IS NULL"},
+  {id:"join",  a:"dql", x:430, y:410, t:"Join", ueb:"bau",
+   e:"Verknüpft Tabellen über Fremdschlüssel und Primärschlüssel. Es gibt zwei gleichwertige Schreibweisen.", b:"Buchtitel mit dem Namen des Verlags"},
+  {id:"joinon",a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"bau",
+   e:"Join-Schreibweise mit Schlüsselwort JOIN und der Verknüpfungsbedingung nach ON.", b:"FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID"},
+  {id:"joinw", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"bau",
+   e:"Join-Schreibweise mit Komma: Tabellen im FROM, Verknüpfungsbedingung im WHERE. Fehlt die Bedingung, wird jede Zeile mit jeder kombiniert (Kreuzprodukt).", b:"FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID"},
+  {id:"left",  a:"dql", x:603, y:410, t:"LEFT JOIN", ueb:"frei",
+   e:"Wie JOIN, behält aber auch Zeilen der linken Tabelle ohne Partner. Fehlende Werte werden NULL.", b:"Alle Kunden, auch die ohne Bestellung"},
+  {id:"aggr",  a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"vor",
+   e:"Fassen viele Werte zu einem zusammen: COUNT (Anzahl), SUM (Summe), AVG (Durchschnitt), MIN, MAX. NULL-Werte werden (außer bei COUNT(*)) ignoriert.", b:"SELECT AVG(Preis) FROM Buch"},
+  {id:"group", a:"dql", x:945, y:620, t:"GROUP BY", ueb:"bau",
+   e:"Bildet Gruppen von Zeilen mit gleichem Wert. Aggregatfunktionen werden dann pro Gruppe berechnet.", b:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre"},
+  {id:"having",a:"dql", x:1120, y:620, t:"HAVING", ueb:"fehler",
+   e:"Filtert Gruppen nach GROUP BY. WHERE filtert einzelne Zeilen vorher, HAVING ganze Gruppen nachher.", b:"… GROUP BY Wohnort HAVING COUNT(*) > 1"},
+
+  /* Datenbanksystem */
+  {id:"dbms",  a:"db", x:305, y:775, t:"DBMS",
+   e:"Datenbankmanagementsystem: Programm, das die Datenbank verwaltet, SQL-Anweisungen ausführt und die Daten schützt.", b:"SQLite (in dieser Übung), MySQL/MariaDB"},
+  {id:"db",    a:"db", x:305, y:840, t:"Datenbank",
+   e:"Sammlung zusammengehöriger Daten, gespeichert in Tabellen.", b:"Die Buchhandlung mit Buch, Verlag, Kunde, Bestellung, Bestellposten"},
+  {id:"tools", a:"db", x:305, y:900, t:"Übung: HTML · InstaHub", ueb:"frei",
+   e:"Wir arbeiten ohne installiertes Programm: mit dieser HTML-Übung im Browser und später mit InstaHub.", b:"Reiter „Freies SQL“"},
+
+  /* Java */
+  {id:"dbc",   a:"java", x:895, y:775, t:"DatabaseConnector",
+   e:"Klasse aus den Abiturvorgaben: baut die Verbindung zur Datenbank auf und schickt mit executeStatement(...) eine SQL-Anweisung.", b:"connector.executeStatement(\"SELECT Titel FROM Buch\");"},
+  {id:"qr",    a:"java", x:895, y:840, t:"QueryResult",
+   e:"Enthält das Ergebnis einer Abfrage: getData() liefert ein zweidimensionales String-Array, getColumnNames() die Spaltennamen, getRowCount() die Zeilenzahl.", b:"String[][] daten = connector.getCurrentQueryResult().getData();"},
+  {id:"inj",   a:"java", x:895, y:900, t:"Sicherheit: SQL-Injection",
+   e:"Werden Eingaben ungeprüft in SQL eingebaut, kann ein Angreifer eigene SQL-Befehle einschleusen.", b:"Eingabe: ' OR '1'='1"},
+];
+
+/* [von, nach, Beschriftung, Krümmung (optional)] */
+const CM_EDGES = [
+  ["ent","eatt","hat"],
+  ["ent","bez","steht in"],
+  ["bez","kard","hat eine"],
+  ["kard","k11",""],["kard","k1n",""],["kard","knm",""],
+  ["ent","schema","wird zu"],
+  ["schema","relt","beschreibt"],
+  ["relt","ratt","hat Spalten"],
+  ["relt","tup","enthält Zeilen"],
+  ["tup","wert","besteht aus"],
+  ["pk","tup","identifiziert"],
+  ["fk","pk","verweist auf"],
+  ["relt","red","kann enthalten"],
+  ["red","anom","führt zu"],
+  ["anom","nf1","vermeiden durch"],
+  ["nf1","nf2",""],["nf2","nf3",""],
+  ["schema","create","wird umgesetzt mit", 0.12],
+  ["create","keys","legt fest"],
+  ["fk","join","verknüpft Tabellen im"],
+  ["sel","where","filtert Zeilen mit"],
+  ["sel","order","sortiert mit"],
+  ["sel","dist","entfernt Doppelte mit"],
+  ["sel","alias","benennt um mit"],
+  ["sel","sub","kann enthalten"],
+  ["sel","join","verknüpft Tabellen mit"],
+  ["sel","aggr","fasst zusammen mit"],
+  ["where","logik","Bedingungen"],
+  ["where","like",""],
+  ["where","null",""],
+  ["join","joinon","Schreibweise 1"],
+  ["join","joinw","Schreibweise 2"],
+  ["join","left","Sonderform"],
+  ["aggr","group","pro Gruppe mit"],
+  ["group","having","filtert Gruppen"],
+  ["dbms","db","verwaltet"],
+  ["dbc","dbms","schickt SQL an"],
+  ["dbc","qr","liefert"],
+];
+
+const CM_TAB_NAMES = {begriffe:"Grundbegriffe", bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", frei:"Freies SQL"};
+
+</script>
+
 <!-- sql.js (SQLite als WebAssembly), MIT-Lizenz, https://github.com/sql-js/sql.js -->
 <script>
 
@@ -901,6 +1101,113 @@ function renderStart(){
     d.append(resultTable(run(`SELECT * FROM ${r.t}`)));
     t.append(d);
   });
+}
+
+/* ---------- Concept Map ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs={}, ...kids) => {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k,v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const k of kids) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+};
+let cmSel = null;
+function cmNodeBox(n){
+  const ctx = cmNodeBox.ctx ||= document.createElement("canvas").getContext("2d");
+  ctx.font = '14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  const w = Math.ceil(ctx.measureText(n.t).width) + 24, h = 32;
+  return {x:n.x-w/2, y:n.y-h/2, w, h};
+}
+function cmBorderPoint(b, tx, ty){
+  // Schnittpunkt der Linie Mittelpunkt -> (tx,ty) mit dem Rand des Kastens (+3 px Abstand)
+  const cx=b.x+b.w/2, cy=b.y+b.h/2, dx=tx-cx, dy=ty-cy;
+  const sx = dx ? (b.w/2+3)/Math.abs(dx) : Infinity, sy = dy ? (b.h/2+3)/Math.abs(dy) : Infinity;
+  const s = Math.min(sx, sy);
+  return [cx+dx*s, cy+dy*s];
+}
+function renderConceptMap(){
+  const svg = $("#cm"); if (!svg) return;
+  svg.innerHTML = "";
+  const N = {}; CM_NODES.forEach(n => { N[n.id] = n; n.box = cmNodeBox(n); });
+  const A = {}; CM_AREAS.forEach(a => A[a.id] = a);
+  const defs = sv("defs");
+  ["#9aa1a9","#1f2328"].forEach((c,i) => defs.append(
+    sv("marker",{id:"cm-arr"+i, viewBox:"0 0 10 10", refX:"9", refY:"5", markerWidth:"7", markerHeight:"7", orient:"auto-start-reverse"},
+      sv("path",{d:"M0,0 L10,5 L0,10 z", fill:c}))));
+  svg.append(defs);
+  // Bereiche
+  CM_AREAS.forEach(a => {
+    svg.append(sv("rect",{x:a.x, y:a.y, width:a.w, height:a.h, rx:14, fill:a.bg, stroke:a.c, "stroke-opacity":".35", "stroke-width":1.5}));
+    svg.append(sv("text",{x:a.x+14, y:a.y+24, class:"cm-area-t", fill:a.c}, a.t));
+  });
+  // Verbindungen
+  const gE = sv("g"), gL = sv("g"), gN = sv("g");
+  const edgeEls = [];
+  CM_EDGES.forEach(([f,t,label,bend,kind]) => {
+    const eq = kind === "eq"; if (eq) label = "entspricht";
+    const a=N[f], b=N[t]; if (!a||!b) { console.warn("Concept Map: unbekannter Begriff", f, t); return; }
+    const k = bend ?? 0;
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2, dx=b.x-a.x, dy=b.y-a.y;
+    const qx = mx - dy*k, qy = my + dx*k;           // Kontrollpunkt
+    const [x1,y1] = cmBorderPoint(a.box, qx, qy), [x2,y2] = cmBorderPoint(b.box, qx, qy);
+    const g = sv("g",{class:"cm-edge"+(eq?" eq":"")});
+    const path = sv("path",{d:`M${x1},${y1} Q${qx},${qy} ${x2},${y2}`, ...(eq ? {} : {"marker-end":"url(#cm-arr0)"})});
+    g.append(path); gE.append(g);
+    const lg = sv("g",{class:"cm-edge"+(eq?" eq":"")});
+    if (label) {
+      const lx = .25*x1 + .5*qx + .25*x2, ly = .25*y1 + .5*qy + .25*y2;  // Mitte der Kurve
+      const tx = sv("text",{x:lx, y:ly+4, "text-anchor":"middle"}, label);
+      const bg = sv("rect",{class:"lbg", rx:3});
+      lg.append(bg, tx); gL.append(lg);
+      requestAnimationFrame(() => { try { const bb = tx.getBBox(); bg.setAttribute("x",bb.x-3); bg.setAttribute("y",bb.y-1); bg.setAttribute("width",bb.width+6); bg.setAttribute("height",bb.height+2); } catch(e){} });
+    }
+    edgeEls.push({f, t, label, eq, els:[g, lg], path});
+  });
+  // Begriffe
+  const nodeEls = {};
+  CM_NODES.forEach(n => {
+    const ar = A[n.a];
+    const g = sv("g",{class:"cm-node", tabindex:"0", role:"button", "aria-label":n.t});
+    g.append(sv("rect",{x:n.box.x, y:n.box.y, width:n.box.w, height:n.box.h, rx:16, fill:"#fff", stroke:ar.c}),
+             sv("text",{x:n.x, y:n.y+5, "text-anchor":"middle", fill:"#1f2328"}, n.t));
+    const pick = () => cmSelect(n.id === cmSel ? null : n.id);
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); pick(); } });
+    nodeEls[n.id] = g; gN.append(g);
+  });
+  svg.append(gE, gL, gN);
+  renderConceptMap.state = {N, A, edgeEls, nodeEls};
+  cmSelect(cmSel);
+}
+function cmSelect(id){
+  cmSel = id;
+  const {N, A, edgeEls, nodeEls} = renderConceptMap.state;
+  const svg = $("#cm"), info = $("#cm-info"); info.innerHTML = "";
+  svg.classList.toggle("cm-dim", !!id);
+  Object.entries(nodeEls).forEach(([k,g]) => { g.classList.toggle("sel", k===id); g.classList.toggle("hl", k===id); });
+  edgeEls.forEach(e => {
+    const on = !!id && (e.f===id || e.t===id);
+    e.els.forEach(x => x.classList.toggle("hl", on));
+    if (!e.eq) e.path.setAttribute("marker-end", on ? "url(#cm-arr1)" : "url(#cm-arr0)");
+    if (on) nodeEls[e.f===id ? e.t : e.f].classList.add("hl");
+  });
+  if (!id) {
+    info.append(el("div",{class:"small muted"},"Tippe auf einen Begriff in der Karte. Erneutes Tippen hebt die Auswahl wieder auf."));
+    return;
+  }
+  const n = N[id], ar = A[n.a];
+  const links = edgeEls.filter(e => e.f===id || e.t===id).map(e => {
+    const a = N[e.f].t, b = N[e.t].t, l = e.label || "→";
+    return el("li",{}, el("b",{},a), " ", el("i",{},l), " ", el("b",{},b));
+  });
+  info.append(
+    el("span",{class:"topic", style:`background:${ar.bg};color:${ar.c}`}, ar.t),
+    el("h3",{}, n.t),
+    el("div",{}, n.e),
+    n.b ? el("div",{class:"bsp"}, "Beispiel: " + n.b) : null,
+    links.length ? el("div",{class:"small"}, el("b",{},"Verbindungen:"), el("ul",{}, links)) : null,
+    n.ueb ? el("button",{class:"b small", onclick:()=>{ showTab(n.ueb); window.scrollTo(0,0); }}, `Üben im Reiter „${CM_TAB_NAMES[n.ueb]}“ →`) : null
+  );
 }
 
 /* ---------- Abfragen bauen ---------- */
@@ -1302,7 +1609,7 @@ initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
   $("#loading").remove();
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
   $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); updateCounts(); renderOverall(); begriffeRender(); bauRender(); vorRender(); fehlerRender(); } };
-  renderStart(); begriffeRender(); bauRender(); vorRender(); fehlerRender(); freeInit(); updateCounts();
+  renderStart(); renderConceptMap(); begriffeRender(); bauRender(); vorRender(); fehlerRender(); freeInit(); updateCounts();
   showTab("start");
 }).catch(e => { $("#loading").textContent = "Die Datenbank konnte nicht geladen werden: " + e.message; });
 </script>
