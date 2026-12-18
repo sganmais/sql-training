@@ -91,6 +91,18 @@ ul.tight{margin:6px 0;padding-left:20px}
 ul.tight li{margin:3px 0}
 .kbd{font-family:var(--mono);background:#efeee9;border-radius:3px;padding:0 4px}
 details summary{cursor:pointer;color:var(--accent)}
+.abi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:8px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.abi-col{background:#f7f7f4;border:1px solid var(--line);border-radius:8px;padding:8px}
+.abi-col h3{font-size:.82rem;margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.abi-item{font-size:.86rem;padding:5px 8px;margin:4px 0;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.abi-item small{display:block;color:var(--muted);font-size:.76rem}
+.abi-item.now{background:#fff4d6;border:2px solid #d98e04;font-weight:700}
+.abi-item.now small{color:#6b4a00;font-weight:400}
+.abi-item.also{border-color:#d98e04;border-style:dashed}
+.abi-arrow{color:#b45f00;font-weight:700;font-size:.85rem;margin:6px 0 0;display:flex;align-items:center;gap:4px}
+.abi-arrow span.pfeil{font-size:1.4rem;line-height:1;animation:abi-bob 1.4s ease-in-out infinite}
+@keyframes abi-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.abi-arrow span.pfeil{animation:none}}
 .cm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#fff}
 .cm-wrap svg{display:block;width:100%;min-width:880px;height:auto}
 .cm-node{cursor:pointer}
@@ -176,6 +188,38 @@ table.zu select{font-size:.9rem;padding:3px}
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline.</p>
       <div id="overall"></div>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
+    </div>
+    <div class="card">
+      <h2>Abitur 2027 im Überblick (Leistungskurs)</h2>
+      <p class="small muted">Die fünf Inhaltsfelder des Kernlehrplans mit ihren Schwerpunkten, nach den Abiturvorgaben 2027. Alles davon kann im Abitur drankommen.</p>
+      <div class="abi-grid">
+        <div class="abi-col"><h3>Daten und ihre Strukturierung</h3>
+          <div class="abi-item">Objekte und Klassen<small>Implementationsdiagramme, Listen, Stapel, Schlangen, Bäume, Graphen</small></div>
+          <div class="abi-arrow"><span class="pfeil">⬇</span> Unser aktuelles Thema</div>
+          <div class="abi-item now">Datenbanken<small>ER-Modell, Relationenschema, Normalisierung, SQL, Java: DatabaseConnector und QueryResult</small></div>
+        </div>
+        <div class="abi-col"><h3>Algorithmen</h3>
+          <div class="abi-item">Analyse, Entwurf und Implementierung von Algorithmen<small>Struktogramme</small></div>
+          <div class="abi-item">Algorithmen in ausgewählten informatischen Kontexten<small>Kommunikation in Netzwerken (Client, Server)</small></div>
+        </div>
+        <div class="abi-col"><h3>Formale Sprachen und Automaten</h3>
+          <div class="abi-item also">Syntax und Semantik einer Programmiersprache<small>Java und <b>SQL</b></small></div>
+          <div class="abi-item">Endliche Automaten und Kellerautomaten</div>
+          <div class="abi-item">Grammatiken regulärer und kontextfreier Sprachen</div>
+          <div class="abi-item">Scanner, Parser und Interpreter</div>
+          <div class="abi-item">Möglichkeiten und Grenzen von Automaten und formalen Sprachen</div>
+        </div>
+        <div class="abi-col"><h3>Informatiksysteme</h3>
+          <div class="abi-item">Einzelrechner und Rechnernetzwerke</div>
+          <div class="abi-item">Nutzung von Informatiksystemen</div>
+          <div class="abi-item also">Sicherheit<small>auch: sichere Nutzung von Datenbanken</small></div>
+        </div>
+        <div class="abi-col"><h3>Informatik, Mensch und Gesellschaft</h3>
+          <div class="abi-item">Wirkungen der Automatisierung<small>Grundprinzipien des Datenschutzes</small></div>
+          <div class="abi-item">Grenzen der Automatisierung</div>
+        </div>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Gestrichelt umrandet: Hier spielen Datenbanken und SQL ebenfalls eine Rolle. Quelle: Vorgaben Zentralabitur 2027 Informatik, abitur.nrw.</p>
     </div>
     <div class="card">
       <h2>Concept Map: Datenbanken und SQL</h2>
