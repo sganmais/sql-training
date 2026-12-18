@@ -316,15 +316,6 @@ details.aufbau[open]>summary{margin-bottom:10px}
       <div class="cm-info" id="cm-info"></div>
       <div class="cm-tip" id="cm-tip" role="tooltip"></div>
     </div>
-    <div class="card">
-      <h2>Relationenschema</h2>
-      <p class="small muted">Primärschlüssel sind unterstrichen, Fremdschlüssel mit ↑ markiert.</p>
-      <div class="schema" id="schema"></div>
-    </div>
-    <div class="card">
-      <h2>Tabelleninhalte</h2>
-      <div id="tables"></div>
-    </div>
   </section>
 
   <section id="tab-grundlagen" hidden><div id="area-head-grundlagen"></div><div id="tab-begriffe"></div></section>
@@ -345,6 +336,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
       <h2 style="color:#0f6e6e">Freies SQL</h2>
       <p class="small muted">Hier kannst du alles ausprobieren, auch CREATE TABLE, INSERT, UPDATE und DELETE. Mehrere Anweisungen trennst du mit Semikolon. Änderungen bleiben nur bis zum Neuladen der Seite. Um eigene Tabellen anzulegen, etwa eine eigene Tabelle Buch, starte mit einer leeren Datenbank.</p>
       <div class="small" id="free-status"></div>
+      <div id="free-daten"></div>
       <textarea class="sql" id="free-sql" spellcheck="false">SELECT * FROM Buch;</textarea>
       <div class="btns"><button class="b primary" id="free-run">Ausführen</button><button class="b" id="free-reset">Buchhandlung neu laden</button><button class="b" id="free-empty">Leere Datenbank</button><button class="b" id="free-tables">Welche Tabellen gibt es?</button></div>
       <div id="free-out"></div>
@@ -1887,8 +1879,7 @@ function sqlHeadRender(){
   const typen = sqlTypen();
   const cnt = typ => { const arr = {bau:BAU, vor:VOR, fehler:FEHLER}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
   const tabs = el("div",{class:"subnav"}, typen.map(typ => el("button",{class:"b"+(sqlState.typ===typ?" primary":""), onclick:()=>{ sqlState.typ = typ; sqlRender(); }}, TYPNAMEN[typ], " ", el("span",{class:"count"}, cnt(typ)))));
-  const daten = el("details",{class:"daten"}, el("summary",{},"Tabelleninhalte anzeigen"));
-  daten.addEventListener("toggle", () => { if (daten.open && daten.children.length === 1) { daten.append(el("div",{class:"schema", html:$("#schema").innerHTML})); SCHEMA.forEach(r => daten.append(el("div",{class:"small", style:"margin-top:8px;font-weight:600"}, r.t), resultTable(run(`SELECT * FROM ${r.t}`)))); } });
+  const daten = datenDetails();
   h.append(areaHead("sql", el("div",{},
     el("p",{class:"small muted", style:"margin:8px 0 4px"},"Die Stufen bauen aufeinander auf. Was du in Stufe 1 gelernt hast, brauchst du in allen weiteren Stufen."),
     leiter,
@@ -1938,11 +1929,12 @@ function renderArea(area){
   if (area === "entwurf") {
     nav = el("div",{class:"gruppen"}, Object.entries(ENTWURF_GRUPPEN).map(([g,G]) =>
       el("div",{class:"gruppe", style:`--gc:${G.c}`}, el("div",{class:"gruppe-t"}, G.t), el("div",{class:"subnav"}, subs.filter(s=>s.gruppe===g).map(subBtn)))));
+    nav = el("div",{}, nav, datenDetails());
   } else {
     nav = el("div",{}, el("div",{class:"api"}, el("b",{},"Kurzübersicht: "),
       el("code",{class:"sql"},"DatabaseConnector"), ": executeStatement(String sql), getCurrentQueryResult(), getErrorMessage(), close() · ",
       el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()"),
-      el("div",{class:"subnav"}, subs.map(subBtn)));
+      el("div",{class:"subnav"}, subs.map(subBtn)), datenDetails());
   }
   root.append(areaHead(area, nav));
   const card = el("div",{class:"card"});
@@ -2073,29 +2065,30 @@ function itemJfehler(card, item, st, done, i, rerender){
   if (!st.found) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=true; rerender(); }},"Auflösen")));
 }
 function renderAll(){
-  $("#area-head-grundlagen").innerHTML = ""; $("#area-head-grundlagen").append(areaHead("grundlagen"));
+  $("#area-head-grundlagen").innerHTML = ""; $("#area-head-grundlagen").append(areaHead("grundlagen", datenDetails()));
   begriffeRender(); sqlRender(); renderArea("entwurf"); renderArea("java");
 }
 /* ---------- Start: Schema & Tabellen ---------- */
-function renderStart(){
-  const s = $("#schema"); s.innerHTML = "";
+/* Relationenschema und Tabelleninhalte zum Einblenden (in jedem Bereich) */
+function schemaNode(){
+  const s = el("div",{class:"schema"});
   SCHEMA.forEach(r => {
     const line = el("div",{}, el("b",{}, r.t), "(");
-    r.a.forEach((a,i) => {
-      if (i) line.append(", ");
-      const name = (a.fk ? "↑" : "") + a.n;
-      line.append(a.pk ? el("u",{}, name) : name);
-    });
-    line.append(")");
-    s.append(line);
+    r.a.forEach((a,i) => { if (i) line.append(", "); const name = (a.fk ? "↑" : "") + a.n; line.append(a.pk ? el("u",{}, name) : name); });
+    line.append(")"); s.append(line);
   });
-  const t = $("#tables"); t.innerHTML = "";
-  SCHEMA.forEach(r => {
-    const d = el("details",{}, el("summary",{}, r.t));
-    d.append(resultTable(run(`SELECT * FROM ${r.t}`)));
-    t.append(d);
-  });
+  return s;
 }
+function datenDetails(){
+  const d = el("details",{class:"daten"}, el("summary",{},"Relationenschema und Tabelleninhalte anzeigen"));
+  d.addEventListener("toggle", () => {
+    if (!d.open || d.children.length > 1) return;
+    d.append(el("div",{class:"small muted", style:"margin-top:6px"},"Primärschlüssel sind unterstrichen, Fremdschlüssel mit ↑ markiert. Gezeigt wird die Buchhandlung im Ausgangszustand."), schemaNode());
+    SCHEMA.forEach(r => d.append(el("div",{class:"small", style:"margin-top:8px;font-weight:600"}, r.t), resultTable(run(`SELECT * FROM ${r.t}`))));
+  });
+  return d;
+}
+function renderStart(){ $("#free-daten").innerHTML = ""; $("#free-daten").append(datenDetails()); }
 
 /* ---------- Concept Map ---------- */
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -2303,7 +2296,7 @@ function vorRender(){
   const card = el("div",{class:"card"});
   card.append(pillsS("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
   card.append(el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(VOR,vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (unten „Tabelleninhalte anzeigen“), nicht durch Ausprobieren."),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(VOR,vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (oben „Relationenschema und Tabelleninhalte anzeigen“), nicht durch Ausprobieren."),
     el("pre",{class:"sql"}, T.sql));
   if (T.note) card.append(el("div",{class:"small muted"}, T.note));
 
