@@ -176,7 +176,7 @@ table.zu select{font-size:.9rem;padding:3px}
     </div>
     <div class="card">
       <h2>Concept Map: Datenbanken und SQL</h2>
-      <p class="small muted">Alle Begriffe der Reihe auf einen Blick. Die Pfeile zeigen, wie die Begriffe zusammenhängen. Tippe auf einen Begriff: Dann siehst du eine kurze Erklärung, ein Beispiel aus der Buchhandlung und seine Verbindungen. Rot gestrichelte Linien bedeuten „entspricht“: SQL und Relationale Algebra drücken dasselbe aus.</p>
+      <p class="small muted">Alle Begriffe der Reihe auf einen Blick. Die Pfeile zeigen, wie die Begriffe zusammenhängen. Tippe auf einen Begriff: Dann siehst du eine kurze Erklärung, ein Beispiel aus der Buchhandlung und seine Verbindungen.</p>
       <div class="cm-wrap"><svg id="cm" viewBox="0 0 1200 945" role="img" aria-label="Concept Map Datenbanken und SQL"></svg></div>
       <div class="cm-info" id="cm-info"></div>
     </div>
@@ -608,9 +608,8 @@ const CM_AREAS = [
   {id:"nf",   t:"Normalisierung",                   x:860, y:20,  w:320, h:310, c:"#8a5a00", bg:"#fdf5e2"},
   {id:"ddl",  t:"SQL: Tabellen anlegen & ändern",   x:20,  y:350, w:270, h:340, c:"#0f6e6e", bg:"#e7f4f3"},
   {id:"dql",  t:"SQL: Daten abfragen",              x:310, y:350, w:870, h:340, c:"#1e7a3c", bg:"#eaf5ed"},
-  {id:"alg",  t:"Relationale Algebra",              x:20,  y:710, w:560, h:220, c:"#b42318", bg:"#fcefed"},
-  {id:"db",   t:"Datenbanksystem",                  x:600, y:710, w:270, h:220, c:"#5d6670", bg:"#f1f1ee"},
-  {id:"java", t:"Java-Anbindung",                   x:890, y:710, w:290, h:220, c:"#3b4a9c", bg:"#eef0fa"},
+  {id:"db",   t:"Datenbanksystem",                  x:20,  y:710, w:570, h:220, c:"#5d6670", bg:"#f1f1ee"},
+  {id:"java", t:"Java-Anbindung",                   x:610, y:710, w:570, h:220, c:"#3b4a9c", bg:"#eef0fa"},
 ];
 
 const CM_NODES = [
@@ -694,7 +693,7 @@ const CM_NODES = [
   {id:"joinon",a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"bau",
    e:"Join-Schreibweise mit Schlüsselwort JOIN und der Verknüpfungsbedingung nach ON.", b:"FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID"},
   {id:"joinw", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"bau",
-   e:"Join-Schreibweise mit Komma: Kreuzprodukt im FROM, Verknüpfungsbedingung im WHERE. Fehlt die Bedingung, entsteht das Kreuzprodukt.", b:"FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID"},
+   e:"Join-Schreibweise mit Komma: Tabellen im FROM, Verknüpfungsbedingung im WHERE. Fehlt die Bedingung, wird jede Zeile mit jeder kombiniert (Kreuzprodukt).", b:"FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID"},
   {id:"left",  a:"dql", x:603, y:410, t:"LEFT JOIN", ueb:"frei",
    e:"Wie JOIN, behält aber auch Zeilen der linken Tabelle ohne Partner. Fehlende Werte werden NULL.", b:"Alle Kunden, auch die ohne Bestellung"},
   {id:"aggr",  a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"vor",
@@ -705,39 +704,23 @@ const CM_NODES = [
    e:"Filtert Gruppen nach GROUP BY. WHERE filtert einzelne Zeilen vorher, HAVING ganze Gruppen nachher.", b:"… GROUP BY Wohnort HAVING COUNT(*) > 1"},
 
   /* Datenbanksystem */
-  {id:"dbms",  a:"db", x:735, y:775, t:"DBMS",
+  {id:"dbms",  a:"db", x:305, y:775, t:"DBMS",
    e:"Datenbankmanagementsystem: Programm, das die Datenbank verwaltet, SQL-Anweisungen ausführt und die Daten schützt.", b:"SQLite (in dieser Übung), MySQL/MariaDB"},
-  {id:"db",    a:"db", x:735, y:840, t:"Datenbank",
+  {id:"db",    a:"db", x:305, y:840, t:"Datenbank",
    e:"Sammlung zusammengehöriger Daten, gespeichert in Tabellen.", b:"Die Buchhandlung mit Buch, Verlag, Kunde, Bestellung, Bestellposten"},
-  {id:"tools", a:"db", x:735, y:900, t:"Übung: HTML · InstaHub", ueb:"frei",
+  {id:"tools", a:"db", x:305, y:900, t:"Übung: HTML · InstaHub", ueb:"frei",
    e:"Wir arbeiten ohne installiertes Programm: mit dieser HTML-Übung im Browser und später mit InstaHub.", b:"Reiter „Freies SQL“"},
 
-  /* Relationale Algebra */
-  {id:"proj",  a:"alg", x:95, y:785, t:"Projektion π",
-   e:"Wählt Spalten aus. Entspricht der Spaltenliste hinter SELECT.", b:"π Titel, Preis (Buch)"},
-  {id:"selek", a:"alg", x:230, y:785, t:"Selektion σ",
-   e:"Wählt Zeilen aus, die eine Bedingung erfüllen. Entspricht WHERE.", b:"σ Genre='Krimi' (Buch)"},
-  {id:"kreuz", a:"alg", x:380, y:785, t:"Kreuzprodukt ×",
-   e:"Verbindet jede Zeile der einen mit jeder Zeile der anderen Tabelle. Anzahl Zeilen = Produkt der Zeilenzahlen.", b:"Kunde × Verlag"},
-  {id:"verb",  a:"alg", x:380, y:860, t:"Verbund ⋈",
-   e:"Join: Kreuzprodukt, von dem nur die passenden Zeilen bleiben (Selektion auf die Verknüpfungsbedingung).", b:"Buch ⋈ Buch.VerlagID = Verlag.VerlagID Verlag"},
-  {id:"umben", a:"alg", x:100, y:860, t:"Umbenennung ρ",
-   e:"Gibt einer Relation oder einem Attribut einen neuen Namen, z. B. wenn eine Tabelle zweimal vorkommt.", b:"ρ K2 (Kunde)"},
-  {id:"verein",a:"alg", x:515, y:785, t:"Vereinigung ∪",
-   e:"Alle Zeilen aus beiden Relationen (gleicher Aufbau nötig), Doppelte nur einmal.", b:"Wohnorte der Kunden ∪ Orte der Verlage"},
-  {id:"diff",  a:"alg", x:515, y:860, t:"Differenz −",
-   e:"Zeilen der ersten Relation, die in der zweiten nicht vorkommen.", b:"alle Kunden − Kunden mit Bestellung"},
-
   /* Java */
-  {id:"dbc",   a:"java", x:1035, y:775, t:"DatabaseConnector",
+  {id:"dbc",   a:"java", x:895, y:775, t:"DatabaseConnector",
    e:"Klasse aus den Abiturvorgaben: baut die Verbindung zur Datenbank auf und schickt mit executeStatement(...) eine SQL-Anweisung.", b:"connector.executeStatement(\"SELECT Titel FROM Buch\");"},
-  {id:"qr",    a:"java", x:1035, y:840, t:"QueryResult",
+  {id:"qr",    a:"java", x:895, y:840, t:"QueryResult",
    e:"Enthält das Ergebnis einer Abfrage: getData() liefert ein zweidimensionales String-Array, getColumnNames() die Spaltennamen, getRowCount() die Zeilenzahl.", b:"String[][] daten = connector.getCurrentQueryResult().getData();"},
-  {id:"inj",   a:"java", x:1035, y:900, t:"Sicherheit: SQL-Injection",
+  {id:"inj",   a:"java", x:895, y:900, t:"Sicherheit: SQL-Injection",
    e:"Werden Eingaben ungeprüft in SQL eingebaut, kann ein Angreifer eigene SQL-Befehle einschleusen.", b:"Eingabe: ' OR '1'='1"},
 ];
 
-/* [von, nach, Beschriftung, Krümmung (optional), "eq" = gestrichelt: SQL entspricht Relationaler Algebra] */
+/* [von, nach, Beschriftung, Krümmung (optional)] */
 const CM_EDGES = [
   ["ent","eatt","hat"],
   ["ent","bez","steht in"],
@@ -772,11 +755,6 @@ const CM_EDGES = [
   ["join","left","Sonderform"],
   ["aggr","group","pro Gruppe mit"],
   ["group","having","filtert Gruppen"],
-  ["kreuz","verb","+ Selektion ="],
-  ["sel","proj","", 0, "eq"],
-  ["where","selek","", 0, "eq"],
-  ["joinw","kreuz","", 0, "eq"],
-  ["join","verb","", 0, "eq"],
   ["dbms","db","verwaltet"],
   ["dbc","dbms","schickt SQL an"],
   ["dbc","qr","liefert"],
