@@ -867,11 +867,116 @@ const PSV_NAMES = {P:"Projektion", S:"Selektion", V:"Verbund"};
 const PSV_WHY = {P:"Hier werden Spalten ausgewählt.", S:"Hier werden Zeilen nach einer Bedingung ausgewählt.", V:"Hier werden zwei Tabellen über Fremdschlüssel = Primärschlüssel verknüpft."};
 
 const STUFEN = [
- {n:1, t:"Einfache Abfragen", k:"SELECT, WHERE, ORDER BY, DISTINCT, AND/OR, LIKE, NULL", need:"Grundlagen"},
- {n:2, t:"+ Joins", k:"Tabellen verknüpfen: JOIN … ON, FROM a, b WHERE, LEFT JOIN, Projektion/Selektion/Verbund", need:"Stufe 1"},
+ {n:1, t:"Einfache Abfragen", k:"SELECT, WHERE, ORDER BY, DISTINCT, AND/OR, LIKE, BETWEEN, NULL, UNION", need:"Grundlagen"},
+ {n:2, t:"+ Joins", k:"Tabellen verknüpfen: JOIN … ON, FROM a, b WHERE, LEFT JOIN, Aliasnamen (AS), Projektion/Selektion/Verbund", need:"Stufe 1"},
  {n:3, t:"+ Zählen und Gruppieren", k:"COUNT, SUM, MIN, MAX, GROUP BY", need:"Stufe 1 und 2"},
  {n:4, t:"+ AVG, HAVING, Unterabfragen", k:"Durchschnitt, Gruppen filtern, Abfragen in Abfragen", need:"Stufe 1 bis 3"},
  {n:5, t:"Gemischte Runde", k:"Aufgaben, die alle Stufen kombinieren", need:"Stufe 1 bis 4"}
+];
+
+/* =====================================================================
+   Ergänzungen 18.12.2026 (Evaluation nach Bloom/Anforderungsbereichen)
+   ===================================================================== */
+
+/* Fehler finden, Schritt 2 „Erläutere den Fehler“: je Aufgabe eine richtige
+   Erklärung (ok:1) und zwei typische Fehlvorstellungen mit kurzer Widerlegung. */
+[
+ [{t:"Krimi ist ein Text und muss in einfachen Anführungszeichen stehen. Ohne sie sucht SQL eine Spalte namens Krimi.", ok:1},
+  {t:"Hinter = darf kein Text stehen, für Texte braucht man LIKE.", w:"Doch: Mit = vergleicht man Texte genau, LIKE braucht man nur für Muster mit % oder _."},
+  {t:"Genre ist kein Attribut der Relation Buch.", w:"Genre gehört zu Buch, schau ins Relationenschema."}],
+ [{t:"Die Klauseln stehen in der falschen Reihenfolge: ORDER BY gehört ans Ende, hinter WHERE.", ok:1},
+  {t:"Man kann in einer Abfrage nicht gleichzeitig Zeilen auswählen und sortieren.", w:"Doch, das geht. Es kommt nur auf die Reihenfolge der Klauseln an."},
+  {t:"Hinter ORDER BY muss immer ASC oder DESC stehen.", w:"ASC ist der Standard und darf fehlen."}],
+ [{t:"Titel steht im SELECT, ist aber weder Gruppierungsattribut noch in einer Aggregatfunktion. Eine Gruppe enthält mehrere Titel.", ok:1},
+  {t:"COUNT(*) ist falsch, es muss COUNT(Genre) heißen.", w:"COUNT(*) zählt die Zeilen jeder Gruppe, das ist hier richtig."},
+  {t:"Nach GROUP BY darf im SELECT nur ein einziges Attribut stehen.", w:"Erlaubt sind beliebig viele Gruppierungsattribute und Aggregatfunktionen."}],
+ [{t:"WHERE prüft einzelne Zeilen vor dem Gruppieren, dort gibt es noch keine Anzahl. Die Bedingung gehört in HAVING.", ok:1},
+  {t:"Es muss COUNT(Wohnort) statt COUNT(*) heißen.", w:"Auch COUNT(Wohnort) wäre in WHERE nicht erlaubt. Das Problem ist die Stelle, nicht die Art des Zählens."},
+  {t:"GROUP BY muss vor WHERE stehen.", w:"Die Reihenfolge ist SELECT – FROM – WHERE – GROUP BY. GROUP BY steht hier richtig."}],
+ [{t:"Die Verknüpfungsbedingung Buch.VerlagID = Verlag.VerlagID fehlt. Ohne sie wird jedes Buch mit jedem Verlag kombiniert.", ok:1},
+  {t:"Zwei Tabellen darf man nur mit JOIN verknüpfen, nicht mit einem Komma.", w:"Beide Schreibweisen sind richtig: FROM Buch, Verlag WHERE … und FROM Buch JOIN Verlag ON …"},
+  {t:"Name ist mehrdeutig, weil es in beiden Tabellen vorkommt.", w:"Name gibt es nur in Verlag. Mehrdeutig ist ein Attribut nur, wenn es in mehreren Tabellen vorkommt."}],
+ [{t:"Eine Aggregatfunktion darf nicht in WHERE stehen. Den Durchschnitt berechnet man in einer Unterabfrage.", ok:1},
+  {t:"Statt WHERE muss hier HAVING stehen.", w:"HAVING filtert Gruppen. Hier sollen aber einzelne Bücher mit dem Durchschnitt aller Bücher verglichen werden."},
+  {t:"AVG(Preis) muss in Anführungszeichen stehen.", w:"Dann wäre es ein Text und kein berechneter Wert mehr."}],
+ [{t:"KundenNr gibt es in Kunde und in Bestellung. Ohne Tabellennamen ist nicht klar, welche gemeint ist.", ok:1},
+  {t:"Vorname und Datum stammen aus verschiedenen Tabellen und dürfen nicht zusammen im SELECT stehen.", w:"Genau dafür verknüpft man Tabellen: um Attribute aus beiden auszugeben."},
+  {t:"Die Bedingung muss Kunde.KundenNr = Bestellung.BestellNr heißen.", w:"Verknüpft wird Fremdschlüssel = Primärschlüssel, also KundenNr mit KundenNr."}],
+ [{t:"Kein Buch ist gleichzeitig Krimi und Roman. Mit AND ist die Bedingung für keine Zeile wahr, gemeint ist OR.", ok:1},
+  {t:"Zwei Bedingungen für dasselbe Attribut sind in SQL verboten.", w:"Das ist erlaubt, z. B. Preis > 10 AND Preis < 20."},
+  {t:"Das zweite Genre muss in Klammern stehen.", w:"Klammern ändern hier nichts. Das Problem ist die Logik von AND."}],
+ [{t:"NULL ist kein Wert, ein Vergleich mit = ist nie wahr. Richtig ist IS NULL.", ok:1},
+  {t:"NULL muss in Anführungszeichen stehen.", w:"Dann suchst du den Text „NULL“, nicht den fehlenden Wert."},
+  {t:"Autor ist der Primärschlüssel und darf deshalb nicht NULL sein.", w:"Der Primärschlüssel von Buch ist ISBN. Bei Autor darf ein Wert fehlen."}],
+ [{t:"Die Unterabfrage liefert mehrere Autoren. Mit = darf sie nur einen Wert liefern, richtig ist IN.", ok:1},
+  {t:"Eine Unterabfrage darf nicht dieselbe Tabelle verwenden wie die äußere Abfrage.", w:"Das ist erlaubt, z. B. beim Vergleich mit dem Durchschnittspreis aller Bücher."},
+  {t:"Die Unterabfrage muss hinter FROM stehen, nicht hinter WHERE.", w:"Unterabfragen hinter WHERE sind der Normalfall in unserer Reihe."}],
+ [{t:"Verknüpft werden muss der Fremdschlüssel Buch.VerlagID mit dem Primärschlüssel Verlag.VerlagID. ISBN passt nie zu einer VerlagID.", ok:1},
+  {t:"Bei JOIN darf keine Bedingung hinter ON stehen, sie gehört in WHERE.", w:"Bei JOIN … ON steht die Verknüpfungsbedingung genau hinter ON."},
+  {t:"Ort ist kein Attribut von Verlag.", w:"Verlag(VerlagID, Name, Ort): Ort gehört zu Verlag."}],
+ [{t:"Gruppiert werden muss nach Genre. Bei GROUP BY Titel ist jedes Buch eine eigene Gruppe und die Anzahl überall 1.", ok:1},
+  {t:"Im SELECT fehlt das Attribut Titel.", w:"Gesucht ist je Genre eine Zeile. Titel gehört gar nicht ins Ergebnis."},
+  {t:"COUNT(*) muss COUNT(Titel) heißen.", w:"Das ändert nichts: Solange nach Titel gruppiert wird, ist jede Gruppe ein Buch."}],
+ [{t:"COUNT(Genre) zählt nur Bücher, bei denen ein Genre eingetragen ist. Ein Buch ohne Genre (NULL) fehlt.", ok:1},
+  {t:"COUNT braucht immer GROUP BY.", w:"Ohne GROUP BY fasst COUNT alle Zeilen zu einer Ergebniszeile zusammen. Das ist hier gewollt."},
+  {t:"COUNT(Genre) zählt die verschiedenen Genres, nicht die Bücher.", w:"Verschiedene Werte zählt nur COUNT(DISTINCT Genre). COUNT(Genre) zählt alle Zeilen mit Genre."}]
+].forEach((e, i) => FEHLER[i].erkl = e);
+
+/* Neue Bausteine-Aufgaben (hinten angehängt, Fortschritt bleibt gültig) */
+BAU.push(
+ {stufe:1, topic:"BETWEEN",
+  task:"Gib Titel und Preis aller Bücher von 12 € bis 15 € aus, nach Preis sortiert.",
+  tiles:["SELECT","Titel, Preis","FROM","Buch","WHERE","Preis","BETWEEN","12","AND","15","ORDER BY","Preis"],
+  extra:["OR","Preis > 12","DESC"],
+  sol:"SELECT Titel, Preis FROM Buch WHERE Preis BETWEEN 12 AND 15 ORDER BY Preis",
+  hint:"BETWEEN a AND b prüft, ob ein Wert zwischen a und b liegt.",
+  merke:"BETWEEN 12 AND 15 schließt beide Grenzen ein. Es bedeutet dasselbe wie Preis >= 12 AND Preis <= 15."},
+ {stufe:1, topic:"UNION",
+  task:"Gib alle Orte aus, an denen ein Kunde wohnt oder ein Verlag seinen Sitz hat. Jeder Ort soll nur einmal erscheinen.",
+  tiles:["SELECT","Wohnort","FROM","Kunde","UNION","SELECT","Ort","FROM","Verlag"],
+  extra:["AND","DISTINCT","JOIN"],
+  sol:"SELECT Wohnort FROM Kunde UNION SELECT Ort FROM Verlag",
+  hint:"Zwei Abfragen, deren Ergebnisse zu einer Liste zusammengeführt werden.",
+  merke:"UNION hängt die Ergebnisse zweier Abfragen untereinander und entfernt doppelte Zeilen. Beide Abfragen müssen gleich viele Spalten liefern."},
+ {stufe:2, topic:"Alias · Tabelle in zwei Rollen",
+  task:"Gib Vor- und Nachnamen aller Kunden aus, die im selben Ort wohnen wie Lina. Lina selbst soll nicht erscheinen.",
+  tiles:["SELECT","k2.Vorname, k2.Nachname","FROM","Kunde AS k1","JOIN","Kunde AS k2","ON","k1.Wohnort = k2.Wohnort","WHERE","k1.Vorname = 'Lina'","AND","k2.KundenNr <> k1.KundenNr"],
+  extra:["Kunde","k1.KundenNr = k2.KundenNr","OR"],
+  sol:"SELECT k2.Vorname, k2.Nachname FROM Kunde AS k1 JOIN Kunde AS k2 ON k1.Wohnort = k2.Wohnort WHERE k1.Vorname = 'Lina' AND k2.KundenNr <> k1.KundenNr",
+  hint:"Kunde kommt zweimal vor: k1 ist Lina, k2 sind die anderen Kunden. Verbunden wird über den gleichen Wohnort.",
+  merke:"Mit Aliasnamen (AS) kann man dieselbe Tabelle in zwei Rollen verwenden. Jede Rolle bekommt einen eigenen Namen, z. B. k1 und k2."}
+);
+
+/* Abfragen beurteilen (neuer Aufgabentyp in den SQL-Stufen) */
+const BEURTEIL = [
+ {stufe:4, art:"vergleich", topic:"Drei Abfragen, eine Frage",
+  task:"Gesucht sind Vor- und Nachname aller Kunden, die noch nie bestellt haben. Drei Mitschüler schlagen diese Abfragen vor. Beurteile jede Abfrage. Du kannst sie vorher ausführen.",
+  options:["liefert das Gesuchte","liefert etwas anderes"],
+  rows:[
+   {name:"A", sql:"SELECT Vorname, Nachname FROM Kunde\nWHERE KundenNr NOT IN (SELECT KundenNr FROM Bestellung)", ok:"liefert das Gesuchte",
+    why:"Die Unterabfrage liefert alle Kunden, die schon bestellt haben. NOT IN lässt genau die übrigen übrig: Ben Fischer."},
+   {name:"B", sql:"SELECT Vorname, Nachname FROM Kunde LEFT JOIN Bestellung\n  ON Kunde.KundenNr = Bestellung.KundenNr\nWHERE Bestellung.BestellNr IS NULL", ok:"liefert das Gesuchte",
+    why:"Der LEFT JOIN behält auch Kunden ohne Bestellung, bei ihnen ist BestellNr NULL. Ergebnis: Ben Fischer."},
+   {name:"C", sql:"SELECT Vorname, Nachname FROM Kunde JOIN Bestellung\n  ON Kunde.KundenNr <> Bestellung.KundenNr", ok:"liefert etwas anderes",
+    why:"C kombiniert jeden Kunden mit jeder Bestellung eines anderen Kunden: 40 Zeilen, Ben Fischer allein achtmal. „Ungleich“ heißt nicht „hat keinen Partner“."}
+  ],
+  merke:"Zwei verschiedene Abfragen können gleich richtig sein. Ob eine Abfrage stimmt, entscheidet ihre Bedeutung, nicht ihre Schreibweise."},
+ {stufe:3, art:"robust", topic:"Richtig für diese Daten, aber nicht allgemein",
+  task:"Die Frage lautet: „Wie viele Bestellungen hat jeder Kunde aufgegeben?“ Ein Mitschüler schreibt die Abfrage unten. Führe sie aus, dann noch einmal mit zwei zusätzlichen Datensätzen.",
+  sql:"SELECT Nachname, COUNT(*)\nFROM Kunde JOIN Bestellung ON Kunde.KundenNr = Bestellung.KundenNr\nGROUP BY Nachname",
+  extraSql:"INSERT INTO Kunde VALUES (7, 'Lea', 'Schulz', 'Bonn');\nINSERT INTO Bestellung VALUES (109, '2026-12-05', 7);",
+  frage:"Beurteile die Abfrage: Stimmt die Aussage oder stimmt sie nicht?",
+  options:["stimmt","stimmt nicht"],
+  rows:[
+   {t:"Mit den ursprünglichen Daten stimmen die angezeigten Zahlen.", ok:"stimmt", why:"Schulz 3, Becker 2, Kaya 1, Neumann 1, Wolf 1 ist richtig gezählt. Der Fehler fällt mit diesen Daten nicht auf."},
+   {t:"Haben zwei Kunden denselben Nachnamen, werden ihre Bestellungen zusammengezählt.", ok:"stimmt", why:"Mit Lea Schulz steht bei Schulz plötzlich 4, obwohl Lina 3 und Lea 1 Bestellung hat. Gruppiert wird nach dem Nachnamen, nicht nach dem Kunden."},
+   {t:"Kunden ohne Bestellung fehlen im Ergebnis.", ok:"stimmt", why:"Ben Fischer hat keine Bestellung. Der normale JOIN lässt ihn weg, gefragt war aber nach jedem Kunden."},
+   {t:"Das Problem lässt sich lösen, indem man nach Vorname gruppiert.", ok:"stimmt nicht", why:"Auch Vornamen können doppelt vorkommen. Eindeutig ist nur der Primärschlüssel KundenNr."},
+   {t:"COUNT(*) zählt hier auch Kunden ohne Bestellung mit.", ok:"stimmt nicht", why:"Nach dem normalen JOIN gibt es für Kunden ohne Bestellung gar keine Zeile, die gezählt werden könnte."}
+  ],
+  aufgabe2:"Verbessere die Abfrage. Gib KundenNr, Nachname und die Anzahl der Bestellungen aus. Auch Kunden ohne Bestellung sollen erscheinen (mit 0). Geprüft wird mit den zusätzlichen Datensätzen.",
+  sol:"SELECT Kunde.KundenNr, Nachname, COUNT(Bestellung.BestellNr)\nFROM Kunde LEFT JOIN Bestellung ON Kunde.KundenNr = Bestellung.KundenNr\nGROUP BY Kunde.KundenNr, Nachname",
+  merke:"Eine Abfrage ist erst richtig, wenn sie für alle denkbaren Daten stimmt. Gruppiere nach dem Primärschlüssel, nicht nach einem Namen, der zufällig eindeutig ist."}
 ];
 
 </script>
@@ -1052,6 +1157,7 @@ const CM_EDGES = [
      mc     – eine Antwort wählen: frage, opts (HTML erlaubt), ok (Index), why, merke
      liste  – mehrere Zeilen je einer Kategorie zuordnen: frage, options, rows[{t, ok, why}], merke
      create – CREATE TABLE schreiben, geprüft über das entstandene Schema
+     insert – INSERT schreiben, geprüft über das eingefügte Tupel (eigene DB-Kopie)
    Kontext: er:true (ER-Diagramm der Buchhandlung), sqlNF / sqlDB (Tabelle zeigen), html (Text)
    ===================================================================== */
 const ENTWURF = [
@@ -1198,7 +1304,7 @@ const ENTWURF = [
    why:"Kunde und Wohnort hängen von KundenNr ab, Verlagsort hängt vom Verlag ab. Diese transitiven Abhängigkeiten werden ausgelagert.",
    merke:"Zur 3. NF: Attribute, die von einem Nicht-Schlüsselattribut abhängen, mit diesem in eine eigene Relation auslagern. Das Ergebnis ist unser Schema der Buchhandlung."}
  ]},
- {key:"create", gruppe:"ddl", label:"Vom Entwurf zu CREATE TABLE", items:[
+ {key:"create", gruppe:"ddl", label:"CREATE TABLE und INSERT", items:[
   {type:"create",
    frage:"Lege die Relation Autor(<u>AutorID</u>, Vorname, Nachname, Geburtsjahr) aus Version 2 mit CREATE TABLE an. AutorID und Geburtsjahr sind ganze Zahlen.",
    start:"CREATE TABLE Autor (\n  \n);",
@@ -1211,7 +1317,15 @@ const ENTWURF = [
    pre:"CREATE TABLE Autor (AutorID INTEGER PRIMARY KEY, Vorname TEXT, Nachname TEXT, Geburtsjahr INTEGER);",
    tables:{verfasst:{cols:["ISBN","AutorID"], pk:["ISBN","AutorID"], fk:{ISBN:"Buch", AutorID:"Autor"}}},
    sol:"CREATE TABLE verfasst (\n  ISBN TEXT REFERENCES Buch(ISBN),\n  AutorID INTEGER REFERENCES Autor(AutorID),\n  PRIMARY KEY (ISBN, AutorID)\n);",
-   merke:"Ein zusammengesetzter Primärschlüssel steht am Ende: PRIMARY KEY (A, B). Fremdschlüssel: REFERENCES Tabelle(Attribut) oder FOREIGN KEY (A) REFERENCES Tabelle(A)."}
+   merke:"Ein zusammengesetzter Primärschlüssel steht am Ende: PRIMARY KEY (A, B). Fremdschlüssel: REFERENCES Tabelle(Attribut) oder FOREIGN KEY (A) REFERENCES Tabelle(A)."},
+  {type:"insert",
+   frage:"Die Buchhandlung nimmt ein neues Buch ins Sortiment: „Die Verwandlung“ von Franz Kafka, ISBN 978-3-0000-0013-3, Preis 9,50 €, Jahr 2024, Genre Roman, Verlag Seitenwind. Füge das Buch mit INSERT in die Tabelle Buch ein.",
+   start:"INSERT INTO Buch (ISBN, Titel, Autor, Preis, Jahr, Genre, VerlagID)\nVALUES ();",
+   table:"Buch", key:"ISBN",
+   row:{ISBN:"978-3-0000-0013-3", Titel:"Die Verwandlung", Autor:"Franz Kafka", Preis:9.5, Jahr:2024, Genre:"Roman", VerlagID:2},
+   hinweis:{VerlagID:"Den Verlag gibt man über den Fremdschlüssel an. Schau in der Tabelle Verlag nach, welche VerlagID Seitenwind hat.", Preis:"Kommazahlen schreibt man in SQL mit Punkt: 9.5"},
+   sol:"INSERT INTO Buch (ISBN, Titel, Autor, Preis, Jahr, Genre, VerlagID)\nVALUES ('978-3-0000-0013-3', 'Die Verwandlung', 'Franz Kafka', 9.5, 2024, 'Roman', 2);",
+   merke:"INSERT INTO Tabelle (Attribute) VALUES (Werte) fügt ein Tupel ein. Texte stehen in Anführungszeichen, Kommazahlen mit Punkt. Für den Fremdschlüssel trägt man den Primärschlüsselwert des Partners ein (Seitenwind = 2)."}
  ]}
 ];
 const ENTWURF_GRUPPEN = {er:{t:"ER-Modell", c:"#7a2e9a"}, nf:{t:"Normalisierung", c:"#8a5a00"}, ddl:{t:"Brücke zu SQL", c:"#0f6e6e"}};
@@ -1804,7 +1918,7 @@ function routeLabel(route){
 const doneCount = sec => Object.keys(prog[sec]||{}).length;
 function sqlDoneTotal(stufe){
   let d = 0, n = 0;
-  [["bau",BAU],["vor",VOR],["fehler",FEHLER]].forEach(([sec,arr]) => arr.forEach((x,i) => { if (stufe && x.stufe !== stufe) return; n++; if (isDone(sec,i)) d++; }));
+  [["bau",BAU],["vor",VOR],["fehler",FEHLER],["beurteilen",BEURTEIL]].forEach(([sec,arr]) => arr.forEach((x,i) => { if (stufe && x.stufe !== stufe) return; n++; if (isDone(sec,i)) d++; }));
   if (!stufe || stufe === 2) { n += PSV.length; d += doneCount("psv"); }
   return [d, n];
 }
@@ -1839,7 +1953,7 @@ function navBtns(i, n, go){
 }
 
 /* ---------- Bereich 2: SQL-Stufenleiter ---------- */
-const TYPNAMEN = {bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", psv:"Projektion, Selektion, Verbund"};
+const TYPNAMEN = {bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", beurteilen:"Abfragen beurteilen", psv:"Projektion, Selektion, Verbund"};
 const sqlState = {stufe:1, typ:"bau"};
 const stageIdx = arr => arr.map((_,i)=>i).filter(i => arr[i].stufe === sqlState.stufe);
 const posS = (arr, gi) => stageIdx(arr).indexOf(gi) + 1;
@@ -1856,13 +1970,14 @@ function sqlTypen(){
   if (BAU.some(x=>x.stufe===sqlState.stufe)) t.push("bau");
   if (VOR.some(x=>x.stufe===sqlState.stufe)) t.push("vor");
   if (FEHLER.some(x=>x.stufe===sqlState.stufe)) t.push("fehler");
+  if (BEURTEIL.some(x=>x.stufe===sqlState.stufe)) t.push("beurteilen");
   if (sqlState.stufe === 2) t.push("psv");
   return t;
 }
 function setStufe(s){
   sqlState.stufe = s;
   const fix = (arr, i) => arr[i] && arr[i].stufe === s ? i : (stageIdx(arr)[0] ?? 0);
-  bauIdx = fix(BAU, bauIdx); vorIdx = fix(VOR, vorIdx); fIdx = fix(FEHLER, fIdx);
+  bauIdx = fix(BAU, bauIdx); vorIdx = fix(VOR, vorIdx); fIdx = fix(FEHLER, fIdx); bIdx = fix(BEURTEIL, bIdx);
   if (!sqlTypen().includes(sqlState.typ)) sqlState.typ = "bau";
 }
 function sqlHeadRender(){
@@ -1876,7 +1991,7 @@ function sqlHeadRender(){
       el("span",{class:"st-p"}, `${d}/${n}`));
   }));
   const typen = sqlTypen();
-  const cnt = typ => { const arr = {bau:BAU, vor:VOR, fehler:FEHLER}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
+  const cnt = typ => { const arr = {bau:BAU, vor:VOR, fehler:FEHLER, beurteilen:BEURTEIL}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
   const tabs = el("div",{class:"subnav"}, typen.map(typ => el("button",{class:"b"+(sqlState.typ===typ?" primary":""), onclick:()=>{ sqlState.typ = typ; sqlRender(); }}, TYPNAMEN[typ], " ", el("span",{class:"count"}, cnt(typ)))));
   const daten = datenDetails();
   h.append(areaHead("sql", el("div",{},
@@ -1887,7 +2002,7 @@ function sqlHeadRender(){
 }
 function sqlRender(){
   sqlHeadRender();
-  ({bau:bauRender, vor:vorRender, fehler:fehlerRender, psv:psvRender})[sqlState.typ]();
+  ({bau:bauRender, vor:vorRender, fehler:fehlerRender, beurteilen:beurtRender, psv:psvRender})[sqlState.typ]();
 }
 
 /* Projektion, Selektion, Verbund */
@@ -1942,7 +2057,7 @@ function renderArea(area){
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
   const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
-  ({mc:itemMC, liste:itemListe, create:itemCreate, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler})[item.type](card, item, st, done, i, () => renderArea(area));
+  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler})[item.type](card, item, st, done, i, () => renderArea(area));
   card.append(el("div",{class:"btns"}, ...navBtns(i, sub.items.length, goI)));
   root.append(card);
 }
@@ -2011,6 +2126,38 @@ function itemCreate(card, item, st, done, i){
     el("button",{class:"b primary", onclick:check},"Prüfen"),
     el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }},"Lösung zeigen"),
     el("button",{class:"b", onclick:()=>{ $("#free-sql").value = (item.pre ? item.pre + "\n" : "") + st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), fb);
+}
+function itemInsert(card, item, st, done, i){
+  card.append(el("div",{class:"task", html:`<b>Aufgabe ${i+1}: </b>` + item.frage}));
+  card.append(el("div",{class:"small muted"},"Geprüft wird in einer eigenen Kopie der Datenbank. Die Daten der anderen Aufgaben bleiben unverändert."));
+  const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ??= item.start;
+  ta.addEventListener("input", () => { st.text = ta.value; });
+  const fb = el("div",{class:"fb"}), out = el("div",{});
+  const check = () => {
+    const d = freshDb(); let msg = null; out.innerHTML = "";
+    const vorher = run(`SELECT COUNT(*) FROM ${item.table}`, d).rows[0][0];
+    try { d.run(st.text); } catch(e) { msg = "Die Anweisung ist fehlerhaft: " + translateError(e.message); }
+    if (!msg) {
+      const r = run(`SELECT * FROM ${item.table} WHERE ${item.key} = '${String(item.row[item.key]).replace(/'/g,"''")}'`, d);
+      const nachher = run(`SELECT COUNT(*) FROM ${item.table}`, d).rows[0][0];
+      if (!r.rows.length) msg = `Es wurde kein Tupel mit ${item.key} ${item.row[item.key]} eingefügt. Stimmt die ${item.key}?`;
+      else if (nachher - vorher !== 1) msg = `Es sollte genau ein Tupel eingefügt werden, es sind aber ${nachher - vorher}.`;
+      else {
+        for (const [col, val] of Object.entries(item.row)) {
+          const k = r.cols.findIndex(c => c.toLowerCase() === col.toLowerCase());
+          if (norm(r.rows[0][k]) !== norm(val)) { msg = `Der Wert für ${col} stimmt nicht: eingetragen ist ${r.rows[0][k] === null ? "NULL" : fmt(r.rows[0][k])}.` + (item.hinweis && item.hinweis[col] ? " " + item.hinweis[col] : ""); break; }
+        }
+        out.append(el("div",{class:"zone-label"},"Das eingefügte Tupel"), resultTable(r));
+      }
+    }
+    d.close();
+    if (msg) { fb.className = "fb bad show"; fb.textContent = msg; }
+    else { okFb(fb, "Richtig!", "Das Buch steht mit allen Werten in der Tabelle.", item.merke); done(); }
+  };
+  card.append(ta, el("div",{class:"btns"},
+    el("button",{class:"b primary", onclick:check},"Prüfen"),
+    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }},"Lösung zeigen"),
+    el("button",{class:"b", onclick:()=>{ $("#free-sql").value = st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), fb, out);
 }
 function itemOrdnen(card, item, st, done, i, rerender){
   card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
@@ -2389,16 +2536,32 @@ function fehlerRender(){
     }}, c[0]), " ");
   });
   card.append(box);
-  if (st.found) { fb1.className="fb ok show"; fb1.append(el("b",{},"Richtig erkannt. "), T.why); }
+  if (st.found) { fb1.className="fb ok show"; fb1.append(el("b",{},"Richtig erkannt. "), T.erkl ? "Hier liegt der Fehler." : T.why); }
   else if (st.misses.length) { fb1.className="fb bad show"; fb1.textContent="Dieser Teil ist in Ordnung. Suche weiter."; }
   card.append(fb1);
   card.append(el("div",{class:"btns"},
     el("button",{class:"b", onclick:()=>{ outF.innerHTML=""; outF.append(el("div",{class:"zone-label"},"Was die fehlerhafte Abfrage in SQLite liefert"), resultTable(run(wrongSql))); }},"Fehlerhafte Abfrage ausführen"),
-    st.found ? null : el("button",{class:"b", onclick:()=>{ st.found=true; fehlerRender(); }},"Auflösen")));
+    st.found && st.erklOk ? null : el("button",{class:"b", onclick:()=>{ st.found=true; if (T.erkl) st.erklPick = T.erkl.findIndex(e=>e.ok); st.erklOk=true; fehlerRender(); }},"Auflösen")));
   const outF = el("div",{});
   card.append(outF);
 
-  card.append(el("h3",{},"Schritt 2: Korrigiere die Abfrage"));
+  if (T.erkl) {
+    card.append(el("h3",{},"Schritt 2: Erläutere den Fehler"));
+    if (!st.found) card.append(el("div",{class:"small muted"},"Finde zuerst die Fehlerstelle."));
+    else {
+      card.append(el("div",{class:"small muted"},"Welche Erklärung trifft den Fehler?"));
+      st.erklOrder ||= shuffle(T.erkl.map((_,k)=>k));
+      const fbE = el("div",{class:"fb"});
+      card.append(el("div",{class:"mc"}, st.erklOrder.map(k => el("button",{class:"mc-opt"+(st.erklPick===k?(T.erkl[k].ok?" right":" wrong"):""), onclick:()=>{ st.erklPick=k; if (T.erkl[k].ok) st.erklOk=true; fehlerRender(); }}, T.erkl[k].t))), fbE);
+      if (st.erklPick !== undefined) {
+        const E = T.erkl[st.erklPick];
+        if (E.ok) { fbE.className="fb ok show"; fbE.append(el("b",{},"Richtig erläutert. "), T.why); }
+        else { fbE.className="fb bad show"; fbE.append(el("b",{},"Diese Erklärung trifft es nicht. "), E.w); }
+      }
+    }
+  }
+  const fertig = () => st.found && (!T.erkl || st.erklOk);
+  card.append(el("h3",{}, T.erkl ? "Schritt 3: Korrigiere die Abfrage" : "Schritt 2: Korrigiere die Abfrage"));
   const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text;
   ta.addEventListener("input",()=>{ st.text = ta.value; });
   const fb2 = el("div",{class:"fb"}), out2 = el("div",{});
@@ -2406,7 +2569,7 @@ function fehlerRender(){
     el("button",{class:"b primary", onclick:()=>{
       const exp = run(T.sol), got = run(st.text); out2.innerHTML="";
       const c = compare(exp, got, isOrdered(T.sol));
-      if (c.ok) { okFb(fb2, "Richtig korrigiert!", st.found ? "" : "Markiere in Schritt 1 noch die Fehlerstelle.", T.merke); if (st.found) markDone("fehler", fIdx); }
+      if (c.ok) { okFb(fb2, "Richtig korrigiert!", fertig() ? "" : (st.found ? "Wähle in Schritt 2 noch die passende Erklärung." : "Markiere in Schritt 1 noch die Fehlerstelle."), T.merke); if (fertig()) markDone("fehler", fIdx); }
       else { fb2.className="fb bad show"; fb2.textContent=c.msg; }
       if (!got.error) out2.append(resultTable(got));
       card.querySelector(".pills").replaceWith(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
@@ -2414,6 +2577,68 @@ function fehlerRender(){
     el("button",{class:"b", onclick:()=>{ st.text=wrongSql; ta.value=wrongSql; }},"Zurücksetzen"),
     el("button",{class:"b", onclick:()=>{ fb2.className="fb info show"; fb2.innerHTML=""; fb2.append("Eine mögliche Korrektur:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
     ...navS(FEHLER, fIdx, i=>{fIdx=i; fehlerRender();})), fb2, out2);
+  root.append(card);
+}
+
+/* ---------- Abfragen beurteilen ---------- */
+let bIdx = 0;
+const beurtState = {};
+function beurtRender(){
+  const T = BEURTEIL[bIdx], root = $("#sql-body"); root.innerHTML = "";
+  const st = beurtState[bIdx] ||= {sel:{}, out:{}, text:T.sql || ""};
+  const card = el("div",{class:"card"});
+  const rerender = () => beurtRender();
+  card.append(pillsS("beurteilen", BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();}));
+  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(BEURTEIL,bIdx)}: `), T.task));
+  const listeOk = () => T.rows.every((r,k) => st.sel[k] === r.ok);
+  const zeile = (r, k, kopf) => {
+    const row = el("div",{class:"liste-row"}, kopf,
+      el("div",{class:"psv-btns"}, T.options.map(o => el("button",{class:"b small"+(st.sel[k]===o?(o===r.ok?" right":" wrong"):""), onclick:()=>{ st.sel[k]=o; rerender(); }}, o))));
+    if (st.sel[k]) row.append(el("div",{class:"fb show "+(st.sel[k]===r.ok?"ok":"bad")}, st.sel[k]===r.ok ? el("span",{}, el("b",{},"Richtig. "), r.why) : "Nicht ganz. Führe die Abfrage aus und schau dir das Ergebnis genau an."));
+    return row;
+  };
+  if (T.art === "vergleich") {
+    const box = el("div",{class:"liste"});
+    T.rows.forEach((r,k) => {
+      const out = el("div",{});
+      if (st.out[k]) out.append(resultTable(run(r.sql)));
+      const kopf = el("div",{}, el("b",{},"Abfrage " + r.name), el("pre",{class:"sql"}, r.sql),
+        el("div",{class:"btns"}, el("button",{class:"b small", onclick:()=>{ st.out[k]=!st.out[k]; rerender(); }}, st.out[k] ? "Ergebnis ausblenden" : "Ausführen")), out);
+      box.append(zeile(r, k, kopf));
+    });
+    card.append(box);
+    if (listeOk()) { const f = el("div",{}); okFb(f, "Alles richtig beurteilt.", "", T.merke); card.append(f); if (!isDone("beurteilen", bIdx)) markDone("beurteilen", bIdx); }
+  } else {
+    const modDb = () => { const d = freshDb(); d.run(T.extraSql); return d; };
+    const runMod = sql => { const d = modDb(); const r = run(sql, d); d.close(); return r; };
+    card.append(el("pre",{class:"sql"}, T.sql));
+    const out1 = el("div",{}), out2 = el("div",{});
+    if (st.out.a) out1.append(el("div",{class:"zone-label"},"Mit den Daten der Buchhandlung"), resultTable(run(T.sql)));
+    if (st.out.b) out2.append(el("div",{class:"zone-label"},"Mit den zusätzlichen Datensätzen"), resultTable(runMod(T.sql)));
+    card.append(el("div",{class:"btns"},
+      el("button",{class:"b", onclick:()=>{ st.out.a=true; rerender(); }},"1. Ausführen"),
+      el("button",{class:"b", onclick:()=>{ st.out.b=true; rerender(); }},"2. Mit zusätzlichen Datensätzen ausführen")), out1);
+    card.append(el("div",{class:"small muted"},"Zusätzliche Datensätze (nur für diese Aufgabe, die Buchhandlung bleibt unverändert):"), el("pre",{class:"sql"}, T.extraSql), out2);
+    card.append(el("h3",{},"Schritt 1: " + T.frage));
+    const box = el("div",{class:"liste"});
+    T.rows.forEach((r,k) => box.append(zeile(r, k, el("div",{class:"liste-t"}, r.t))));
+    card.append(box);
+    card.append(el("h3",{},"Schritt 2: " + T.aufgabe2));
+    const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text;
+    ta.addEventListener("input",()=>{ st.text = ta.value; });
+    const fb = el("div",{class:"fb"}), out3 = el("div",{});
+    card.append(ta, el("div",{class:"btns"},
+      el("button",{class:"b primary", onclick:()=>{
+        const exp = runMod(T.sol), got = runMod(st.text); out3.innerHTML = "";
+        const c = compare(exp, got, isOrdered(T.sol));
+        if (c.ok) { okFb(fb, "Richtig verbessert!", listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen.", T.merke); if (listeOk() && !isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".pills").replaceWith(pillsS("beurteilen", BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();})); } }
+        else { fb.className="fb bad show"; fb.textContent=c.msg; }
+        if (!got.error) out3.append(el("div",{class:"zone-label"},"Ergebnis mit den zusätzlichen Datensätzen"), resultTable(got));
+      }},"Verbesserung prüfen"),
+      el("button",{class:"b", onclick:()=>{ st.text=T.sql; ta.value=T.sql; }},"Zurücksetzen"),
+      el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen")), fb, out3);
+  }
+  card.append(el("div",{class:"btns"}, ...navS(BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();})));
   root.append(card);
 }
 
