@@ -91,6 +91,11 @@ ul.tight{margin:6px 0;padding-left:20px}
 ul.tight li{margin:3px 0}
 .kbd{font-family:var(--mono);background:#efeee9;border-radius:3px;padding:0 4px}
 details summary{cursor:pointer;color:var(--accent)}
+.abi-fokus{display:inline-block;font-size:.7rem;font-weight:700;color:#fff;background:#1d5fa8;border-radius:4px;padding:1px 6px;margin:0 0 3px;letter-spacing:.02em;text-transform:none}
+.abi-item.fokus{border:2px solid #1d5fa8;background:#eef4fb}
+.abi-col.fokus{border:2px solid #1d5fa8;background:#eef4fb}
+.abi-item.now.fokus{border-color:#d98e04;background:#fff4d6;box-shadow:0 0 0 3px #1d5fa8}
+.abi-legende{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0 0;align-items:center}
 .abi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:8px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .abi-col{background:#f7f7f4;border:1px solid var(--line);border-radius:8px;padding:8px}
 .abi-col h3{font-size:.82rem;margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
@@ -194,15 +199,17 @@ table.zu select{font-size:.9rem;padding:3px}
       <p class="small muted">Die fünf Inhaltsfelder des Kernlehrplans mit ihren Schwerpunkten, nach den Abiturvorgaben 2027. Alles davon kann im Abitur drankommen.</p>
       <div class="abi-grid">
         <div class="abi-col"><h3>Daten und ihre Strukturierung</h3>
-          <div class="abi-item">Objekte und Klassen<small>Implementationsdiagramme, Listen, Stapel, Schlangen, Bäume, Graphen</small></div>
+          <div class="abi-item">Objekte und Klassen<small>Implementationsdiagramme</small></div>
+          <div class="abi-item fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Lineare Datenstrukturen<small>Array (bis zweidimensional), Stapel (Stack), Schlange (Queue), lineare Liste (List)</small></div>
+          <div class="abi-item fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Nicht-lineare Datenstrukturen<small>Binärbaum, binärer Suchbaum, Graph</small></div>
           <div class="abi-arrow"><span class="pfeil">⬇</span> Unser aktuelles Thema</div>
-          <div class="abi-item now">Datenbanken<small>ER-Modell, Relationenschema, Normalisierung, SQL, Java: DatabaseConnector und QueryResult</small></div>
+          <div class="abi-item now fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Datenbanken<small>ER-Modell, Relationenschema, Normalisierung, SQL, Java: DatabaseConnector und QueryResult</small></div>
         </div>
         <div class="abi-col"><h3>Algorithmen</h3>
           <div class="abi-item">Analyse, Entwurf und Implementierung von Algorithmen<small>Struktogramme</small></div>
           <div class="abi-item">Algorithmen in ausgewählten informatischen Kontexten<small>Kommunikation in Netzwerken (Client, Server)</small></div>
         </div>
-        <div class="abi-col"><h3>Formale Sprachen und Automaten</h3>
+        <div class="abi-col fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><h3>Formale Sprachen und Automaten</h3>
           <div class="abi-item also">Syntax und Semantik einer Programmiersprache<small>Java und <b>SQL</b></small></div>
           <div class="abi-item">Endliche Automaten und Kellerautomaten</div>
           <div class="abi-item">Grammatiken regulärer und kontextfreier Sprachen</div>
@@ -219,7 +226,8 @@ table.zu select{font-size:.9rem;padding:3px}
           <div class="abi-item">Grenzen der Automatisierung</div>
         </div>
       </div>
-      <p class="small muted" style="margin:8px 0 0">Gestrichelt umrandet: Hier spielen Datenbanken und SQL ebenfalls eine Rolle. Quelle: Vorgaben Zentralabitur 2027 Informatik, abitur.nrw.</p>
+      <div class="abi-legende"><span><span class="abi-fokus">★ Abi-Schwerpunkt</span> besonderer Fokus fürs schriftliche Abitur (Klausurtypen)</span><span>Orange: unser aktuelles Thema</span><span>Gestrichelt: Hier kommen Datenbanken und SQL ebenfalls vor.</span></div>
+      <p class="small muted" style="margin:6px 0 0">Quelle: Vorgaben Zentralabitur 2027 Informatik, abitur.nrw.</p>
     </div>
     <div class="card">
       <h2>Concept Map: Datenbanken und SQL</h2>
