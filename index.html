@@ -164,20 +164,87 @@ button.wrong{background:var(--bad-soft);border-color:#f0b8b0;color:var(--bad)}
 table.zu tr.ok td{background:var(--ok-soft)}
 table.zu tr.bad td{background:var(--bad-soft)}
 table.zu select{font-size:.9rem;padding:3px}
+
+/* ---------- Bereiche, Stufenleiter ---------- */
+nav button{position:relative}
+nav button.active{border-bottom-color:var(--ac,var(--accent))}
+nav button .nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75rem;font-weight:700;margin-right:6px}
+nav button.frei{margin-left:auto;color:var(--ac);font-weight:600}
+nav button[data-tab="instahub"]{color:#8a8f96}
+.nr.big{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;font-size:1rem;margin-right:8px}
+.area-head{border-top:5px solid var(--ac);background:linear-gradient(var(--bg),#fff 80px)}
+.area-head h2{color:var(--ac);display:flex;align-items:center;font-size:1.2rem}
+.zus-line{font-size:.9rem;line-height:2}
+.chip{border:1px solid var(--ac);background:var(--bg);color:var(--ac);border-radius:14px;padding:2px 10px;font-size:.85rem;font-weight:600;cursor:pointer}
+.chip:hover{filter:brightness(.95)}
+.zus{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px 8px;align-items:center;margin:10px 0 14px;max-width:820px}
+.zus-box{border:2px solid var(--ac);background:var(--bg);color:var(--ac);border-radius:10px;padding:10px;font-weight:700;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:6px}
+.zus-box .nr{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#fff;font-size:.8rem}
+.zus-arr{font-size:.78rem;color:var(--muted);text-align:center;font-style:italic}
+.zus-arr.up{font-size:.85rem;color:#1e7a3c}
+@media (max-width:700px){.zus{grid-template-columns:1fr}.zus>div:empty{display:none}.zus-arr span{display:block}}
+.leiter{display:flex;align-items:flex-end;gap:6px;margin:10px 0;flex-wrap:wrap}
+.stufe{flex:1;min-width:120px;min-height:calc(46px + var(--h)*16px);border:1px solid #9fd3ae;background:#f3faf5;border-radius:8px 8px 2px 2px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:6px 10px;text-align:left;color:#1e7a3c;position:relative}
+.stufe:hover{background:#e3f3e7}
+.stufe.current{background:#1e7a3c;color:#fff;border-color:#1e7a3c}
+.stufe.mix{border-style:dashed}
+.stufe .st-nr{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.stufe .st-t{font-weight:600;font-size:.92rem}
+.stufe .st-p{font-size:.75rem;opacity:.85}
+.stufe.fertig .st-p::after{content:" ✓"}
+.stufe-info{font-size:.92rem;margin:6px 0 12px;padding:8px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.subnav .count{font-size:.72rem;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:1px 6px}
+.subnav .b.primary .count{background:rgba(255,255,255,.25);color:#fff}
+.area-head .b.primary{background:var(--ac);border-color:var(--ac)}
+details.daten{margin-top:12px}
+.gruppen{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.gruppe{border-left:4px solid var(--gc);padding:2px 0 2px 10px}
+.gruppe-t{font-size:.78rem;font-weight:700;color:var(--gc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.gruppe .b.primary{background:var(--gc);border-color:var(--gc)}
+.api{font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0 10px}
+.mc{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.mc-opt{text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;cursor:pointer;font-size:.95rem;font-family:inherit}
+.mc-opt:hover{background:#fff6c9}
+.mc-opt.right{background:var(--ok-soft);border-color:#9fd3ae}
+.mc-opt.wrong{background:var(--bad-soft);border-color:#f0b8b0}
+.psv,.liste{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.psv-row,.liste-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fcfcfa}
+.psv-row code{display:block;margin-bottom:6px;font-size:.98rem}
+.liste-t{margin-bottom:6px}
+.psv-btns{display:flex;gap:6px;flex-wrap:wrap}
+.psv-row .fb,.liste-row .fb{margin-top:6px}
+button.b.small{padding:5px 10px;font-size:.85rem}
+.kontext{margin:8px 0;padding:8px 12px;background:#f7f7f4;border:1px solid var(--line);border-radius:8px;font-size:.95rem;line-height:1.8}
+.kontext u{text-decoration-thickness:2px}
+.er-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff;margin:6px 0 10px}
+.er-wrap svg{display:block;width:100%;min-width:640px;height:auto;max-height:430px}
+.code-ans,.code-pool{font-family:var(--mono);font-size:.9rem;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.code-ans{min-height:60px;border:2px dashed var(--line);background:#fcfcfa}
+.code-line{white-space:pre;border:1px solid #c3c8e6;background:#f2f3fb;border-radius:5px;padding:5px 8px;cursor:pointer;overflow-x:auto}
+.code-line:hover{background:#e4e7f7}
+.code-line.used{visibility:hidden;height:0;padding:0;border:0;margin:-2px 0}
+.chunks.code{line-height:1.6;display:flex;flex-direction:column;gap:3px}
+.chunks.code .chunk{white-space:pre;display:block}
+.jvor-in{font-family:var(--mono);font-size:.95rem;padding:7px 10px;border:1px solid var(--line);border-radius:6px;min-width:240px}
+.baustelle{text-align:center;padding:40px 20px;background:repeating-linear-gradient(45deg,#fff8e1,#fff8e1 18px,#fff 18px,#fff 36px);border:2px dashed #d98e04}
+.baustelle .schild{font-size:3.5rem;line-height:1}
+.baustelle h2{font-size:1.3rem;margin:10px 0}
+.baustelle p{max-width:560px;margin:8px auto;background:#fff;padding:4px 8px;border-radius:6px}
 </style>
 </head>
 <body>
 <header>
   <h1>SQL-Training: Buchhandlung</h1>
-  <div class="sub">Informatik LK Q2 · Grundbegriffe, Abfragen bauen, Ergebnisse vorhersagen, Fehler finden</div>
+  <div class="sub">Informatik LK Q2 · Grundlagen, SQL-Abfragen, Datenbank entwerfen, SQL in Java</div>
   <div class="banner" id="banner"><b>Beispieldatenbank Buchhandlung (Version 1).</b> Gemeinsame Datenbank der Reihe. Titel und Autoren sind echt; Ausgaben (ISBN, Jahr, Preis), Verlage und Kunden sind erfunden.</div>
   <nav id="nav">
-    <button data-tab="start" class="active">Start &amp; Datenbank</button>
-    <button data-tab="begriffe">Grundbegriffe <span class="count" id="c-begriffe"></span></button>
-    <button data-tab="bau">Abfragen bauen <span class="count" id="c-bau"></span></button>
-    <button data-tab="vor">Ergebnis vorhersagen <span class="count" id="c-vor"></span></button>
-    <button data-tab="fehler">Fehler finden <span class="count" id="c-fehler"></span></button>
-    <button data-tab="frei">Freies SQL</button>
+    <button data-tab="start" class="active">Start</button>
+    <button data-tab="grundlagen" style="--ac:#1d5fa8"><span class="nr">1</span>Grundlagen <span class="count" id="c-grundlagen"></span></button>
+    <button data-tab="sql" style="--ac:#1e7a3c"><span class="nr">2</span>SQL-Abfragen <span class="count" id="c-sql"></span></button>
+    <button data-tab="entwurf" style="--ac:#7a2e9a"><span class="nr">3</span>Datenbank entwerfen <span class="count" id="c-entwurf"></span></button>
+    <button data-tab="java" style="--ac:#3b4a9c"><span class="nr">4</span>SQL in Java <span class="count" id="c-java"></span></button>
+    <button data-tab="instahub" style="--ac:#5d6670">🚧 InstaHub</button>
+    <button data-tab="frei" class="frei" style="--ac:#0f6e6e">Freies SQL</button>
   </nav>
 </header>
 <main>
@@ -185,13 +252,15 @@ table.zu select{font-size:.9rem;padding:3px}
 
   <section id="tab-start" hidden>
     <div class="card">
-      <h2>So funktioniert die Übung</h2>
+      <h2>So ist die Übung aufgebaut</h2>
+      <p>Die Übung hat vier Bereiche. Sie gehören zusammen: Im Mittelpunkt steht SQL.</p>
+      <div class="zus" id="zus"></div>
       <ul class="tight">
-        <li><b>Grundbegriffe:</b> Zeige Relation, Attribut, Tupel und Attributwert direkt an der Tabelle, prüfe, welches Attribut als Primärschlüssel taugt, verbinde Fremdschlüssel und notiere Relationenschemata.</li>
-        <li><b>Abfragen bauen:</b> Setze aus Bausteinen eine SQL-Abfrage zusammen. Nicht alle Bausteine werden gebraucht. Klicke in die Lücke zwischen zwei Bausteinen, um dort einzufügen. Mit „Selbst schreiben“ tippst du die Abfrage wie in der Klausur frei.</li>
-        <li><b>Ergebnis vorhersagen:</b> Ermittle die Ergebnistabelle ohne Computer, so wie im Abitur. Trage sie ein und lass sie prüfen.</li>
-        <li><b>Fehler finden:</b> Klicke auf die fehlerhafte Stelle, dann korrigiere die Abfrage.</li>
-        <li><b>Freies SQL:</b> Probiere beliebige Abfragen auf der Datenbank aus.</li>
+        <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. In jeder Stufe gibt es <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>.</li>
+        <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Am Ende wird aus dem Entwurf ein CREATE TABLE.</li>
+        <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
+        <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline.</p>
       <div id="overall"></div>
@@ -252,14 +321,22 @@ table.zu select{font-size:.9rem;padding:3px}
     </div>
   </section>
 
-  <section id="tab-begriffe" hidden></section>
-  <section id="tab-bau" hidden></section>
-  <section id="tab-vor" hidden></section>
-  <section id="tab-fehler" hidden></section>
+  <section id="tab-grundlagen" hidden><div id="area-head-grundlagen"></div><div id="tab-begriffe"></div></section>
+  <section id="tab-sql" hidden><div id="sql-head"></div><div id="sql-body"></div></section>
+  <section id="tab-entwurf" hidden></section>
+  <section id="tab-java" hidden></section>
+  <section id="tab-instahub" hidden>
+    <div class="card baustelle">
+      <div class="schild">🚧</div>
+      <h2>InstaHub: Hier wird noch gebaut</h2>
+      <p>Dieser Bereich bekommt später Übungen zu den InstaHub-Tabellen, mit denen wir im Unterricht arbeiten.</p>
+      <p class="muted small">Bis dahin: Alles, was du in den Bereichen 1 bis 4 an der Buchhandlung übst, funktioniert in InstaHub genauso. Nur die Tabellen heißen anders.</p>
+    </div>
+  </section>
 
   <section id="tab-frei" hidden>
     <div class="card">
-      <h2>Freies SQL</h2>
+      <h2 style="color:#0f6e6e">Freies SQL</h2>
       <p class="small muted">Hier kannst du alles ausprobieren, auch CREATE TABLE, INSERT, UPDATE und DELETE. Mehrere Anweisungen trennst du mit Semikolon. Änderungen bleiben nur bis zum Neuladen der Seite. Um eigene Tabellen anzulegen, etwa eine eigene Tabelle Buch, starte mit einer leeren Datenbank.</p>
       <div class="small" id="free-status"></div>
       <textarea class="sql" id="free-sql" spellcheck="false">SELECT * FROM Buch;</textarea>
@@ -654,6 +731,152 @@ const ZU_MERKE = "Relation = Tabelle, Attribut = Spalte, Tupel = Zeile, Attribut
  "Liefert die Unterabfrage mehrere Werte, vergleicht man mit IN, nicht mit =."
 ].forEach((m, i) => FEHLER[i].merke = m);
 
+/* =====================================================================
+   SQL-Stufenleiter: Zuordnung der Aufgaben zu den Stufen
+   1 = SELECT/WHERE/ORDER BY/DISTINCT/NULL, 2 = + Joins,
+   3 = + Zählen und Gruppieren, 4 = + AVG, HAVING, Unterabfragen,
+   5 = gemischte Runde. Neue Aufgaben werden HINTEN angehängt,
+   damit der gespeicherte Fortschritt (Index) gültig bleibt.
+   ===================================================================== */
+[1,1,1,2,2,3,3,4,4,4].forEach((s,i) => BAU[i].stufe = s);
+[1,1,3,3,2,4,2,4,3,3].forEach((s,i) => VOR[i].stufe = s);
+[1,1,3,4,2,4,2,1,1,4].forEach((s,i) => FEHLER[i].stufe = s);
+
+BAU.push(
+ {stufe:1, topic:"AND",
+  task:"Gib Titel und Preis aller Bücher von Michael Ende aus, die weniger als 15 € kosten.",
+  tiles:["SELECT","Titel, Preis","FROM","Buch","WHERE","Autor = 'Michael Ende'","AND","Preis < 15"],
+  extra:["OR","Preis > 15","Autor = Michael Ende"],
+  sol:"SELECT Titel, Preis FROM Buch WHERE Autor = 'Michael Ende' AND Preis < 15",
+  hint:"Beide Bedingungen müssen gleichzeitig gelten.",
+  merke:"AND verlangt, dass beide Bedingungen erfüllt sind. OR reicht, wenn eine von beiden erfüllt ist."},
+ {stufe:1, topic:"LIKE",
+  task:"Gib die Titel aller Bücher aus, deren Titel mit „Der“ beginnt.",
+  tiles:["SELECT","Titel","FROM","Buch","WHERE","Titel","LIKE","'Der%'"],
+  extra:["=","'%Der'","'Der'"],
+  sol:"SELECT Titel FROM Buch WHERE Titel LIKE 'Der%'",
+  hint:"Mit LIKE vergleicht man mit einem Muster. % steht für beliebig viele Zeichen.",
+  merke:"LIKE vergleicht mit einem Muster: % steht für beliebig viele Zeichen, _ für genau ein Zeichen. 'Der%' heißt: beginnt mit „Der“."},
+ {stufe:2, topic:"LEFT JOIN",
+  task:"Gib die Vornamen aller Kunden mit den Nummern ihrer Bestellungen aus. Auch Kunden ohne Bestellung sollen erscheinen.",
+  tiles:["SELECT","Kunde.Vorname, Bestellung.BestellNr","FROM","Kunde","LEFT JOIN","Bestellung","ON","Kunde.KundenNr = Bestellung.KundenNr"],
+  extra:["JOIN","WHERE","Kunde.KundenNr = Bestellung.BestellNr"],
+  sol:"SELECT Kunde.Vorname, Bestellung.BestellNr FROM Kunde LEFT JOIN Bestellung ON Kunde.KundenNr = Bestellung.KundenNr",
+  hint:"Ein normaler JOIN lässt Kunden ohne passende Bestellung weg. Der LEFT JOIN behält alle Zeilen der linken Tabelle.",
+  merke:"LEFT JOIN behält alle Zeilen der linken Tabelle (hier Kunde). Fehlt ein Partner, stehen in den Spalten der rechten Tabelle NULL-Werte."},
+ {stufe:2, topic:"JOIN · WHERE",
+  task:"Gib Datum und Nachname des Kunden für alle Bestellungen von Kunden aus Bonn aus. Nutze JOIN … ON.",
+  tiles:["SELECT","Bestellung.Datum, Kunde.Nachname","FROM","Bestellung","JOIN","Kunde","ON","Bestellung.KundenNr = Kunde.KundenNr","WHERE","Kunde.Wohnort = 'Bonn'"],
+  extra:["AND","Bestellung.BestellNr = Kunde.KundenNr","HAVING"],
+  sol:"SELECT Bestellung.Datum, Kunde.Nachname FROM Bestellung JOIN Kunde ON Bestellung.KundenNr = Kunde.KundenNr WHERE Kunde.Wohnort = 'Bonn'",
+  hint:"Erst verknüpfen (JOIN … ON), dann mit WHERE die Zeilen auswählen.",
+  merke:"Die Verknüpfungsbedingung steht bei JOIN hinter ON, weitere Bedingungen wie gewohnt in WHERE."},
+ {stufe:3, topic:"GROUP BY · Join",
+  task:"Gib für jeden Verlag, der Bücher im Sortiment hat, den Namen und die Anzahl seiner Bücher aus.",
+  tiles:["SELECT","Verlag.Name, COUNT(*)","FROM","Verlag","JOIN","Buch","ON","Verlag.VerlagID = Buch.VerlagID","GROUP BY","Verlag.Name"],
+  extra:["Buch.Titel","SUM(*)","WHERE"],
+  sol:"SELECT Verlag.Name, COUNT(*) FROM Verlag JOIN Buch ON Verlag.VerlagID = Buch.VerlagID GROUP BY Verlag.Name",
+  hint:"Erst Verlag und Buch verknüpfen, dann nach dem Verlag gruppieren und je Gruppe zählen.",
+  merke:"Join und GROUP BY lassen sich kombinieren: Erst werden die Tabellen verknüpft, dann wird gruppiert."},
+ {stufe:3, topic:"SUM · GROUP BY",
+  task:"Wie viele Exemplare wurden von jedem Buch insgesamt bestellt? Gib die ISBN und die Summe aus.",
+  tiles:["SELECT","ISBN, SUM(Anzahl)","FROM","Bestellposten","GROUP BY","ISBN"],
+  extra:["COUNT(Anzahl)","BestellNr","Buch"],
+  sol:"SELECT ISBN, SUM(Anzahl) FROM Bestellposten GROUP BY ISBN",
+  hint:"Eine Gruppe pro ISBN. Die bestellten Exemplare stehen im Attribut Anzahl und müssen addiert werden.",
+  merke:"SUM addiert die Werte einer Spalte, COUNT zählt Zeilen. „Wie viele Exemplare“ heißt hier SUM(Anzahl)."},
+ {stufe:4, topic:"AVG · HAVING",
+  task:"Gib jedes Genre mit dem Durchschnittspreis seiner Bücher aus, aber nur Genres, deren Durchschnittspreis über 15 € liegt.",
+  tiles:["SELECT","Genre, AVG(Preis)","FROM","Buch","GROUP BY","Genre","HAVING","AVG(Preis) > 15"],
+  extra:["WHERE","AVG(Preis) >= 15","Preis > 15"],
+  sol:"SELECT Genre, AVG(Preis) FROM Buch GROUP BY Genre HAVING AVG(Preis) > 15",
+  hint:"Die Bedingung betrifft den Durchschnitt einer Gruppe, nicht einzelne Bücher.",
+  merke:"AVG berechnet den Durchschnitt. Bedingungen an den Durchschnitt einer Gruppe stehen in HAVING."},
+ {stufe:4, topic:"Unterabfrage · MAX",
+  task:"Gib den Titel des teuersten Buches aus.",
+  tiles:["SELECT","Titel","FROM","Buch","WHERE","Preis =","(","SELECT","MAX(Preis)","FROM","Buch",")"],
+  extra:["ORDER BY","MAX(Titel)","IN"],
+  sol:"SELECT Titel FROM Buch WHERE Preis = (SELECT MAX(Preis) FROM Buch)",
+  hint:"Die Unterabfrage liefert den höchsten Preis. Gesucht ist das Buch mit genau diesem Preis.",
+  merke:"Liefert die Unterabfrage genau einen Wert (z. B. MAX), kann man mit = vergleichen."},
+ {stufe:5, topic:"Join · GROUP BY · HAVING",
+  task:"Welche Kunden haben insgesamt mehr als 2 Exemplare bestellt? Gib Vorname, Nachname und die Summe der Exemplare aus.",
+  tiles:["SELECT","Vorname, Nachname, SUM(Anzahl)","FROM","Kunde","JOIN","Bestellung","ON","Kunde.KundenNr = Bestellung.KundenNr","JOIN","Bestellposten","ON","Bestellung.BestellNr = Bestellposten.BestellNr","GROUP BY","Kunde.KundenNr, Vorname, Nachname","HAVING","SUM(Anzahl) > 2"],
+  extra:["WHERE","COUNT(*) > 2"],
+  sol:"SELECT Vorname, Nachname, SUM(Anzahl) FROM Kunde JOIN Bestellung ON Kunde.KundenNr = Bestellung.KundenNr JOIN Bestellposten ON Bestellung.BestellNr = Bestellposten.BestellNr GROUP BY Kunde.KundenNr, Vorname, Nachname HAVING SUM(Anzahl) > 2",
+  hint:"Stufe 2: drei Tabellen verknüpfen. Stufe 3: je Kunde gruppieren und summieren. Stufe 4: Gruppen mit HAVING filtern.",
+  merke:"Große Abfragen baut man schrittweise: erst verknüpfen, dann Zeilen filtern, dann gruppieren, dann Gruppen filtern."},
+ {stufe:5, topic:"Unterabfrage · Join",
+  task:"Gib die Namen aller Verlage aus, von denen noch nie ein Buch bestellt wurde.",
+  tiles:["SELECT","Name","FROM","Verlag","WHERE","VerlagID","NOT IN","(","SELECT","Buch.VerlagID","FROM","Buch","JOIN","Bestellposten","ON","Buch.ISBN = Bestellposten.ISBN",")"],
+  extra:["IN","Bestellung"],
+  sol:"SELECT Name FROM Verlag WHERE VerlagID NOT IN (SELECT Buch.VerlagID FROM Buch JOIN Bestellposten ON Buch.ISBN = Bestellposten.ISBN)",
+  hint:"Die Unterabfrage liefert alle Verlage, von denen schon etwas bestellt wurde. Gesucht sind die übrigen.",
+  merke:"In einer Unterabfrage darf alles stehen, was du kennst, auch ein Join."},
+ {stufe:5, topic:"Join · GROUP BY · ORDER BY",
+  task:"Gib für jeden angegebenen Wohnort (nicht NULL) die Anzahl der Bestellungen aus, die meisten zuerst.",
+  tiles:["SELECT","Wohnort, COUNT(*)","FROM","Kunde","JOIN","Bestellung","ON","Kunde.KundenNr = Bestellung.KundenNr","WHERE","Wohnort IS NOT NULL","GROUP BY","Wohnort","ORDER BY","COUNT(*) DESC"],
+  extra:["Wohnort = NULL","HAVING","COUNT(*) ASC"],
+  sol:"SELECT Wohnort, COUNT(*) FROM Kunde JOIN Bestellung ON Kunde.KundenNr = Bestellung.KundenNr WHERE Wohnort IS NOT NULL GROUP BY Wohnort ORDER BY COUNT(*) DESC",
+  hint:"Reihenfolge der Klauseln: SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY.",
+  merke:"Man darf auch nach einem Aggregat sortieren, z. B. ORDER BY COUNT(*) DESC."}
+);
+
+VOR.push(
+ {stufe:1, topic:"OR · ORDER BY", sql:"SELECT Titel, Preis\nFROM Buch\nWHERE Genre = 'Krimi' OR Preis > 22\nORDER BY Preis",
+  merke:"Bei OR genügt eine erfüllte Bedingung. Ein Tupel, das beide erfüllt, erscheint trotzdem nur einmal."},
+ {stufe:2, topic:"LEFT JOIN", sql:"SELECT Buch.Titel, Bestellposten.BestellNr\nFROM Buch LEFT JOIN Bestellposten\n  ON Buch.ISBN = Bestellposten.ISBN\nWHERE Buch.Preis <= 12",
+  note:"Ein Buch, das nie bestellt wurde, erscheint beim LEFT JOIN trotzdem.",
+  merke:"Beim LEFT JOIN bekommt eine Zeile ohne Partner NULL in den Spalten der rechten Tabelle. Ein Buch mit zwei Bestellungen erscheint zweimal."},
+ {stufe:4, topic:"AVG", sql:"SELECT AVG(Preis)\nFROM Buch\nWHERE Autor = 'J. R. R. Tolkien'",
+  merke:"AVG = Summe der Werte geteilt durch ihre Anzahl. NULL-Werte werden dabei nicht mitgezählt."},
+ {stufe:4, topic:"Unterabfrage · AVG", sql:"SELECT Titel\nFROM Buch\nWHERE Preis > (SELECT AVG(Preis) FROM Buch)\n  AND Genre = 'Fantasy'",
+  note:"Der Durchschnittspreis aller Bücher beträgt 17,00 €.",
+  merke:"Erst die Unterabfrage auswerten (ein Wert), dann die äußere Abfrage wie gewohnt."},
+ {stufe:5, topic:"WHERE · GROUP BY · HAVING", sql:"SELECT Genre, COUNT(*)\nFROM Buch\nWHERE Preis < 20\nGROUP BY Genre\nHAVING COUNT(*) >= 2",
+  merke:"Reihenfolge der Auswertung: FROM, WHERE (Zeilen), GROUP BY, HAVING (Gruppen), SELECT."},
+ {stufe:5, topic:"Join · MAX · GROUP BY", sql:"SELECT Verlag.Name, MAX(Buch.Preis)\nFROM Verlag JOIN Buch\n  ON Verlag.VerlagID = Buch.VerlagID\nGROUP BY Verlag.Name",
+  merke:"Ein Verlag ohne Bücher (Buchfink) fällt beim normalen JOIN weg und bildet deshalb keine Gruppe."}
+);
+
+FEHLER.push(
+ {stufe:2, topic:"Join-Bedingung", task:"Gesucht: jeder Buchtitel mit dem Ort seines Verlags.",
+  chunks:[["SELECT Titel, Ort"],["FROM Buch JOIN Verlag"],["ON Buch.ISBN = Verlag.VerlagID",1]],
+  why:"Verknüpft wird immer Fremdschlüssel = passender Primärschlüssel. ISBN hat mit VerlagID nichts zu tun, deshalb ist das Ergebnis leer. Richtig ist Buch.VerlagID = Verlag.VerlagID.",
+  sol:"SELECT Titel, Ort FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID",
+  merke:"Für die Join-Bedingung schaut man ins Schema: Welcher Fremdschlüssel (↑) zeigt auf welchen Primärschlüssel?"},
+ {stufe:3, topic:"Falsche Gruppe", task:"Gesucht: jedes Genre mit der Anzahl seiner Bücher.",
+  chunks:[["SELECT Genre, COUNT(*)"],["FROM Buch"],["GROUP BY"],["Titel",1]],
+  why:"Gruppiert werden muss nach dem Attribut, für das man je eine Zeile möchte, hier Genre. Gruppiert man nach Titel, bildet jedes Buch eine eigene Gruppe und COUNT(*) ist überall 1.",
+  sol:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre",
+  merke:"Das Attribut hinter GROUP BY bestimmt, wofür es je eine Ergebniszeile gibt („je Genre“ → GROUP BY Genre)."},
+ {stufe:3, topic:"COUNT und NULL", task:"Gesucht: die Anzahl aller Bücher im Sortiment.",
+  chunks:[["SELECT"],["COUNT(Genre)",1],["FROM Buch"]],
+  why:"COUNT(Genre) zählt nur Bücher, bei denen ein Genre eingetragen ist. „Buch der Lieder“ hat kein Genre (NULL) und fehlt deshalb: 11 statt 12.",
+  sol:"SELECT COUNT(*) FROM Buch",
+  merke:"Alle Zeilen zählt man mit COUNT(*). COUNT(Attribut) übergeht NULL-Werte."}
+);
+
+/* Projektion, Selektion, Verbund: Teile einer Abfrage zuordnen (Stufe 2) */
+const PSV = [
+ {sql:[["SELECT Titel, Preis","P"],["FROM Buch",""],["WHERE Preis < 14","S"]],
+  merke:"SELECT wählt Spalten aus (Projektion), WHERE wählt Zeilen aus (Selektion)."},
+ {sql:[["SELECT Titel, Name","P"],["FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID","V"],["WHERE Ort = 'Köln'","S"]],
+  merke:"Der Verbund (Join) setzt Zeilen aus zwei Tabellen zusammen, die über Fremdschlüssel = Primärschlüssel zusammenpassen."},
+ {sql:[["SELECT Vorname, Datum","P"],["FROM Kunde, Bestellung WHERE Kunde.KundenNr = Bestellung.KundenNr","V"],["AND Wohnort = 'Bonn'","S"]],
+  merke:"Nicht jede WHERE-Bedingung ist eine Selektion: Fremdschlüssel = Primärschlüssel ist die Verbundbedingung, auch wenn sie in WHERE steht."}
+];
+const PSV_NAMES = {P:"Projektion", S:"Selektion", V:"Verbund"};
+const PSV_WHY = {P:"Hier werden Spalten ausgewählt.", S:"Hier werden Zeilen nach einer Bedingung ausgewählt.", V:"Hier werden zwei Tabellen über Fremdschlüssel = Primärschlüssel verknüpft."};
+
+const STUFEN = [
+ {n:1, t:"Einfache Abfragen", k:"SELECT, WHERE, ORDER BY, DISTINCT, AND/OR, LIKE, NULL", need:"Grundlagen"},
+ {n:2, t:"+ Joins", k:"Tabellen verknüpfen: JOIN … ON, FROM a, b WHERE, LEFT JOIN, Projektion/Selektion/Verbund", need:"Stufe 1"},
+ {n:3, t:"+ Zählen und Gruppieren", k:"COUNT, SUM, MIN, MAX, GROUP BY", need:"Stufe 1 und 2"},
+ {n:4, t:"+ AVG, HAVING, Unterabfragen", k:"Durchschnitt, Gruppen filtern, Abfragen in Abfragen", need:"Stufe 1 bis 3"},
+ {n:5, t:"Gemischte Runde", k:"Aufgaben, die alle Stufen kombinieren", need:"Stufe 1 bis 4"}
+];
+
 </script>
 
 <script>
@@ -675,19 +898,19 @@ const CM_AREAS = [
 
 const CM_NODES = [
   /* ER-Modell */
-  {id:"ent",  a:"er", x:300, y:80,  t:"Entitätstyp",
+  {id:"ent",  a:"er", x:300, y:80,  ueb:"entwurf/er-eab", t:"Entitätstyp",
    e:"Eine Art von Dingen der realen Welt, über die man Daten speichern will. Im Chen-Diagramm ein Rechteck.", b:"Buch, Kunde, Verlag"},
-  {id:"bez",  a:"er", x:110, y:80,  t:"Beziehungstyp",
+  {id:"bez",  a:"er", x:110, y:80,  ueb:"entwurf/er-eab", t:"Beziehungstyp",
    e:"Verbindet Entitätstypen miteinander. Im Chen-Diagramm eine Raute, beschriftet mit einem Verb.", b:"Verlag – gibtAuf – Buch"},
-  {id:"eatt", a:"er", x:300, y:160, t:"Attribut (ER)",
+  {id:"eatt", a:"er", x:300, y:160, ueb:"entwurf/er-eab", t:"Attribut (ER)",
    e:"Eine Eigenschaft eines Entitätstyps. Im Chen-Diagramm eine Ellipse; Schlüsselattribute werden unterstrichen.", b:"Titel, Preis, ISBN (unterstrichen)"},
-  {id:"kard", a:"er", x:110, y:160, t:"Kardinalität",
+  {id:"kard", a:"er", x:110, y:160, ueb:"entwurf/er-kard", t:"Kardinalität",
    e:"Gibt an, mit wie vielen Entitäten der anderen Seite eine Entität in Beziehung stehen kann.", b:"Ein Verlag gibt viele Bücher heraus, ein Buch hat genau einen Verlag: 1 : n"},
-  {id:"k11",  a:"er", x:55, y:240, t:"1 : 1",
+  {id:"k11",  a:"er", x:55, y:240, ueb:"entwurf/er-kard", t:"1 : 1",
    e:"Jeder Entität ist höchstens eine Entität der anderen Seite zugeordnet. Der Fremdschlüssel kommt auf eine der beiden Seiten.", b:"Person – besitzt – Personalausweis"},
-  {id:"k1n",  a:"er", x:120, y:240, t:"1 : n",
+  {id:"k1n",  a:"er", x:120, y:240, ueb:"entwurf/er-kard", t:"1 : n",
    e:"Eine Entität auf der 1-Seite gehört zu vielen auf der n-Seite. Im Relationenschema bekommt die n-Seite den Fremdschlüssel.", b:"Buch(ISBN, …, ↑VerlagID)"},
-  {id:"knm",  a:"er", x:185, y:240, t:"n : m",
+  {id:"knm",  a:"er", x:185, y:240, ueb:"entwurf/er-kard", t:"n : m",
    e:"Viele zu viele. Im Relationenschema wird daraus eine eigene Tabelle mit zwei Fremdschlüsseln.", b:"Bestellposten(↑BestellNr, ↑ISBN, Anzahl)"},
 
   /* Relationales Modell */
@@ -707,21 +930,21 @@ const CM_NODES = [
    e:"Kurzschreibweise für den Aufbau einer Tabelle: Name, Attribute, Schlüssel. Alle Schemata zusammen ergeben das Datenbankschema.", b:"Buch(ISBN, Titel, Autor, Preis, Jahr, Genre, ↑VerlagID)"},
 
   /* Normalisierung */
-  {id:"red",  a:"nf", x:1020, y:80,  t:"Redundanz",
+  {id:"red",  a:"nf", x:1020, y:80,  ueb:"entwurf/nf-anom", t:"Redundanz",
    e:"Dieselbe Information ist mehrfach gespeichert. Das kostet Platz und führt leicht zu Widersprüchen.", b:"Verlagsort steht bei jedem Buch des Verlags erneut"},
-  {id:"anom", a:"nf", x:1020, y:160, t:"Anomalien",
+  {id:"anom", a:"nf", x:1020, y:160, ueb:"entwurf/nf-anom", t:"Anomalien",
    e:"Probleme in schlecht aufgebauten Tabellen: Einfüge-, Lösch- und Änderungsanomalie.", b:"Ändert ein Verlag seinen Ort, müssen viele Zeilen geändert werden."},
-  {id:"nf1",  a:"nf", x:940, y:240, t:"1. NF",
+  {id:"nf1",  a:"nf", x:940, y:240, ueb:"entwurf/nf-bestimmen", t:"1. NF",
    e:"Alle Attributwerte sind atomar: In jeder Zelle steht nur ein einzelner Wert.", b:"Nicht: Autor = 'Pratchett, Gaiman'"},
-  {id:"nf2",  a:"nf", x:1020, y:240, t:"2. NF",
+  {id:"nf2",  a:"nf", x:1020, y:240, ueb:"entwurf/nf-bestimmen", t:"2. NF",
    e:"1. NF und jedes Nicht-Schlüsselattribut hängt vom ganzen Primärschlüssel ab, nicht nur von einem Teil.", b:"Titel hängt nur von ISBN ab, nicht von (BestellNr, ISBN)"},
-  {id:"nf3",  a:"nf", x:1100, y:240, t:"3. NF",
+  {id:"nf3",  a:"nf", x:1100, y:240, ueb:"entwurf/nf-bestimmen", t:"3. NF",
    e:"2. NF und kein Nicht-Schlüsselattribut hängt von einem anderen Nicht-Schlüsselattribut ab.", b:"Verlagsort hängt von VerlagID ab → eigene Tabelle Verlag"},
 
   /* SQL: anlegen & ändern */
-  {id:"create", a:"ddl", x:155, y:420, t:"CREATE TABLE", ueb:"frei",
+  {id:"create", a:"ddl", x:155, y:420, t:"CREATE TABLE", ueb:"entwurf/create",
    e:"Legt eine neue Tabelle mit ihren Attributen und Datentypen an.", b:"CREATE TABLE Buch (ISBN TEXT, Titel TEXT, Preis REAL)"},
-  {id:"keys",  a:"ddl", x:155, y:495, t:"PRIMARY KEY · FOREIGN KEY", ueb:"frei",
+  {id:"keys",  a:"ddl", x:155, y:495, t:"PRIMARY KEY · FOREIGN KEY", ueb:"entwurf/create",
    e:"Legt beim Anlegen fest, welches Attribut Primärschlüssel ist und welches auf eine andere Tabelle verweist.", b:"FOREIGN KEY (VerlagID) REFERENCES Verlag(VerlagID)"},
   {id:"ins",   a:"ddl", x:75, y:580, t:"INSERT", ueb:"frei",
    e:"Fügt neue Datensätze in eine Tabelle ein.", b:"INSERT INTO Kunde VALUES (9, 'Mia', 'Lang', 'Bonn')"},
@@ -731,37 +954,37 @@ const CM_NODES = [
    e:"Löscht Datensätze. Ohne WHERE werden alle Zeilen gelöscht!", b:"DELETE FROM Kunde WHERE KundenNr = 9"},
 
   /* SQL: abfragen */
-  {id:"sel",   a:"dql", x:790, y:515, t:"SELECT … FROM (Projektion)", ueb:"bau",
+  {id:"sel",   a:"dql", x:790, y:515, t:"SELECT … FROM (Projektion)", ueb:"sql/1/bau",
    e:"Grundgerüst jeder Abfrage: SELECT nennt die Spalten, FROM die Tabelle(n). Das Ergebnis ist wieder eine Tabelle. Das Auswählen von Spalten heißt Projektion.", b:"SELECT Titel, Preis FROM Buch"},
-  {id:"where", a:"dql", x:430, y:575, t:"WHERE (Selektion)", ueb:"bau",
+  {id:"where", a:"dql", x:430, y:575, t:"WHERE (Selektion)", ueb:"sql/1/bau",
    e:"Filtert Zeilen: Nur Datensätze, die die Bedingung erfüllen, kommen ins Ergebnis. Das Auswählen von Zeilen heißt Selektion.", b:"SELECT Titel FROM Buch WHERE Genre = 'Krimi'"},
-  {id:"order", a:"dql", x:720, y:410, t:"ORDER BY", ueb:"bau",
+  {id:"order", a:"dql", x:720, y:410, t:"ORDER BY", ueb:"sql/1/bau",
    e:"Sortiert das Ergebnis, aufsteigend (ASC) oder absteigend (DESC).", b:"… ORDER BY Preis DESC"},
-  {id:"dist",  a:"dql", x:900, y:410, t:"DISTINCT", ueb:"bau",
+  {id:"dist",  a:"dql", x:900, y:410, t:"DISTINCT", ueb:"sql/1/bau",
    e:"Entfernt doppelte Zeilen aus dem Ergebnis.", b:"SELECT DISTINCT Wohnort FROM Kunde"},
   {id:"alias", a:"dql", x:1110, y:410, t:"AS (Alias)", ueb:"frei",
    e:"Gibt einer Spalte oder Tabelle im Ergebnis einen anderen Namen.", b:"SELECT COUNT(*) AS Anzahl FROM Buch"},
-  {id:"sub",   a:"dql", x:1110, y:515, t:"Unterabfrage", ueb:"bau",
+  {id:"sub",   a:"dql", x:1110, y:515, t:"Unterabfrage", ueb:"sql/4/bau",
    e:"Eine Abfrage in einer Abfrage. Das Ergebnis der inneren Abfrage wird in der äußeren verwendet, oft mit IN oder einem Vergleich.", b:"… WHERE Preis > (SELECT AVG(Preis) FROM Buch)"},
-  {id:"logik", a:"dql", x:380, y:650, t:"AND · OR · NOT", ueb:"fehler",
+  {id:"logik", a:"dql", x:380, y:650, t:"AND · OR · NOT", ueb:"sql/1/fehler",
    e:"Verknüpft Bedingungen. AND: beide müssen gelten. OR: mindestens eine. NOT: verneint.", b:"WHERE Genre = 'Krimi' OR Genre = 'Roman'"},
-  {id:"like",  a:"dql", x:540, y:650, t:"LIKE · BETWEEN · IN", ueb:"frei",
+  {id:"like",  a:"dql", x:540, y:650, t:"LIKE · BETWEEN · IN", ueb:"sql/1/bau",
    e:"Besondere Vergleiche: Textmuster mit % (LIKE), Bereiche (BETWEEN), Werte aus einer Liste (IN).", b:"WHERE Titel LIKE 'Harry%'"},
-  {id:"null",  a:"dql", x:660, y:575, t:"IS NULL", ueb:"fehler",
+  {id:"null",  a:"dql", x:660, y:575, t:"IS NULL", ueb:"sql/1/fehler",
    e:"NULL heißt: kein Wert vorhanden. Mit = NULL findet man nichts, man schreibt IS NULL.", b:"WHERE Autor IS NULL"},
-  {id:"join",  a:"dql", x:430, y:410, t:"Join (Verbund)", ueb:"bau",
+  {id:"join",  a:"dql", x:430, y:410, t:"Join (Verbund)", ueb:"sql/2/bau",
    e:"Verknüpft Tabellen über Fremdschlüssel und Primärschlüssel. Der deutsche Fachbegriff ist Verbund. Es gibt zwei gleichwertige Schreibweisen.", b:"Buchtitel mit dem Namen des Verlags"},
-  {id:"joinon",a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"bau",
+  {id:"joinon",a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"sql/2/bau",
    e:"Join-Schreibweise mit Schlüsselwort JOIN und der Verknüpfungsbedingung nach ON.", b:"FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID"},
-  {id:"joinw", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"bau",
+  {id:"joinw", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"sql/2/bau",
    e:"Join-Schreibweise mit Komma: Tabellen im FROM, Verknüpfungsbedingung im WHERE. Fehlt die Bedingung, wird jede Zeile mit jeder kombiniert (Kreuzprodukt).", b:"FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID"},
-  {id:"left",  a:"dql", x:622, y:410, t:"LEFT JOIN", ueb:"frei",
+  {id:"left",  a:"dql", x:622, y:410, t:"LEFT JOIN", ueb:"sql/2/bau",
    e:"Wie JOIN, behält aber auch Zeilen der linken Tabelle ohne Partner. Fehlende Werte werden NULL.", b:"Alle Kunden, auch die ohne Bestellung"},
-  {id:"aggr",  a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"vor",
+  {id:"aggr",  a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"sql/3/vor",
    e:"Fassen viele Werte zu einem zusammen: COUNT (Anzahl), SUM (Summe), AVG (Durchschnitt), MIN, MAX. NULL-Werte werden (außer bei COUNT(*)) ignoriert.", b:"SELECT AVG(Preis) FROM Buch"},
-  {id:"group", a:"dql", x:945, y:620, t:"GROUP BY", ueb:"bau",
+  {id:"group", a:"dql", x:945, y:620, t:"GROUP BY", ueb:"sql/3/bau",
    e:"Bildet Gruppen von Zeilen mit gleichem Wert. Aggregatfunktionen werden dann pro Gruppe berechnet.", b:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre"},
-  {id:"having",a:"dql", x:1120, y:620, t:"HAVING", ueb:"fehler",
+  {id:"having",a:"dql", x:1120, y:620, t:"HAVING", ueb:"sql/4/bau",
    e:"Filtert Gruppen nach GROUP BY. WHERE filtert einzelne Zeilen vorher, HAVING ganze Gruppen nachher.", b:"… GROUP BY Wohnort HAVING COUNT(*) > 1"},
 
   /* Datenbanksystem */
@@ -773,11 +996,11 @@ const CM_NODES = [
    e:"Wir arbeiten ohne installiertes Programm: mit dieser HTML-Übung im Browser und später mit InstaHub.", b:"Reiter „Freies SQL“"},
 
   /* Java */
-  {id:"dbc",   a:"java", x:895, y:775, t:"DatabaseConnector",
+  {id:"dbc",   a:"java", x:895, y:775, ueb:"java/j-ordnen", t:"DatabaseConnector",
    e:"Klasse aus den Abiturvorgaben: baut die Verbindung zur Datenbank auf und schickt mit executeStatement(...) eine SQL-Anweisung.", b:"connector.executeStatement(\"SELECT Titel FROM Buch\");"},
-  {id:"qr",    a:"java", x:895, y:840, t:"QueryResult",
+  {id:"qr",    a:"java", x:895, y:840, ueb:"java/j-vor", t:"QueryResult",
    e:"Enthält das Ergebnis einer Abfrage: getData() liefert ein zweidimensionales String-Array, getColumnNames() die Spaltennamen, getRowCount() die Zeilenzahl.", b:"String[][] daten = connector.getCurrentQueryResult().getData();"},
-  {id:"inj",   a:"java", x:895, y:900, t:"Sicherheit: SQL-Injection",
+  {id:"inj",   a:"java", x:895, y:900, ueb:"java/j-sicher", t:"Sicherheit: SQL-Injection",
    e:"Werden Eingaben ungeprüft in SQL eingebaut, kann ein Angreifer eigene SQL-Befehle einschleusen.", b:"Eingabe: ' OR '1'='1"},
 ];
 
@@ -821,9 +1044,424 @@ const CM_EDGES = [
   ["dbc","qr","liefert"],
 ];
 
-const CM_TAB_NAMES = {begriffe:"Grundbegriffe", bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", frei:"Freies SQL"};
+/* ueb: Sprungziel zur passenden Übung, z. B. "sql/2/bau", "entwurf/er-kard", "java/j-vor", "begriffe", "frei" */
 
 </script>
+
+<script>
+/* =====================================================================
+   Bereich 3: Datenbank entwerfen (ER-Modell, Normalisierung, CREATE TABLE)
+   Aufgabentypen:
+     mc     – eine Antwort wählen: frage, opts (HTML erlaubt), ok (Index), why, merke
+     liste  – mehrere Zeilen je einer Kategorie zuordnen: frage, options, rows[{t, ok, why}], merke
+     create – CREATE TABLE schreiben, geprüft über das entstandene Schema
+   Kontext: er:true (ER-Diagramm der Buchhandlung), sqlNF / sqlDB (Tabelle zeigen), html (Text)
+   ===================================================================== */
+const ENTWURF = [
+ {key:"er-lesen", gruppe:"er", label:"Diagramm lesen", items:[
+  {type:"mc", er:true, frage:"Woran erkennst du im Chen-Diagramm einen Entitätstyp?",
+   opts:["Am Rechteck","An der Raute","An der Ellipse","Am unterstrichenen Text"], ok:0,
+   why:"Kunde, Bestellung, Buch und Verlag stehen in Rechtecken. Rauten sind Beziehungen, Ellipsen sind Attribute.",
+   merke:"Chen-Notation: Rechteck = Entitätstyp, Raute = Beziehungstyp, Ellipse = Attribut."},
+  {type:"mc", er:true, frage:"Was bedeuten die 1 bei Kunde und das n bei Bestellung an der Beziehung gibtAuf?",
+   opts:["Ein Kunde kann viele Bestellungen aufgeben. Jede Bestellung gehört zu genau einem Kunden.",
+         "Eine Bestellung kann von vielen Kunden stammen.",
+         "Jeder Kunde gibt genau eine Bestellung auf.",
+         "Es gibt einen Kunden und n Bestellungen in der Datenbank."], ok:0,
+   why:"Lies die Kardinalität so: Ein Kunde gibtAuf n Bestellungen. Umgekehrt gehört eine Bestellung zu 1 Kunden.",
+   merke:"Die Zahl an einem Entitätstyp sagt, mit wie vielen Entitäten dieses Typs eine Entität der Gegenseite verbunden sein kann."},
+  {type:"mc", er:true, frage:"Welche Beziehung ist eine n:m-Beziehung?",
+   opts:["enthaelt (Bestellung – Buch)","gibtAuf (Kunde – Bestellung)","verlegt (Verlag – Buch)","Keine"], ok:0,
+   why:"Eine Bestellung enthält viele Bücher, und ein Buch kann in vielen Bestellungen vorkommen.",
+   merke:"n:m bedeutet: auf beiden Seiten „viele“. Solche Beziehungen werden später zu einer eigenen Tabelle."},
+  {type:"mc", er:true, frage:"Warum hängt das Attribut Anzahl an der Raute enthaelt und nicht an Buch oder Bestellung?",
+   opts:["Die Anzahl gehört zu einem Paar aus Bestellung und Buch.",
+         "Weil jedes Buch immer dieselbe Anzahl hat.",
+         "Weil Attribute in Chen immer an Rauten stehen.",
+         "Weil Anzahl ein Schlüssel ist."], ok:0,
+   why:"„2 Exemplare“ gilt nur für Harry Potter in Bestellung 101. In einer anderen Bestellung kann die Anzahl anders sein.",
+   merke:"Ein Attribut, das erst durch die Beziehung zweier Entitäten Sinn ergibt, ist ein Attribut des Beziehungstyps."},
+  {type:"mc", er:true, frage:"Was bedeutet ein unterstrichenes Attribut wie ISBN?",
+   opts:["Es ist ein Schlüsselattribut: Sein Wert kennzeichnet jede Entität eindeutig.","Es darf leer sein.","Es ist ein Fremdschlüssel.","Es ist besonders wichtig für die Kundschaft."], ok:0,
+   why:"Über die ISBN lässt sich jedes Buch eindeutig finden. Im Relationenschema wird daraus der Primärschlüssel.",
+   merke:"Im ER-Modell gibt es keine Fremdschlüssel. Sie entstehen erst bei der Umsetzung in Tabellen."}
+ ]},
+ {key:"er-kard", gruppe:"er", label:"Kardinalitäten", items:[
+  {type:"liste", frage:"Welche Kardinalität passt? Überlege für jede Beziehung beide Richtungen.",
+   options:["1:1","1:n","n:m"],
+   rows:[
+    {t:"Verlag – verlegt – Buch", ok:"1:n", why:"Ein Verlag verlegt viele Bücher, ein Buch (eine Ausgabe) erscheint in genau einem Verlag."},
+    {t:"Buch – verfasst von – Autor", ok:"n:m", why:"Ein Autor schreibt viele Bücher, und ein Buch kann mehrere Autoren haben (z. B. „Ein gutes Omen“)."},
+    {t:"Schüler – belegt – Kurs", ok:"n:m", why:"Ein Schüler belegt viele Kurse, ein Kurs hat viele Schüler."},
+    {t:"Klasse – hat – Schüler", ok:"1:n", why:"Eine Klasse hat viele Schüler, ein Schüler ist in genau einer Klasse."},
+    {t:"Person – besitzt – gültigen Personalausweis", ok:"1:1", why:"Eine Person hat höchstens einen gültigen Ausweis, und ein Ausweis gehört genau einer Person."},
+    {t:"Land – hat – Hauptstadt", ok:"1:1", why:"Ein Land hat eine Hauptstadt, eine Hauptstadt gehört zu genau einem Land."}
+   ],
+   merke:"Frage in beide Richtungen: „Wie viele B hat ein A?“ und „Wie viele A hat ein B?“. Zweimal „viele“ ergibt n:m."}
+ ]},
+ {key:"er-eab", gruppe:"er", label:"Entität, Attribut, Beziehung", items:[
+  {type:"liste", html:"<b>Text:</b> Eine Stadtbibliothek verwaltet ihre <i>Leser</i> mit <i>Ausweisnummer</i> und <i>Name</i>. Leser <i>leihen</i> <i>Bücher</i> <i>aus</i>. Bei jeder Ausleihe wird das <i>Rückgabedatum</i> gespeichert. Jedes Buch hat eine <i>Signatur</i>.",
+   frage:"Was wird im ER-Modell aus den markierten Wörtern?",
+   options:["Entitätstyp","Attribut","Beziehungstyp"],
+   rows:[
+    {t:"Leser", ok:"Entitätstyp", why:"Leser sind Dinge (Personen), über die etwas gespeichert wird."},
+    {t:"Ausweisnummer", ok:"Attribut", why:"Eine Eigenschaft des Lesers, sogar ein guter Schlüssel."},
+    {t:"Name", ok:"Attribut", why:"Eine Eigenschaft des Lesers."},
+    {t:"Buch", ok:"Entitätstyp", why:"Bücher sind eigene Dinge mit eigenen Eigenschaften."},
+    {t:"leihtAus", ok:"Beziehungstyp", why:"Das Verb verbindet Leser und Buch."},
+    {t:"Rückgabedatum", ok:"Attribut", why:"Eine Eigenschaft der Ausleihe, also ein Attribut der Beziehung leihtAus."},
+    {t:"Signatur", ok:"Attribut", why:"Eine Eigenschaft des Buches."}
+   ],
+   merke:"Faustregel: Nomen mit eigenen Eigenschaften → Entitätstyp, Eigenschaften → Attribut, Verben → Beziehungstyp."}
+ ]},
+ {key:"er-umsetzen", gruppe:"er", label:"In Tabellen umsetzen", items:[
+  {type:"mc", er:true, frage:"Verlag 1 — verlegt — n Buch. Wie setzt man diese Beziehung im Relationenschema um?",
+   opts:["Buch(<u>ISBN</u>, Titel, …, ↑VerlagID)","Verlag(<u>VerlagID</u>, Name, Ort, ↑ISBN)","eine eigene Relation verlegt(<u>↑VerlagID</u>, <u>↑ISBN</u>)"], ok:0,
+   why:"Bei 1:n kommt der Primärschlüssel der 1-Seite als Fremdschlüssel in die n-Seite. Ein Buch hat genau einen Verlag, also passt genau eine VerlagID in jedes Buch-Tupel.",
+   merke:"1:n: Fremdschlüssel auf die n-Seite (die Seite mit „viele“)."},
+  {type:"mc", er:true, frage:"Kunde 1 — gibtAuf — n Bestellung. Wo steht der Fremdschlüssel?",
+   opts:["In Bestellung: ↑KundenNr","In Kunde: ↑BestellNr","In beiden Relationen"], ok:0,
+   why:"Ein Kunde kann viele Bestellungen haben. In Kunde müsste man sonst mehrere BestellNr in eine Zelle schreiben.",
+   merke:"Der Fremdschlüssel steht immer auf der Seite, von der es „viele“ gibt."},
+  {type:"mc", er:true, frage:"Bestellung n — enthaelt — m Buch, mit dem Attribut Anzahl. Wie setzt man das um?",
+   opts:["Eigene Relation Bestellposten(<u>↑BestellNr</u>, <u>↑ISBN</u>, Anzahl)","Buch bekommt ↑BestellNr und Anzahl","Bestellung bekommt ↑ISBN und Anzahl"], ok:0,
+   why:"Bei n:m passt keine der beiden Seiten: Ein Buch steht in vielen Bestellungen und umgekehrt. Deshalb entsteht eine eigene Relation mit beiden Fremdschlüsseln. Zusammen bilden sie den Primärschlüssel.",
+   merke:"n:m: eigene Relation mit beiden Primärschlüsseln als Fremdschlüssel. Attribute der Beziehung kommen mit hinein."},
+  {type:"mc", frage:"In Version 2 der Buchhandlung gilt: Buch n — verfasst — m Autor. Welche Relationen entstehen?",
+   opts:["Buch(<u>ISBN</u>, …), Autor(<u>AutorID</u>, Vorname, Nachname, Geburtsjahr), verfasst(<u>↑ISBN</u>, <u>↑AutorID</u>)",
+         "Buch(<u>ISBN</u>, …, ↑AutorID), Autor(<u>AutorID</u>, …)",
+         "Autor(<u>AutorID</u>, …, ↑ISBN), Buch(<u>ISBN</u>, …)"], ok:0,
+   why:"„Ein gutes Omen“ hat zwei Autoren. Mit nur einer AutorID in Buch ließe sich das nicht speichern.",
+   merke:"Aus jedem Entitätstyp wird eine Relation. Jede n:m-Beziehung wird zusätzlich eine eigene Relation."},
+  {type:"mc", frage:"Person 1 — besitzt — 1 Personalausweis. Wie setzt man diese 1:1-Beziehung um?",
+   opts:["Fremdschlüssel in einer der beiden Relationen, z. B. Ausweis(<u>AusweisNr</u>, Ablaufdatum, ↑PersonID)","Man braucht immer eine eigene Relation besitzt","Man kann 1:1-Beziehungen nicht umsetzen"], ok:0,
+   why:"Bei 1:1 genügt ein Fremdschlüssel auf einer Seite. Oft legt man beide Entitätstypen sogar zu einer Relation zusammen.",
+   merke:"1:1: Fremdschlüssel auf einer der beiden Seiten (oder Zusammenlegen)."}
+ ]},
+ {key:"nf-anom", gruppe:"nf", label:"Anomalien", items:[
+  {type:"liste", sqlNF:"SELECT BestellNr, Datum, KundenNr, Kunde, Wohnort, ISBN, Titel, Preis, Verlag, Verlagsort, Anzahl FROM Bestelluebersicht",
+   kontextText:"Die Buchhandlung speichert alles in einer einzigen Tabelle Bestelluebersicht. Schlüssel: (BestellNr, ISBN).",
+   frage:"Welche Anomalie tritt jeweils auf?",
+   options:["Einfügeanomalie","Änderungsanomalie","Löschanomalie"],
+   rows:[
+    {t:"Lina Schulz zieht nach Bonn. Ihr Wohnort muss in drei Zeilen geändert werden. Vergisst man eine, widersprechen sich die Daten.", ok:"Änderungsanomalie", why:"Dieselbe Information steht mehrfach (redundant). Eine Änderung muss überall gemacht werden."},
+    {t:"Ein neues Buch soll ins Sortiment, wurde aber noch nie bestellt. Ohne BestellNr kann man es nicht eintragen.", ok:"Einfügeanomalie", why:"BestellNr ist Teil des Schlüssels und darf nicht fehlen. Ein Buch ohne Bestellung kann man also nicht speichern."},
+    {t:"Bestellung 105 wird storniert und gelöscht. Danach weiß die Datenbank nicht mehr, dass es „Der Zauberberg“ gibt.", ok:"Löschanomalie", why:"Mit der Bestellung verschwinden auch die Daten des Buches, weil sie nur in dieser Zeile standen."},
+    {t:"Der Verlag Seitenwind zieht nach Berlin. Der Verlagsort muss in vier Zeilen angepasst werden.", ok:"Änderungsanomalie", why:"Der Verlagsort ist bei jedem Buch dieses Verlags wiederholt gespeichert."},
+    {t:"Ein neuer Kunde meldet sich an, hat aber noch nichts bestellt. Er kann nicht gespeichert werden.", ok:"Einfügeanomalie", why:"Ohne Bestellung fehlen BestellNr und ISBN, also der Schlüssel."}
+   ],
+   merke:"Anomalien entstehen durch Redundanz: Einfügen geht nicht ohne fremde Daten, Ändern muss an vielen Stellen passieren, Löschen nimmt fremde Daten mit."}
+ ]},
+ {key:"nf-bestimmen", gruppe:"nf", label:"Normalform bestimmen", items:[
+  {type:"mc", sqlNF:"SELECT * FROM Bestellzettel", frage:"In welcher Normalform ist die Relation Bestellzettel?",
+   opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:0,
+   why:"Das Attribut Buecher enthält eine Liste mehrerer Bücher mit Anzahl und Preis. Die Werte sind nicht atomar.",
+   merke:"1. NF: Jeder Attributwert ist atomar, also nicht weiter zerlegbar (keine Listen, keine zusammengesetzten Werte)."},
+  {type:"mc", html:"Bestelluebersicht(<u>BestellNr</u>, Datum, KundenNr, Kunde, Wohnort, <u>ISBN</u>, Titel, Autor, Preis, Verlag, Verlagsort, Anzahl)",
+   frage:"In welcher Normalform ist diese Relation? Alle Werte sind atomar.",
+   opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:1,
+   why:"Der Schlüssel ist zusammengesetzt. Titel hängt aber nur von ISBN ab, Datum nur von BestellNr. Das sind Abhängigkeiten von einem Teil des Schlüssels.",
+   merke:"2. NF: 1. NF und jedes Nicht-Schlüsselattribut hängt vom ganzen Schlüssel ab, nicht nur von einem Teil."},
+  {type:"mc", html:"Buch(<u>ISBN</u>, Titel, Preis, VerlagID, Verlagsname, Verlagsort)",
+   frage:"In welcher Normalform ist diese Relation?",
+   opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:2,
+   why:"Der Schlüssel besteht nur aus ISBN, also ist die 2. NF erfüllt. Verlagsname und Verlagsort hängen aber von VerlagID ab, nicht direkt von ISBN (transitive Abhängigkeit).",
+   merke:"3. NF: 2. NF und kein Nicht-Schlüsselattribut hängt von einem anderen Nicht-Schlüsselattribut ab."},
+  {type:"mc", html:"Kunde(<u>KundenNr</u>, Vorname, Nachname, Telefonnummern)<br><span class='small muted'>Beispieltupel: (1, 'Lina', 'Schulz', '0221 1234; 0171 5555')</span>",
+   frage:"In welcher Normalform ist diese Relation?",
+   opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:0,
+   why:"Im Attribut Telefonnummern stehen mehrere Werte in einer Zelle.",
+   merke:"Mehrere Werte in einer Zelle verletzen immer die 1. NF. Lösung: eigene Relation, z. B. Telefon(↑KundenNr, Nummer)."},
+  {type:"mc", sqlDB:"SELECT * FROM Bestellposten", html:"Bestellposten(<u>↑BestellNr</u>, <u>↑ISBN</u>, Anzahl)",
+   frage:"In welcher Normalform ist die Relation Bestellposten unserer Buchhandlung?",
+   opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:3,
+   why:"Anzahl hängt vom ganzen Schlüssel ab: Erst Bestellung und Buch zusammen bestimmen, wie viele Exemplare bestellt wurden. Weitere Nicht-Schlüsselattribute gibt es nicht.",
+   merke:"Unsere Buchhandlung ist in der 3. NF. Genau deshalb braucht man Joins, um die Daten wieder zusammenzusetzen."}
+ ]},
+ {key:"nf-zerlegen", gruppe:"nf", label:"Zerlegen", items:[
+  {type:"mc", sqlNF:"SELECT * FROM Bestellzettel WHERE BestellNr = 101",
+   frage:"Wie bringt man Bestellzettel in die 1. NF?",
+   opts:["Für jedes bestellte Buch eine eigene Zeile: (BestellNr, Datum, Kunde, Wohnort, Titel, Anzahl, Preis) mit Schlüssel (BestellNr, Titel)",
+         "Die Spalte Buecher einfach löschen",
+         "Die Liste in Buecher nach Titel sortieren"], ok:0,
+   why:"Die Liste wird aufgelöst: Jedes Buch einer Bestellung bekommt eine eigene Zeile. Damit sind alle Werte atomar.",
+   merke:"Zur 1. NF: Listen auflösen, sodass jede Zelle nur einen Wert enthält. Der Schlüssel muss dann meist erweitert werden."},
+  {type:"mc", html:"Bestelluebersicht(<u>BestellNr</u>, Datum, KundenNr, Kunde, Wohnort, <u>ISBN</u>, Titel, Autor, Preis, Verlag, Verlagsort, Anzahl)",
+   frage:"Welche Zerlegung bringt die Relation in die 2. NF?",
+   opts:["Bestellung(<u>BestellNr</u>, Datum, KundenNr, Kunde, Wohnort), Buch(<u>ISBN</u>, Titel, Autor, Preis, Verlag, Verlagsort), Posten(<u>↑BestellNr</u>, <u>↑ISBN</u>, Anzahl)",
+         "Bestellung(<u>BestellNr</u>, Datum, Anzahl), Buch(<u>ISBN</u>, Titel, Autor, Preis, Verlag, Verlagsort, KundenNr, Kunde, Wohnort)",
+         "Kunde(<u>KundenNr</u>, Kunde, Wohnort), Rest(<u>BestellNr</u>, <u>ISBN</u>, Datum, Titel, Autor, Preis, Verlag, Verlagsort, Anzahl)"], ok:0,
+   why:"Alles, was nur von BestellNr abhängt, kommt zu Bestellung. Alles, was nur von ISBN abhängt, kommt zu Buch. Übrig bleibt Anzahl, die vom ganzen Schlüssel abhängt.",
+   merke:"Zur 2. NF: Attribute, die nur von einem Schlüsselteil abhängen, mit diesem Teil in eine eigene Relation auslagern."},
+  {type:"mc", html:"Bestellung(<u>BestellNr</u>, Datum, KundenNr, Kunde, Wohnort)<br>Buch(<u>ISBN</u>, Titel, Autor, Preis, Verlag, Verlagsort)",
+   frage:"Welche weitere Zerlegung führt zur 3. NF?",
+   opts:["Kunde(<u>KundenNr</u>, Kunde, Wohnort) und Verlag(<u>Verlag</u>, Verlagsort) auslagern; in Bestellung bleibt ↑KundenNr, in Buch ↑Verlag",
+         "Datum in eine eigene Relation auslagern",
+         "Titel und Autor in eine eigene Relation auslagern"], ok:0,
+   why:"Kunde und Wohnort hängen von KundenNr ab, Verlagsort hängt vom Verlag ab. Diese transitiven Abhängigkeiten werden ausgelagert.",
+   merke:"Zur 3. NF: Attribute, die von einem Nicht-Schlüsselattribut abhängen, mit diesem in eine eigene Relation auslagern. Das Ergebnis ist unser Schema der Buchhandlung."}
+ ]},
+ {key:"create", gruppe:"ddl", label:"Vom Entwurf zu CREATE TABLE", items:[
+  {type:"create",
+   frage:"Lege die Relation Autor(<u>AutorID</u>, Vorname, Nachname, Geburtsjahr) aus Version 2 mit CREATE TABLE an. AutorID und Geburtsjahr sind ganze Zahlen.",
+   start:"CREATE TABLE Autor (\n  \n);",
+   tables:{Autor:{cols:["AutorID","Vorname","Nachname","Geburtsjahr"], pk:["AutorID"], fk:{}}},
+   sol:"CREATE TABLE Autor (\n  AutorID INTEGER PRIMARY KEY,\n  Vorname TEXT,\n  Nachname TEXT,\n  Geburtsjahr INTEGER\n);",
+   merke:"Aus jedem Entitätstyp wird eine Tabelle. Das Schlüsselattribut wird PRIMARY KEY."},
+  {type:"create",
+   frage:"Lege die Relation verfasst(<u>↑ISBN</u>, <u>↑AutorID</u>) an. Beide Attribute bilden zusammen den Primärschlüssel und verweisen auf Buch bzw. Autor. Die Tabellen Buch und Autor gibt es schon.",
+   start:"CREATE TABLE verfasst (\n  \n);",
+   pre:"CREATE TABLE Autor (AutorID INTEGER PRIMARY KEY, Vorname TEXT, Nachname TEXT, Geburtsjahr INTEGER);",
+   tables:{verfasst:{cols:["ISBN","AutorID"], pk:["ISBN","AutorID"], fk:{ISBN:"Buch", AutorID:"Autor"}}},
+   sol:"CREATE TABLE verfasst (\n  ISBN TEXT REFERENCES Buch(ISBN),\n  AutorID INTEGER REFERENCES Autor(AutorID),\n  PRIMARY KEY (ISBN, AutorID)\n);",
+   merke:"Ein zusammengesetzter Primärschlüssel steht am Ende: PRIMARY KEY (A, B). Fremdschlüssel: REFERENCES Tabelle(Attribut) oder FOREIGN KEY (A) REFERENCES Tabelle(A)."}
+ ]}
+];
+const ENTWURF_GRUPPEN = {er:{t:"ER-Modell", c:"#7a2e9a"}, nf:{t:"Normalisierung", c:"#8a5a00"}, ddl:{t:"Brücke zu SQL", c:"#0f6e6e"}};
+
+</script>
+
+<script>
+/* =====================================================================
+   Bereich 4: SQL in Java (DatabaseConnector, QueryResult) + Sicherheit
+   Typen:
+     ordnen  – Codezeilen in die richtige Reihenfolge bringen: lines (Lösung), extra (Ablenker)
+     jvor    – Ausgabe vorhersagen: sql, expr (Java-Ausdruck), f (berechnet die Antwort aus qr)
+     jfehler – Fehlerstelle im Java-Code anklicken: chunks [Text, 1 = Fehler]
+     mc      – wie im Bereich Datenbank entwerfen
+   ANNAHME: Klassen wie in den NRW-Abiturvorgaben (DatabaseConnector mit
+   executeStatement, getCurrentQueryResult, getErrorMessage, close;
+   QueryResult mit getData, getColumnNames, getColumnCount, getRowCount).
+   Für die BlueJ-Variante mit Datenbankdatei: new DatabaseConnector("", 0, "buchhandlung.db", "", "").
+   ===================================================================== */
+const JAVA = [
+ {key:"j-ordnen", label:"Code ordnen", items:[
+  {type:"ordnen", frage:"Gib die Titel aller Fantasy-Bücher untereinander aus. Bringe die Zeilen in die richtige Reihenfolge.",
+   lines:['DatabaseConnector dbc = new DatabaseConnector("", 0, "buchhandlung.db", "", "");',
+          'dbc.executeStatement("SELECT Titel FROM Buch WHERE Genre = \'Fantasy\'");',
+          'QueryResult qr = dbc.getCurrentQueryResult();',
+          'for (int i = 0; i < qr.getRowCount(); i++) {',
+          '    System.out.println(qr.getData()[i][0]);',
+          '}',
+          'dbc.close();'],
+   extra:['QueryResult qr = dbc.executeStatement("SELECT Titel FROM Buch");',
+          'for (int i = 1; i <= qr.getRowCount(); i++) {',
+          '    System.out.println(qr.getData()[0][i]);'],
+   merke:"Ablauf immer gleich: verbinden – executeStatement – getCurrentQueryResult – Daten mit getData()[Zeile][Spalte] lesen – close. Gezählt wird ab 0."},
+  {type:"ordnen", frage:"Führe eine Abfrage aus. Ist sie fehlerhaft, gib die Fehlermeldung aus, sonst die Anzahl der gefundenen Zeilen.",
+   lines:['dbc.executeStatement(sql);',
+          'QueryResult qr = dbc.getCurrentQueryResult();',
+          'if (qr == null) {',
+          '    System.out.println(dbc.getErrorMessage());',
+          '} else {',
+          '    System.out.println(qr.getRowCount() + " Zeilen gefunden");',
+          '}'],
+   extra:['if (qr.getRowCount() == null) {','    System.out.println(qr.getErrorMessage());'],
+   merke:"Bei einem Fehler im SQL liefert getCurrentQueryResult() null. Die Fehlermeldung holt man mit getErrorMessage() vom DatabaseConnector."},
+  {type:"ordnen", frage:"Schreibe eine Methode, die den Durchschnittspreis aller Bücher als double zurückgibt.",
+   lines:['public double durchschnittspreis() {',
+          '    dbc.executeStatement("SELECT AVG(Preis) FROM Buch");',
+          '    QueryResult qr = dbc.getCurrentQueryResult();',
+          '    return Double.parseDouble(qr.getData()[0][0]);',
+          '}'],
+   extra:['    return qr.getData()[0][0];','    return qr.getData()[1][1];'],
+   merke:"getData() liefert immer Strings. Zahlen wandelt man mit Integer.parseInt(…) oder Double.parseDouble(…) um."}
+ ]},
+ {key:"j-vor", label:"Ausgabe vorhersagen", items:[
+  {type:"jvor", sql:"SELECT Titel, Preis FROM Buch WHERE Genre = 'Krimi' ORDER BY Preis", expr:"qr.getData()[1][0]", f:qr=>qr.data[1][0],
+   merke:"getData()[Zeile][Spalte]: Die erste Zeile hat den Index 0, die erste Spalte auch."},
+  {type:"jvor", sql:"SELECT Titel, Preis FROM Buch WHERE Genre = 'Krimi' ORDER BY Preis", expr:"qr.getRowCount()", f:qr=>qr.data.length,
+   merke:"getRowCount() liefert die Anzahl der Zeilen. Der letzte gültige Zeilenindex ist getRowCount() − 1."},
+  {type:"jvor", sql:"SELECT Vorname, Nachname, Wohnort FROM Kunde ORDER BY KundenNr", expr:"qr.getColumnCount()", f:qr=>qr.cols.length,
+   merke:"getColumnCount() zählt die Spalten im Ergebnis, also die Attribute hinter SELECT, nicht die der ganzen Tabelle."},
+  {type:"jvor", sql:"SELECT Vorname, Nachname, Wohnort FROM Kunde ORDER BY KundenNr", expr:"qr.getData()[3][2]", f:qr=>qr.data[3][2],
+   merke:"Ein NULL-Wert aus der Datenbank kommt in Java als null an. System.out.println gibt dann „null“ aus."},
+  {type:"jvor", sql:"SELECT COUNT(*) FROM Buch", expr:"qr.getData()[0][0]", f:qr=>qr.data[0][0],
+   merke:"Auch ein einzelner Wert steht in einer Tabelle: Zeile 0, Spalte 0."},
+  {type:"jvor", sql:"SELECT Name, Ort FROM Verlag ORDER BY Name", expr:"qr.getColumnNames()[1]", f:qr=>qr.cols[1],
+   merke:"getColumnNames() liefert die Spaltenüberschriften als String-Array."},
+  {type:"jvor", sql:"SELECT Name, Ort FROM Verlag ORDER BY Name", expr:"qr.getData()[qr.getRowCount() - 1][0]", f:qr=>qr.data[qr.data.length-1][0],
+   merke:"Die letzte Zeile hat den Index getRowCount() − 1."},
+  {type:"jvor", sql:"SELECT Titel FROM Buch WHERE Preis > 100", expr:"qr.getRowCount()", f:qr=>qr.data.length,
+   merke:"Ein leeres Ergebnis ist kein Fehler: qr ist nicht null, hat aber 0 Zeilen."}
+ ]},
+ {key:"j-fehler", label:"Fehler finden", items:[
+  {type:"jfehler", task:"Alle Titel sollen ausgegeben werden. Das Programm bricht mit einer ArrayIndexOutOfBoundsException ab.",
+   chunks:[['dbc.executeStatement("SELECT Titel FROM Buch");'],['QueryResult qr = dbc.getCurrentQueryResult();'],['for (int i = 1; i <= qr.getRowCount(); i++) {',1],['    System.out.println(qr.getData()[i][0]);'],['}']],
+   why:"Die Zeilen sind von 0 bis getRowCount() − 1 nummeriert. Richtig: for (int i = 0; i < qr.getRowCount(); i++).",
+   merke:"Schleifen über ein QueryResult laufen von 0 bis kleiner als getRowCount()."},
+  {type:"jfehler", task:"Der Titel des ersten Buches soll ausgegeben werden. Das Programm bricht ab.",
+   chunks:[['dbc.executeStatement("SELECT Titel FROM Buch");'],['QueryResult qr = dbc.getCurrentQueryResult();'],['System.out.println(qr.getData()[0][1]);',1]],
+   why:"Das Ergebnis hat nur eine Spalte (Titel) mit dem Index 0. Spalte 1 gibt es nicht. Richtig: qr.getData()[0][0].",
+   merke:"Die Spaltenindizes richten sich nach dem SELECT-Teil: Das erste Attribut hinter SELECT hat Index 0."},
+  {type:"jfehler", task:"Die Fantasy-Titel sollen ausgegeben werden. Es gibt eine NullPointerException.",
+   chunks:[['dbc.executeStatement("SELECT Titel FROM Buch WHERE Genre = Fantasy");',1],['QueryResult qr = dbc.getCurrentQueryResult();'],['System.out.println(qr.getRowCount());']],
+   why:"Der Fehler liegt im SQL: Fantasy fehlen die Anführungszeichen. Die Abfrage scheitert, getCurrentQueryResult() liefert null, und qr.getRowCount() wirft die Exception.",
+   merke:"Das SQL im String ist dasselbe SQL wie in Bereich 2. Fehler darin zeigen sich in Java oft erst als null."},
+  {type:"jfehler", task:"Der Compiler meldet einen Fehler.",
+   chunks:[['QueryResult qr = dbc.executeStatement("SELECT * FROM Kunde");',1],['System.out.println(qr.getRowCount());']],
+   why:"executeStatement gibt nichts zurück (void). Das Ergebnis holt man danach mit dbc.getCurrentQueryResult().",
+   merke:"Zwei Schritte: erst executeStatement(…), dann getCurrentQueryResult()."},
+  {type:"jfehler", task:"Die Anzahl der Bücher soll in einer int-Variablen gespeichert werden. Der Compiler meldet einen Fehler.",
+   chunks:[['dbc.executeStatement("SELECT COUNT(*) FROM Buch");'],['QueryResult qr = dbc.getCurrentQueryResult();'],['int anzahl = qr.getData()[0][0];',1]],
+   why:"getData() liefert ein String-Array. Ein String kann nicht direkt einer int-Variablen zugewiesen werden. Richtig: Integer.parseInt(qr.getData()[0][0]).",
+   merke:"Werte aus getData() sind Strings. Zum Rechnen umwandeln."}
+ ]},
+ {key:"j-sicher", label:"Sicherheit", zusatz:true, items:[
+  {type:"mc", html:"<pre class='sql'>String name = eingabe.getText();\ndbc.executeStatement(\"SELECT * FROM Kunde WHERE Nachname = '\" + name + \"'\");</pre>Jemand gibt als Nachnamen ein: <code class='sql'>x' OR '1'='1</code>",
+   sqlDB:"SELECT * FROM Kunde WHERE Nachname = 'x' OR '1'='1'", zeigeErst:true,
+   frage:"Was passiert?",
+   opts:["Es werden alle Kunden angezeigt.","Es wird kein Kunde angezeigt.","Java meldet einen Compilerfehler.","Es wird nur der Kunde mit dem Nachnamen x angezeigt."], ok:0,
+   why:"Die Eingabe wird Teil des SQL: WHERE Nachname = 'x' OR '1'='1'. Die Bedingung '1'='1' ist immer wahr, also passt jede Zeile.",
+   merke:"SQL-Injection: Wird eine Eingabe ungeprüft in einen SQL-String eingebaut, kann sie die Abfrage verändern."},
+  {type:"mc", frage:"Was schützt gegen SQL-Injection?",
+   opts:["Eingaben vor dem Einbauen prüfen bzw. Sonderzeichen wie ' unschädlich machen (in der Praxis: vorbereitete Abfragen)","Die Abfrage in Großbuchstaben schreiben","Das Ergebnis nach der Abfrage prüfen","Die Datenbank öfter sichern"], ok:0,
+   why:"Gefährlich ist, dass die Eingabe den SQL-Befehl verändert. Das muss man vorher verhindern, danach ist es zu spät.",
+   merke:"Nie Benutzereingaben ungeprüft in SQL einbauen. Zusätzlich hilft es, der Anwendung nur die nötigen Rechte zu geben."}
+ ]}
+];
+
+</script>
+
+<script type="text/plain" id="nf-sql">
+-- =====================================================================
+-- Buchhandlung: bewusst NICHT normalisierte Varianten (Normalisierungsaufgaben)
+-- Inhalt passt zur Hauptdatenbank buchhandlung.sql (Bestellungen 101 bis 105).
+-- =====================================================================
+
+-- Variante A: nicht in 1. NF (Spalte "Buecher" enthält Listen)
+DROP TABLE IF EXISTS Bestellzettel;
+CREATE TABLE Bestellzettel (
+  BestellNr  INTEGER PRIMARY KEY,
+  Datum      TEXT,
+  Kunde      TEXT,
+  Wohnort    TEXT,
+  Buecher    TEXT   -- Liste "Titel (Anzahl x Preis)", durch ; getrennt
+);
+INSERT INTO Bestellzettel VALUES
+  (101, '2026-09-03', 'Lina Schulz', 'Köln', 'Der Herr der Ringe (1x 30,00 €); Harry Potter und der Stein der Weisen (2x 18,00 €)'),
+  (102, '2026-09-15', 'Tom Becker', 'Bonn', 'Der Hobbit (1x 13,50 €); Mord im Orientexpress (1x 16,50 €); Der Hund der Baskervilles (1x 13,50 €)'),
+  (103, '2026-10-02', 'Lina Schulz', 'Köln', 'Ein gutes Omen (1x 14,00 €)'),
+  (104, '2026-10-10', 'Aylin Kaya', 'Köln', 'Harry Potter und der Stein der Weisen (1x 18,00 €); Die unendliche Geschichte (1x 20,00 €)'),
+  (105, '2026-10-21', 'Mia Neumann', 'Düsseldorf', 'Der Zauberberg (1x 24,00 €); Ein gutes Omen (1x 14,00 €); Tschick (3x 12,00 €)');
+
+-- Variante B: in 1. NF, aber nicht in 2. und 3. NF
+-- Schlüssel: (BestellNr, ISBN)
+--   BestellNr -> Datum, KundenNr, Kunde, Wohnort       (partielle Abhängigkeit)
+--   ISBN      -> Titel, Autor, Preis, Verlag, Verlagsort (partielle Abhängigkeit)
+--   KundenNr  -> Kunde, Wohnort                         (transitive Abhängigkeit)
+--   Verlag    -> Verlagsort                             (transitive Abhängigkeit)
+DROP TABLE IF EXISTS Bestelluebersicht;
+CREATE TABLE Bestelluebersicht (
+  BestellNr  INTEGER,
+  Datum      TEXT,
+  KundenNr   INTEGER,
+  Kunde      TEXT,
+  Wohnort    TEXT,
+  ISBN       TEXT,
+  Titel      TEXT,
+  Autor      TEXT,
+  Preis      REAL,
+  Verlag     TEXT,
+  Verlagsort TEXT,
+  Anzahl     INTEGER,
+  PRIMARY KEY (BestellNr, ISBN)
+);
+INSERT INTO Bestelluebersicht VALUES
+  (101, '2026-09-03', 1, 'Lina Schulz', 'Köln', '978-3-0000-0001-0', 'Der Herr der Ringe', 'J. R. R. Tolkien', 30.00, 'Lesezeichen', 'Köln', 1),
+  (101, '2026-09-03', 1, 'Lina Schulz', 'Köln', '978-3-0000-0004-1', 'Harry Potter und der Stein der Weisen', 'J. K. Rowling', 18.00, 'Morgenrot', 'München', 2),
+  (102, '2026-09-15', 2, 'Tom Becker', 'Bonn', '978-3-0000-0002-7', 'Der Hobbit', 'J. R. R. Tolkien', 13.50, 'Lesezeichen', 'Köln', 1),
+  (102, '2026-09-15', 2, 'Tom Becker', 'Bonn', '978-3-0000-0003-4', 'Mord im Orientexpress', 'Agatha Christie', 16.50, 'Seitenwind', 'Hamburg', 1),
+  (102, '2026-09-15', 2, 'Tom Becker', 'Bonn', '978-3-0000-0009-6', 'Der Hund der Baskervilles', 'Arthur Conan Doyle', 13.50, 'Lesezeichen', 'Köln', 1),
+  (103, '2026-10-02', 1, 'Lina Schulz', 'Köln', '978-3-0000-0007-2', 'Ein gutes Omen', 'Terry Pratchett, Neil Gaiman', 14.00, 'Seitenwind', 'Hamburg', 1),
+  (104, '2026-10-10', 3, 'Aylin Kaya', 'Köln', '978-3-0000-0004-1', 'Harry Potter und der Stein der Weisen', 'J. K. Rowling', 18.00, 'Morgenrot', 'München', 1),
+  (104, '2026-10-10', 3, 'Aylin Kaya', 'Köln', '978-3-0000-0005-8', 'Die unendliche Geschichte', 'Michael Ende', 20.00, 'Morgenrot', 'München', 1),
+  (105, '2026-10-21', 5, 'Mia Neumann', 'Düsseldorf', '978-3-0000-0006-5', 'Der Zauberberg', 'Thomas Mann', 24.00, 'Seitenwind', 'Hamburg', 1),
+  (105, '2026-10-21', 5, 'Mia Neumann', 'Düsseldorf', '978-3-0000-0007-2', 'Ein gutes Omen', 'Terry Pratchett, Neil Gaiman', 14.00, 'Seitenwind', 'Hamburg', 1),
+  (105, '2026-10-21', 5, 'Mia Neumann', 'Düsseldorf', '978-3-0000-0008-9', 'Tschick', 'Wolfgang Herrndorf', 12.00, 'Lesezeichen', 'Köln', 3);
+
+</script>
+
+<template id="er-svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" font-family="Arial, Helvetica, sans-serif" font-size="16" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1120" height="700" fill="white"/>
+<line x1="140" y1="260" x2="140" y2="120" stroke="black" stroke-width="1.5"/>
+<line x1="140" y1="260" x2="62" y2="180" stroke="black" stroke-width="1.5"/>
+<line x1="140" y1="260" x2="70" y2="360" stroke="black" stroke-width="1.5"/>
+<line x1="140" y1="260" x2="170" y2="400" stroke="black" stroke-width="1.5"/>
+<line x1="500" y1="260" x2="440" y2="130" stroke="black" stroke-width="1.5"/>
+<line x1="500" y1="260" x2="560" y2="130" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="260" x2="800" y2="120" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="260" x2="920" y2="110" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="260" x2="1040" y2="170" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="260" x2="1050" y2="260" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="260" x2="1040" y2="350" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="260" x2="720" y2="380" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="560" x2="700" y2="620" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="560" x2="880" y2="660" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="560" x2="1050" y2="620" stroke="black" stroke-width="1.5"/>
+<line x1="690" y1="260" x2="690" y2="140" stroke="black" stroke-width="1.5"/>
+<line x1="320" y1="260" x2="140" y2="260" stroke="black" stroke-width="1.5"/>
+<line x1="320" y1="260" x2="500" y2="260" stroke="black" stroke-width="1.5"/>
+<line x1="690" y1="260" x2="500" y2="260" stroke="black" stroke-width="1.5"/>
+<line x1="690" y1="260" x2="880" y2="260" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="410" x2="880" y2="560" stroke="black" stroke-width="1.5"/>
+<line x1="880" y1="410" x2="880" y2="260" stroke="black" stroke-width="1.5"/>
+<ellipse cx="140" cy="120" rx="57.6" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="140" y="125" text-anchor="middle" text-decoration="underline">KundenNr</text>
+<ellipse cx="62" cy="180" rx="52.4" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="62" y="185" text-anchor="middle">Vorname</text>
+<ellipse cx="70" cy="360" rx="57.6" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="70" y="365" text-anchor="middle">Nachname</text>
+<ellipse cx="170" cy="400" rx="52.4" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="170" y="405" text-anchor="middle">Wohnort</text>
+<ellipse cx="440" cy="130" rx="62.800000000000004" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="440" y="135" text-anchor="middle" text-decoration="underline">BestellNr</text>
+<ellipse cx="560" cy="130" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="560" y="135" text-anchor="middle">Datum</text>
+<ellipse cx="800" cy="120" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="800" y="125" text-anchor="middle" text-decoration="underline">ISBN</text>
+<ellipse cx="920" cy="110" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="920" y="115" text-anchor="middle">Titel</text>
+<ellipse cx="1040" cy="170" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="1040" y="175" text-anchor="middle">Autor</text>
+<ellipse cx="1050" cy="260" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="1050" y="265" text-anchor="middle">Preis</text>
+<ellipse cx="1040" cy="350" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="1040" y="355" text-anchor="middle">Jahr</text>
+<ellipse cx="720" cy="380" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="720" y="385" text-anchor="middle">Genre</text>
+<ellipse cx="700" cy="620" rx="57.6" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="700" y="625" text-anchor="middle" text-decoration="underline">VerlagID</text>
+<ellipse cx="880" cy="660" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="880" y="665" text-anchor="middle">Name</text>
+<ellipse cx="1050" cy="620" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="1050" y="625" text-anchor="middle">Ort</text>
+<ellipse cx="690" cy="140" rx="48" ry="22" fill="white" stroke="black" stroke-width="1.5"/>
+<text x="690" y="145" text-anchor="middle">Anzahl</text>
+<polygon points="258,260 320,220 382,260 320,300" fill="#f2f2f2" stroke="black" stroke-width="1.5"/>
+<text x="320" y="265" text-anchor="middle">gibtAuf</text>
+<text x="219" y="277" text-anchor="middle" font-weight="bold" font-size="18">1</text>
+<text x="421" y="253" text-anchor="middle" font-weight="bold" font-size="18">n</text>
+<polygon points="624.0,260 690,220 756.0,260 690,300" fill="#f2f2f2" stroke="black" stroke-width="1.5"/>
+<text x="690" y="265" text-anchor="middle">enthaelt</text>
+<text x="579" y="277" text-anchor="middle" font-weight="bold" font-size="18">n</text>
+<text x="801" y="253" text-anchor="middle" font-weight="bold" font-size="18">m</text>
+<polygon points="818,410 880,370 942,410 880,450" fill="#f2f2f2" stroke="black" stroke-width="1.5"/>
+<text x="880" y="415" text-anchor="middle">verlegt</text>
+<text x="892" y="527" text-anchor="middle" font-weight="bold" font-size="18">1</text>
+<text x="868" y="303" text-anchor="middle" font-weight="bold" font-size="18">n</text>
+<rect x="75.0" y="236.0" width="130" height="48" fill="white" stroke="black" stroke-width="2"/>
+<text x="140" y="266" text-anchor="middle" font-weight="bold" font-size="18">Kunde</text>
+<rect x="435.0" y="236.0" width="130" height="48" fill="white" stroke="black" stroke-width="2"/>
+<text x="500" y="266" text-anchor="middle" font-weight="bold" font-size="18">Bestellung</text>
+<rect x="815.0" y="236.0" width="130" height="48" fill="white" stroke="black" stroke-width="2"/>
+<text x="880" y="266" text-anchor="middle" font-weight="bold" font-size="18">Buch</text>
+<rect x="815.0" y="536.0" width="130" height="48" fill="white" stroke="black" stroke-width="2"/>
+<text x="880" y="566" text-anchor="middle" font-weight="bold" font-size="18">Verlag</text>
+<text x="20" y="684" font-size="13" fill="#555">Buchhandlung – ER-Diagramm (Chen-Notation), Entwurf v1. Unterstrichen = Schlüsselattribut.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkYWM4MDkzYi0xNDc0LTRmZjEtODQyZi0wY2VhMzU2MjgzYmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAto143TjWjhj/SRnI2a+xAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxNGE2NzI0Ni0zZTYyLTQ3MWQtYmJlNC1jZjA0NmY4MjhlNDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoB2FPtZPvecqVZHJzV4pYsgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5fUd2S0g9n+9JRa5bfdZAR0C9bQljjmPqUpCJn31sQ6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFav+9ku+Iv8GB9CYOgPV3IAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDwshUkeYKFgAtkPtJJcFllpUNYorZ/vl8HcPv+KZotgZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRj+Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRhYzgwOTNiLTE0NzQtNGZmMS04NDJmLTBjZWEzNTYyODNiYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQyY2IxZWNiLTlkYmMtNDlhMi1hY2RkLWFjYjAwMzQyYWZiYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDl9R3ZLSD2f70lFrlt91kBHQL1tCWOOY+pSkImffWxDqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggErp3lt1IWtVgSlZRlCJ0GT+fS9on16jiEjb5vf6zXXiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggIARA3T1DYZ9gkO/rcp+mpjYa/XFRq3hp7q5Jk67Fcj10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIMv5Z+PuJxQRnemxSzV+HmUWdr+MMumG/Op0ksmZRN5dtDw/AuqQcn/FFVbfDh9X7Ur9pFCbuQfMVHfBrJukdo=</c2pa:manifest></metadata></svg>
+</template>
 
 <!-- sql.js (SQLite als WebAssembly), MIT-Lizenz, https://github.com/sql-js/sql.js -->
 <script>
@@ -1042,6 +1680,7 @@ function freshDb(){ const d = new SQL.Database(); d.run(DB_SQL); return d; }
 
 /* ---------- Fortschritt ---------- */
 const STORE = "sqltraining-buchhandlung-v1";
+let nfDb;
 let prog = {};
 try { prog = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { prog = {}; }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(prog)); } catch(e){} };
@@ -1113,36 +1752,324 @@ function compare(exp, got, ordered){
   return {ok:true};
 }
 
-/* ---------- Navigation ---------- */
-const TABS = ["start","begriffe","bau","vor","fehler","frei"];
+/* ---------- Navigation: vier Bereiche ---------- */
+const TABS = ["start","grundlagen","sql","entwurf","java","instahub","frei"];
+const AREA = {
+  grundlagen:{nr:1, t:"Grundlagen", c:"#1d5fa8", bg:"#eaf1fa"},
+  sql:{nr:2, t:"SQL-Abfragen", c:"#1e7a3c", bg:"#eaf5ed"},
+  entwurf:{nr:3, t:"Datenbank entwerfen", c:"#7a2e9a", bg:"#f6eefa"},
+  java:{nr:4, t:"SQL in Java", c:"#3b4a9c", bg:"#eef0fa"}
+};
+const ZUSAMMENHANG = {
+  grundlagen:[["Basis für alles: ","Die Begriffe brauchst du in "],["sql","entwurf","java"]],
+  sql:[["Baut auf ",""],["grundlagen"],["Das SQL von hier brauchst du wieder in ",""],["entwurf","java"]],
+  entwurf:[["Baut auf ",""],["grundlagen"],["Der fertige Entwurf liefert die Tabellen für ",""],["sql"]],
+  java:[["Das SQL ist dasselbe wie in ",""],["sql"],["Java schickt es nur ab und liest das Ergebnis.",""],[]]
+};
+function chip(a){ const A = AREA[a]; return el("button",{class:"chip", style:`--ac:${A.c};--bg:${A.bg}`, onclick:()=>{ showTab(a); window.scrollTo(0,0); }}, `${A.nr} ${A.t}`); }
+function areaHead(a, extra){
+  const A = AREA[a], z = ZUSAMMENHANG[a];
+  const line = el("div",{class:"zus-line"}, el("b",{},"Zusammenhang: "));
+  for (let i=0;i<z.length;i+=2){ line.append(z[i][0]+z[i][1]); (z[i+1]||[]).forEach((x,k,arr)=>{ line.append(chip(x)); if (k<arr.length-1) line.append(arr.length>2 && k<arr.length-2 ? ", " : " und "); }); line.append(" "); }
+  return el("div",{class:"card area-head", style:`--ac:${A.c};--bg:${A.bg}`},
+    el("h2",{}, el("span",{class:"nr big"}, String(A.nr)), A.t), line, extra || null);
+}
+function renderZusammenhang(){
+  const z = $("#zus"); if (!z) return; z.innerHTML = "";
+  const box = a => { const A = AREA[a]; return el("button",{class:"zus-box", style:`--ac:${A.c};--bg:${A.bg}`, onclick:()=>{ showTab(a); window.scrollTo(0,0); }}, el("span",{class:"nr"}, String(A.nr)), A.t); };
+  const arr = (t, cls) => el("div",{class:"zus-arr "+(cls||"")}, el("span",{}, t));
+  z.append(box("grundlagen"), arr("Begriffe für →"), box("sql"), arr("wird abgeschickt von →"), box("java"),
+    el("div",{}), el("div",{}), arr("↑ liefert die Tabellen für", "up"), el("div",{}), el("div",{}),
+    el("div",{}), el("div",{}), box("entwurf"), el("div",{}), el("div",{}));
+}
 function showTab(name){
   TABS.forEach(t => { $("#tab-"+t).hidden = t !== name; });
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
   if (name === "start") renderOverall();
 }
+/* Sprungziele, z. B. aus der Concept Map: "sql/2/bau", "entwurf/er-kard", "java/j-sicher" */
+function go(route){
+  const legacy = {begriffe:"grundlagen", bau:"sql//bau", vor:"sql//vor", fehler:"sql//fehler"};
+  const [area, a, b] = (legacy[route] || route).split("/");
+  if (area === "sql") { if (a) setStufe(+a); if (b && sqlTypen().includes(b)) sqlState.typ = b; sqlRender(); }
+  if ((area === "entwurf" || area === "java") && a) { areaState[area].sub = a; renderArea(area); }
+  showTab(area);
+}
+function routeLabel(route){
+  const legacy = {begriffe:"grundlagen", bau:"sql//bau", vor:"sql//vor", fehler:"sql//fehler"};
+  const [area, a, b] = (legacy[route] || route).split("/");
+  if (area === "frei") return "Freies SQL";
+  const A = AREA[area]; let s = `${A.nr} ${A.t}`;
+  if (area === "sql") { if (a) s += ` · Stufe ${a}`; if (b) s += ` · ${TYPNAMEN[b]}`; }
+  if (area === "entwurf" || area === "java") { const sub = (area==="java"?JAVA:ENTWURF).find(x=>x.key===a); if (sub) s += ` · ${sub.label}`; }
+  return s;
+}
+const doneCount = sec => Object.keys(prog[sec]||{}).length;
+function sqlDoneTotal(stufe){
+  let d = 0, n = 0;
+  [["bau",BAU],["vor",VOR],["fehler",FEHLER]].forEach(([sec,arr]) => arr.forEach((x,i) => { if (stufe && x.stufe !== stufe) return; n++; if (isDone(sec,i)) d++; }));
+  if (!stufe || stufe === 2) { n += PSV.length; d += doneCount("psv"); }
+  return [d, n];
+}
+function areaDoneTotal(area){
+  const subs = area === "java" ? JAVA : ENTWURF; let d = 0, n = 0;
+  subs.forEach(s => { n += s.items.length; d += doneCount(area+":"+s.key); });
+  return [d, n];
+}
 function updateCounts(){
-  const c = (sec, n) => `${Object.keys(prog[sec]||{}).length}/${n}`;
-  $("#c-bau").textContent = c("bau", BAU.length);
-  $("#c-vor").textContent = c("vor", VOR.length);
-  $("#c-fehler").textContent = c("fehler", FEHLER.length);
-  $("#c-begriffe").textContent = c("begriffe", B_TOTAL());
+  const f = ([d,n]) => `${d}/${n}`;
+  $("#c-grundlagen").textContent = `${doneCount("begriffe")}/${B_TOTAL()}`;
+  $("#c-sql").textContent = f(sqlDoneTotal());
+  $("#c-entwurf").textContent = f(areaDoneTotal("entwurf"));
+  $("#c-java").textContent = f(areaDoneTotal("java"));
+  if (!$("#tab-sql").hidden) sqlHeadRender();
+  if (!$("#tab-entwurf").hidden || !$("#tab-java").hidden) document.querySelectorAll(".subcount").forEach(s => { const [a,k] = s.dataset.k.split("|"); const sub=(a==="java"?JAVA:ENTWURF).find(x=>x.key===k); s.textContent = `${doneCount(a+":"+k)}/${sub.items.length}`; });
 }
 function renderOverall(){
-  const total = B_TOTAL() + BAU.length + VOR.length + FEHLER.length;
-  const done = ["begriffe","bau","vor","fehler"].reduce((s,k)=>s+Object.keys(prog[k]||{}).length,0);
+  const parts = [[doneCount("begriffe"), B_TOTAL()], sqlDoneTotal(), areaDoneTotal("entwurf"), areaDoneTotal("java")];
+  const done = parts.reduce((s,p)=>s+p[0],0), total = parts.reduce((s,p)=>s+p[1],0);
   const o = $("#overall"); o.innerHTML = "";
   o.append(el("div",{class:"small"}, `Gelöst: ${done} von ${total} Aufgaben`),
            el("div",{class:"progressbar"}, el("div",{style:`width:${Math.round(100*done/total)}%`})));
 }
 function pills(sec, list, cur, onPick){
   return el("div",{class:"pills"}, list.map((_,i) =>
-    el("button",{class:"pill"+(i===cur?" current":"")+(isDone(sec,i)?" done":""), title:list[i].topic, onclick:()=>onPick(i)}, String(i+1))));
+    el("button",{class:"pill"+(i===cur?" current":"")+(isDone(sec,i)?" done":""), title:list[i].topic||"", onclick:()=>onPick(i)}, String(i+1))));
 }
 function navBtns(i, n, go){
   return [ el("button",{class:"b", onclick:()=>go(i-1), ...(i===0?{disabled:""}:{})},"← Zurück"),
            el("button",{class:"b", onclick:()=>go(i+1), ...(i===n-1?{disabled:""}:{})},"Weiter →") ];
 }
 
+/* ---------- Bereich 2: SQL-Stufenleiter ---------- */
+const TYPNAMEN = {bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", psv:"Projektion, Selektion, Verbund"};
+const sqlState = {stufe:1, typ:"bau"};
+const stageIdx = arr => arr.map((_,i)=>i).filter(i => arr[i].stufe === sqlState.stufe);
+const posS = (arr, gi) => stageIdx(arr).indexOf(gi) + 1;
+function pillsS(sec, arr, cur, onPick){
+  return el("div",{class:"pills"}, stageIdx(arr).map((gi,k) =>
+    el("button",{class:"pill"+(gi===cur?" current":"")+(isDone(sec,gi)?" done":""), title:arr[gi].topic, onclick:()=>onPick(gi)}, String(k+1))));
+}
+function navS(arr, cur, go){
+  const ids = stageIdx(arr), k = ids.indexOf(cur);
+  return navBtns(k, ids.length, j => go(ids[j]));
+}
+function sqlTypen(){
+  const t = [];
+  if (BAU.some(x=>x.stufe===sqlState.stufe)) t.push("bau");
+  if (VOR.some(x=>x.stufe===sqlState.stufe)) t.push("vor");
+  if (FEHLER.some(x=>x.stufe===sqlState.stufe)) t.push("fehler");
+  if (sqlState.stufe === 2) t.push("psv");
+  return t;
+}
+function setStufe(s){
+  sqlState.stufe = s;
+  const fix = (arr, i) => arr[i] && arr[i].stufe === s ? i : (stageIdx(arr)[0] ?? 0);
+  bauIdx = fix(BAU, bauIdx); vorIdx = fix(VOR, vorIdx); fIdx = fix(FEHLER, fIdx);
+  if (!sqlTypen().includes(sqlState.typ)) sqlState.typ = "bau";
+}
+function sqlHeadRender(){
+  const h = $("#sql-head"); h.innerHTML = "";
+  const S = STUFEN[sqlState.stufe-1];
+  const leiter = el("div",{class:"leiter"}, STUFEN.map(st => {
+    const [d,n] = sqlDoneTotal(st.n);
+    return el("button",{class:"stufe"+(st.n===sqlState.stufe?" current":"")+(st.n===5?" mix":"")+(d===n?" fertig":""), style:`--h:${st.n===5?4:st.n}`, onclick:()=>{ setStufe(st.n); sqlRender(); }},
+      el("span",{class:"st-nr"}, st.n===5 ? "★ Gemischt" : `Stufe ${st.n}`),
+      el("span",{class:"st-t"}, st.n===5 ? "alle Stufen" : st.t),
+      el("span",{class:"st-p"}, `${d}/${n}`));
+  }));
+  const typen = sqlTypen();
+  const cnt = typ => { const arr = {bau:BAU, vor:VOR, fehler:FEHLER}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
+  const tabs = el("div",{class:"subnav"}, typen.map(typ => el("button",{class:"b"+(sqlState.typ===typ?" primary":""), onclick:()=>{ sqlState.typ = typ; sqlRender(); }}, TYPNAMEN[typ], " ", el("span",{class:"count"}, cnt(typ)))));
+  const daten = el("details",{class:"daten"}, el("summary",{},"Tabelleninhalte anzeigen"));
+  daten.addEventListener("toggle", () => { if (daten.open && daten.children.length === 1) { daten.append(el("div",{class:"schema", html:$("#schema").innerHTML})); SCHEMA.forEach(r => daten.append(el("div",{class:"small", style:"margin-top:8px;font-weight:600"}, r.t), resultTable(run(`SELECT * FROM ${r.t}`)))); } });
+  h.append(areaHead("sql", el("div",{},
+    el("p",{class:"small muted", style:"margin:8px 0 4px"},"Die Stufen bauen aufeinander auf. Was du in Stufe 1 gelernt hast, brauchst du in allen weiteren Stufen."),
+    leiter,
+    el("div",{class:"stufe-info"}, el("b",{}, sqlState.stufe===5 ? "Gemischte Runde: " : `Stufe ${S.n} – ${S.t.replace(/^\+ /,"")}: `), S.k, el("br"), el("span",{class:"muted"}, "Du brauchst: " + S.need + ".")),
+    tabs, daten)));
+}
+function sqlRender(){
+  sqlHeadRender();
+  ({bau:bauRender, vor:vorRender, fehler:fehlerRender, psv:psvRender})[sqlState.typ]();
+}
+
+/* Projektion, Selektion, Verbund */
+let psvIdx = 0; const psvState = {};
+function psvRender(){
+  const root = $("#sql-body"); root.innerHTML = "";
+  const T = PSV[psvIdx], st = psvState[psvIdx] ||= {};
+  const card = el("div",{class:"card"});
+  card.append(pills("psv", PSV, psvIdx, i=>{psvIdx=i; psvRender();}),
+    el("div",{class:"topic"},"Projektion · Selektion · Verbund"),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${psvIdx+1}: `), "Welcher Teil der Abfrage ist Projektion, welcher Selektion, welcher Verbund?"));
+  const box = el("div",{class:"psv"});
+  T.sql.forEach(([txt, lab], k) => {
+    const row = el("div",{class:"psv-row"}, el("code",{class:"sql"}, txt));
+    if (lab) {
+      const btns = el("div",{class:"psv-btns"}, Object.entries(PSV_NAMES).map(([key,name]) => el("button",{class:"b small"+(st[k]===key?(key===lab?" right":" wrong"):""), onclick:()=>{ st[k]=key; psvRender(); }}, name)));
+      row.append(btns);
+      if (st[k]) row.append(el("div",{class:"fb show "+(st[k]===lab?"ok":"bad")}, st[k]===lab ? el("span",{}, el("b",{},"Richtig. "), PSV_WHY[lab]) : "Nicht ganz. Überlege: Werden hier Spalten gewählt, Zeilen gewählt oder Tabellen verknüpft?"));
+    } else row.append(el("span",{class:"small muted"},"(nennt nur die Tabelle)"));
+    box.append(row);
+  });
+  card.append(box);
+  const all = T.sql.every(([_,lab],k) => !lab || st[k]===lab);
+  if (all) { const f = el("div",{}); okFb(f, "Alles richtig zugeordnet.", "", T.merke); card.append(f); if (!isDone("psv",psvIdx)) { markDone("psv", psvIdx); } }
+  card.append(el("div",{class:"btns"}, ...navBtns(psvIdx, PSV.length, i=>{psvIdx=i; psvRender();})));
+  root.append(card);
+}
+
+/* ---------- Bereiche 3 und 4: Datenbank entwerfen, SQL in Java ---------- */
+const areaState = {entwurf:{sub:ENTWURF[0].key, idx:{}, st:{}}, java:{sub:JAVA[0].key, idx:{}, st:{}}};
+function renderArea(area){
+  const root = $("#tab-"+area); root.innerHTML = "";
+  const subs = area === "java" ? JAVA : ENTWURF, S = areaState[area];
+  const sub = subs.find(s=>s.key===S.sub), i = S.idx[sub.key] || 0, item = sub.items[i];
+  const sec = area+":"+sub.key;
+  const subBtn = s => el("button",{class:"b"+(S.sub===s.key?" primary":""), onclick:()=>{ S.sub=s.key; renderArea(area); }}, s.label, s.zusatz ? " (Zusatz)" : "", " ", el("span",{class:"count subcount", "data-k":area+"|"+s.key}, `${doneCount(area+":"+s.key)}/${s.items.length}`));
+  let nav;
+  if (area === "entwurf") {
+    nav = el("div",{class:"gruppen"}, Object.entries(ENTWURF_GRUPPEN).map(([g,G]) =>
+      el("div",{class:"gruppe", style:`--gc:${G.c}`}, el("div",{class:"gruppe-t"}, G.t), el("div",{class:"subnav"}, subs.filter(s=>s.gruppe===g).map(subBtn)))));
+  } else {
+    nav = el("div",{}, el("div",{class:"api"}, el("b",{},"Kurzübersicht: "),
+      el("code",{class:"sql"},"DatabaseConnector"), ": executeStatement(String sql), getCurrentQueryResult(), getErrorMessage(), close() · ",
+      el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()"),
+      el("div",{class:"subnav"}, subs.map(subBtn)));
+  }
+  root.append(areaHead(area, nav));
+  const card = el("div",{class:"card"});
+  const goI = j => { S.idx[sub.key] = j; renderArea(area); };
+  card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
+  if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
+  const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
+  const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
+  ({mc:itemMC, liste:itemListe, create:itemCreate, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler})[item.type](card, item, st, done, i, () => renderArea(area));
+  card.append(el("div",{class:"btns"}, ...navBtns(i, sub.items.length, goI)));
+  root.append(card);
+}
+function kontext(card, item){
+  if (item.er) card.append(el("div",{class:"er-wrap", html:$("#er-svg").innerHTML}));
+  if (item.html) card.append(el("div",{class:"kontext", html:item.html}));
+  if (item.kontextText) card.append(el("div",{class:"small", style:"margin:6px 0"}, item.kontextText));
+  if (item.sqlNF) card.append(el("div",{class:"res-wrap"}, resultTable(run(item.sqlNF, nfDb))));
+  if (item.sqlDB && !item.zeigeErst) card.append(el("div",{class:"res-wrap"}, resultTable(run(item.sqlDB))));
+}
+function itemMC(card, item, st, done, i, rerender){
+  kontext(card, item);
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
+  st.order ||= shuffle(item.opts.map((_,k)=>k));
+  const fb = el("div",{class:"fb"});
+  const opts = el("div",{class:"mc"}, st.order.map(k => el("button",{class:"mc-opt"+(st.pick===k?(k===item.ok?" right":" wrong"):""), html:item.opts[k], onclick:()=>{ st.pick=k; rerender(); }})));
+  card.append(opts, fb);
+  if (st.pick !== undefined) {
+    if (st.pick === item.ok) {
+      okFb(fb, "Richtig.", item.why, item.merke); done();
+      if (item.zeigeErst && item.sqlDB) card.append(el("div",{class:"zone-label"},"Das passiert wirklich:"), el("pre",{class:"sql"}, item.sqlDB), resultTable(run(item.sqlDB)));
+    } else { fb.className = "fb bad show"; fb.textContent = "Nicht ganz. Lies die Aufgabe noch einmal genau und wähle eine andere Antwort."; }
+  }
+}
+function itemListe(card, item, st, done, i, rerender){
+  kontext(card, item);
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
+  const tbl = el("div",{class:"liste"});
+  item.rows.forEach((r,k) => {
+    const row = el("div",{class:"liste-row"}, el("div",{class:"liste-t"}, r.t),
+      el("div",{class:"psv-btns"}, item.options.map(o => el("button",{class:"b small"+(st[k]===o?(o===r.ok?" right":" wrong"):""), onclick:()=>{ st[k]=o; rerender(); }}, o))));
+    if (st[k]) row.append(el("div",{class:"fb show "+(st[k]===r.ok?"ok":"bad")}, st[k]===r.ok ? el("span",{}, el("b",{},"Richtig. "), r.why) : "Nicht ganz. Versuche es noch einmal."));
+    tbl.append(row);
+  });
+  card.append(tbl);
+  if (item.rows.every((r,k)=>st[k]===r.ok)) { const f = el("div",{}); okFb(f, "Alles richtig.", "", item.merke); card.append(f); done(); }
+}
+function itemCreate(card, item, st, done, i){
+  card.append(el("div",{class:"task", html:`<b>Aufgabe ${i+1}: </b>` + item.frage}));
+  card.append(el("div",{class:"small muted"},"Datentypen: INTEGER (ganze Zahl), REAL (Kommazahl), TEXT. Geprüft wird, ob die Tabelle mit den richtigen Attributen und Schlüsseln entsteht."));
+  const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ??= item.start;
+  ta.addEventListener("input", () => { st.text = ta.value; });
+  const fb = el("div",{class:"fb"});
+  const check = () => {
+    const d = freshDb(); let msg = null;
+    try { if (item.pre) d.run(item.pre); d.run(st.text); } catch(e) { msg = "Die Anweisung ist fehlerhaft: " + translateError(e.message); }
+    if (!msg) for (const [name, spec] of Object.entries(item.tables)) {
+      const info = run(`PRAGMA table_info(${name})`, d);
+      if (!info.rows || !info.rows.length) { msg = `Die Tabelle ${name} wurde nicht angelegt. Stimmt der Name?`; break; }
+      const cols = info.rows.map(r => String(r[1]).toLowerCase()), pk = info.rows.filter(r => r[5] > 0).map(r => String(r[1]).toLowerCase()).sort();
+      const fehlt = spec.cols.filter(c => !cols.includes(c.toLowerCase())), zuviel = cols.filter(c => !spec.cols.map(x=>x.toLowerCase()).includes(c));
+      if (fehlt.length) { msg = `Es fehlt das Attribut ${fehlt.join(", ")}.`; break; }
+      if (zuviel.length) { msg = `Das Attribut ${zuviel.join(", ")} gehört nicht in diese Tabelle.`; break; }
+      if (pk.join() !== spec.pk.map(x=>x.toLowerCase()).sort().join()) { msg = spec.pk.length > 1 ? `Der Primärschlüssel muss aus ${spec.pk.join(" und ")} zusammen bestehen: PRIMARY KEY (${spec.pk.join(", ")}).` : `Der Primärschlüssel muss ${spec.pk[0]} sein.`; break; }
+      const fks = run(`PRAGMA foreign_key_list(${name})`, d).rows || [];
+      for (const [col, ref] of Object.entries(spec.fk)) {
+        if (!fks.some(r => String(r[3]).toLowerCase() === col.toLowerCase() && String(r[2]).toLowerCase() === ref.toLowerCase())) { msg = `${col} soll ein Fremdschlüssel auf ${ref} sein: ${col} … REFERENCES ${ref}(${col}).`; break; }
+      }
+      if (msg) break;
+    }
+    d.close();
+    if (msg) { fb.className = "fb bad show"; fb.textContent = msg; }
+    else { okFb(fb, "Richtig!", "Die Tabelle hat die richtigen Attribute und Schlüssel.", item.merke); done(); }
+  };
+  card.append(ta, el("div",{class:"btns"},
+    el("button",{class:"b primary", onclick:check},"Prüfen"),
+    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }},"Lösung zeigen"),
+    el("button",{class:"b", onclick:()=>{ $("#free-sql").value = (item.pre ? item.pre + "\n" : "") + st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), fb);
+}
+function itemOrdnen(card, item, st, done, i, rerender){
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
+  st.pool ||= shuffle([...item.lines, ...item.extra].map((t,k)=>({id:k, t})));
+  st.ans ||= [];
+  const used = new Set(st.ans.map(x=>x.id));
+  const ans = el("div",{class:"code-ans"});
+  if (!st.ans.length) ans.append(el("div",{class:"placeholder muted small"},"Klicke unten die Zeilen in der richtigen Reihenfolge an."));
+  st.ans.forEach((x,k) => ans.append(el("div",{class:"code-line", title:"Klicken zum Entfernen", onclick:()=>{ st.ans.splice(k,1); st.res=null; rerender(); }}, x.t)));
+  const pool = el("div",{class:"code-pool"}, st.pool.map(x => el("div",{class:"code-line"+(used.has(x.id)?" used":""), onclick:()=>{ if (used.has(x.id)) return; st.ans.push(x); st.res=null; rerender(); }}, x.t)));
+  const fb = el("div",{class:"fb"});
+  card.append(el("div",{class:"zone-label"},"Dein Programm"), ans, el("div",{class:"zone-label"},"Zeilen (nicht alle werden gebraucht)"), pool,
+    el("div",{class:"btns"},
+      el("button",{class:"b primary", onclick:()=>{ st.res = "check"; rerender(); }},"Prüfen"),
+      el("button",{class:"b", onclick:()=>{ st.ans=[]; st.res=null; rerender(); }},"Leeren"),
+      el("button",{class:"b", onclick:()=>{ st.res = "show"; rerender(); }},"Lösung zeigen")), fb);
+  if (st.res === "check") {
+    const got = st.ans.map(x=>x.t), k = item.lines.findIndex((l,j)=>got[j]!==l);
+    if (k === -1 && got.length === item.lines.length) { okFb(fb, "Richtig!", "", item.merke); done(); }
+    else { fb.className = "fb bad show"; fb.textContent = got.length < item.lines.length && k >= got.length ? `Bis hierhin richtig. Es fehlen noch ${item.lines.length-got.length} Zeile(n).` : `Zeile ${k+1} stimmt noch nicht.`; }
+  }
+  if (st.res === "show") { fb.className = "fb info show"; fb.innerHTML = ""; fb.append("Lösung:", el("pre",{class:"sql"}, item.lines.join("\n"))); }
+}
+function qrFrom(sql){ const r = run(sql); return {cols:r.cols, data:r.rows.map(row => row.map(v => v===null ? null : String(v)))}; }
+function itemJvor(card, item, st, done, i){
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), "Was gibt das Programm aus?"),
+    el("pre",{class:"sql"}, `dbc.executeStatement("${item.sql}");\nQueryResult qr = dbc.getCurrentQueryResult();\nSystem.out.println(${item.expr});`),
+    el("div",{class:"zone-label"},"So sieht das Ergebnis qr aus"), resultTable(run(item.sql)));
+  const inp = el("input",{type:"text", class:"jvor-in", placeholder:"Ausgabe"}); inp.value = st.v || "";
+  inp.addEventListener("input", () => { st.v = inp.value; });
+  const fb = el("div",{class:"fb"});
+  const exp = item.f(qrFrom(item.sql));
+  const check = () => {
+    if (norm(inp.value) === norm(exp)) { okFb(fb, "Richtig!", `Ausgabe: ${exp}`, item.merke); done(); }
+    else { fb.className = "fb bad show"; fb.textContent = "Noch nicht richtig. Denk daran: Zeilen und Spalten werden ab 0 gezählt."; }
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  card.append(el("div",{class:"btns"}, inp, el("button",{class:"b primary", onclick:check},"Prüfen"),
+    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.textContent = "Ausgabe: " + exp; }},"Lösung zeigen")), fb);
+}
+function itemJfehler(card, item, st, done, i, rerender){
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.task), el("div",{class:"small muted"},"Klicke auf die Zeile mit dem Fehler."));
+  st.misses ||= [];
+  const box = el("div",{class:"chunks code"+(st.found?" locked":"")});
+  item.chunks.forEach((c,k) => box.append(el("div",{class:"chunk"+(st.found && c[1]?" hit":"")+(st.misses.includes(k)?" miss":""), onclick:()=>{
+    if (st.found) return; if (c[1]) st.found = true; else if (!st.misses.includes(k)) st.misses.push(k); rerender(); }}, c[0])));
+  const fb = el("div",{class:"fb"});
+  card.append(box, fb);
+  if (st.found) { okFb(fb, "Richtig erkannt.", item.why, item.merke); done(); }
+  else if (st.misses.length) { fb.className = "fb bad show"; fb.textContent = "Diese Zeile ist in Ordnung. Suche weiter."; }
+  if (!st.found) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=true; rerender(); }},"Auflösen")));
+}
+function renderAll(){
+  $("#area-head-grundlagen").innerHTML = ""; $("#area-head-grundlagen").append(areaHead("grundlagen"));
+  begriffeRender(); sqlRender(); renderArea("entwurf"); renderArea("java");
+}
 /* ---------- Start: Schema & Tabellen ---------- */
 function renderStart(){
   const s = $("#schema"); s.innerHTML = "";
@@ -1284,7 +2211,7 @@ function cmSelect(id){
     el("div",{}, n.e),
     n.b ? el("div",{class:"bsp"}, "Beispiel: " + n.b) : null,
     links.length ? el("div",{class:"small"}, el("b",{},"Verbindungen:"), el("ul",{}, links)) : null,
-    n.ueb ? el("button",{class:"b small", onclick:()=>{ showTab(n.ueb); window.scrollTo(0,0); }}, `Üben im Reiter „${CM_TAB_NAMES[n.ueb]}“ →`) : null
+    n.ueb ? el("button",{class:"b small", onclick:()=>{ go(n.ueb); window.scrollTo(0,0); }}, `Üben: ${routeLabel(n.ueb)} →`) : null
   );
 }
 
@@ -1292,17 +2219,17 @@ function cmSelect(id){
 let bauIdx = 0;
 const bauState = {};
 function shuffle(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b; }
-const KW = /^(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|JOIN|ON|AND|OR|NOT IN|IN|DISTINCT|UNIQUE|\(|\))$/;
+const KW = /^(SELECT|FROM|WHERE|GROUP BY|HAVING|ORDER BY|JOIN|LEFT JOIN|ON|AND|OR|NOT IN|IN|LIKE|DISTINCT|UNIQUE|\(|\))$/;
 function bauRender(){
-  const T = BAU[bauIdx], root = $("#tab-bau"); root.innerHTML = "";
+  const T = BAU[bauIdx], root = $("#sql-body"); root.innerHTML = "";
   let st = bauState[bauIdx];
   if (!st) {
     const all = shuffle([...T.tiles, ...T.extra]).map((t,k)=>({id:k, t}));
     st = bauState[bauIdx] = {pool:all, answer:[], caret:0, free:false, text:""};
   }
   const card = el("div",{class:"card"});
-  card.append(pills("bau", BAU, bauIdx, i=>{bauIdx=i; bauRender();}));
-  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${bauIdx+1}: `), T.task));
+  card.append(pillsS("bau", BAU, bauIdx, i=>{bauIdx=i; bauRender();}));
+  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(BAU,bauIdx)}: `), T.task));
 
   const fb = el("div",{class:"fb"});
   const out = el("div",{});
@@ -1354,23 +2281,23 @@ function bauRender(){
     el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; bauRender(); }}, st.free ? "Mit Bausteinen arbeiten" : "Selbst schreiben"),
     el("button",{class:"b", onclick:()=>hint.classList.toggle("show")},"Tipp"),
     el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
-    ...navBtns(bauIdx, BAU.length, i=>{bauIdx=i; bauRender();})
+    ...navS(BAU, bauIdx, i=>{bauIdx=i; bauRender();})
   ), hint, fb, out);
   root.append(card);
-  function bauRenderPills(){ const p = card.querySelector(".pills"); p.replaceWith(pills("bau", BAU, bauIdx, i=>{bauIdx=i; bauRender();})); }
+  function bauRenderPills(){ const p = card.querySelector(".pills"); p.replaceWith(pillsS("bau", BAU, bauIdx, i=>{bauIdx=i; bauRender();})); }
 }
 
 /* ---------- Ergebnis vorhersagen ---------- */
 let vorIdx = 0;
 const vorState = {};
 function vorRender(){
-  const T = VOR[vorIdx], root = $("#tab-vor"); root.innerHTML = "";
+  const T = VOR[vorIdx], root = $("#sql-body"); root.innerHTML = "";
   const exp = run(T.sql);
   let st = vorState[vorIdx] ||= {rows:[Array(exp.cols.length).fill("")]};
   const card = el("div",{class:"card"});
-  card.append(pills("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
+  card.append(pillsS("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
   card.append(el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${vorIdx+1}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (Reiter „Start & Datenbank“), nicht durch Ausprobieren."),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(VOR,vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (unten „Tabelleninhalte anzeigen“), nicht durch Ausprobieren."),
     el("pre",{class:"sql"}, T.sql));
   if (T.note) card.append(el("div",{class:"small muted"}, T.note));
 
@@ -1429,12 +2356,12 @@ function vorRender(){
         ? "Noch nicht richtig: Die Anzahl der Zeilen stimmt nicht."
         : (c.msg.includes("Reihenfolge") ? "Die Zeilen stimmen, aber die Reihenfolge nicht. Achte auf ORDER BY." : "Noch nicht richtig. Rot markierte Zeilen bzw. Zellen stimmen nicht.");
     }
-    card.querySelector(".pills").replaceWith(pills("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
+    card.querySelector(".pills").replaceWith(pillsS("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
   };
   card.append(el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:check},"Prüfen"),
     el("button",{class:"b", onclick:()=>{ right.innerHTML=""; right.append(el("div",{class:"zone-label"},"Tatsächliches Ergebnis"), resultTable(exp)); }},"Lösung zeigen"),
-    ...navBtns(vorIdx, VOR.length, i=>{vorIdx=i; vorRender();})), fb);
+    ...navS(VOR, vorIdx, i=>{vorIdx=i; vorRender();})), fb);
   root.append(card);
 }
 
@@ -1442,13 +2369,13 @@ function vorRender(){
 let fIdx = 0;
 const fState = {};
 function fehlerRender(){
-  const T = FEHLER[fIdx], root = $("#tab-fehler"); root.innerHTML = "";
+  const T = FEHLER[fIdx], root = $("#sql-body"); root.innerHTML = "";
   const wrongSql = T.chunks.map(c=>c[0]).join(" ");
   let st = fState[fIdx] ||= {found:false, misses:[], text:wrongSql};
   const card = el("div",{class:"card"});
-  card.append(pills("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
+  card.append(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
   card.append(el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${fIdx+1}: `), T.task),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(FEHLER,fIdx)}: `), T.task),
     el("div",{class:"small muted"},"Schritt 1: Klicke auf die Stelle, an der der Fehler liegt."));
 
   const fb1 = el("div",{class:"fb"});
@@ -1484,11 +2411,11 @@ function fehlerRender(){
       if (c.ok) { okFb(fb2, "Richtig korrigiert!", st.found ? "" : "Markiere in Schritt 1 noch die Fehlerstelle.", T.merke); if (st.found) markDone("fehler", fIdx); }
       else { fb2.className="fb bad show"; fb2.textContent=c.msg; }
       if (!got.error) out2.append(resultTable(got));
-      card.querySelector(".pills").replaceWith(pills("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
+      card.querySelector(".pills").replaceWith(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
     }},"Korrektur prüfen"),
     el("button",{class:"b", onclick:()=>{ st.text=wrongSql; ta.value=wrongSql; }},"Zurücksetzen"),
     el("button",{class:"b", onclick:()=>{ fb2.className="fb info show"; fb2.innerHTML=""; fb2.append("Eine mögliche Korrektur:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
-    ...navBtns(fIdx, FEHLER.length, i=>{fIdx=i; fehlerRender();})), fb2, out2);
+    ...navS(FEHLER, fIdx, i=>{fIdx=i; fehlerRender();})), fb2, out2);
   root.append(card);
 }
 
@@ -1685,9 +2612,10 @@ function b64ToBytes(b64){ const bin = atob(b64); const u = new Uint8Array(bin.le
 initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
   SQL = S; db = freshDb();
   $("#loading").remove();
-  document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
-  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); updateCounts(); renderOverall(); begriffeRender(); bauRender(); vorRender(); fehlerRender(); } };
-  renderStart(); renderConceptMap(); begriffeRender(); bauRender(); vorRender(); fehlerRender(); freeInit(); updateCounts();
+  nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent);
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); });
+  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); updateCounts(); renderOverall(); renderAll(); } };
+  renderStart(); renderConceptMap(); renderZusammenhang(); renderAll(); freeInit(); updateCounts();
   showTab("start");
 }).catch(e => { $("#loading").textContent = "Die Datenbank konnte nicht geladen werden: " + e.message; });
 </script>
