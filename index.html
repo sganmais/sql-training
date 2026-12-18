@@ -111,6 +111,9 @@ details summary{cursor:pointer;color:var(--accent)}
 .cm-dim .cm-edge.hl,.cm-dim .cm-node.hl{opacity:1}
 .cm-edge.hl path{stroke:#1f2328;stroke-width:2.2}
 .cm-edge.hl text{fill:#1f2328;font-weight:600}
+.cm-tip{position:fixed;z-index:50;max-width:320px;background:#1f2328;color:#fff;border-radius:8px;padding:8px 11px;font-size:.85rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;display:none}
+.cm-tip b{display:block;margin-bottom:2px}
+.cm-tip .bsp{font-family:var(--mono);font-size:.8rem;color:#d6e4f5;margin-top:4px}
 .cm-info{margin-top:12px;min-height:84px;padding:12px 14px;border-radius:8px;background:#fcfcfa;border:1px solid var(--line)}
 .cm-info h3{margin:0 0 6px}
 .cm-info .bsp{font-family:var(--mono);font-size:.9rem;background:#f4f4f1;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0;white-space:pre-wrap}
@@ -176,9 +179,10 @@ table.zu select{font-size:.9rem;padding:3px}
     </div>
     <div class="card">
       <h2>Concept Map: Datenbanken und SQL</h2>
-      <p class="small muted">Alle Begriffe der Reihe auf einen Blick. Die Pfeile zeigen, wie die Begriffe zusammenhängen. Tippe auf einen Begriff: Dann siehst du eine kurze Erklärung, ein Beispiel aus der Buchhandlung und seine Verbindungen.</p>
+      <p class="small muted">Alle Begriffe der Reihe auf einen Blick. Die Pfeile zeigen, wie die Begriffe zusammenhängen. Fährst du mit der Maus über einen Begriff, erscheint seine Definition. Tippst oder klickst du ihn an, siehst du unter der Karte zusätzlich ein Beispiel aus der Buchhandlung, seine Verbindungen und einen Link zur passenden Übung.</p>
       <div class="cm-wrap"><svg id="cm" viewBox="0 0 1200 945" role="img" aria-label="Concept Map Datenbanken und SQL"></svg></div>
       <div class="cm-info" id="cm-info"></div>
+      <div class="cm-tip" id="cm-tip" role="tooltip"></div>
     </div>
     <div class="card">
       <h2>Relationenschema</h2>
@@ -1173,11 +1177,28 @@ function renderConceptMap(){
     const pick = () => cmSelect(n.id === cmSel ? null : n.id);
     g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); pick(); } });
+    g.addEventListener("mouseenter", e => cmTip(n, e));
+    g.addEventListener("mousemove", e => cmTip(n, e));
+    g.addEventListener("mouseleave", () => cmTip(null));
+    g.addEventListener("focus", () => { const r = g.getBoundingClientRect(); cmTip(n, {clientX:r.left+r.width/2, clientY:r.bottom}); });
+    g.addEventListener("blur", () => cmTip(null));
     nodeEls[n.id] = g; gN.append(g);
   });
   svg.append(gE, gL, gN);
   renderConceptMap.state = {N, A, edgeEls, nodeEls};
   cmSelect(cmSel);
+}
+function cmTip(n, ev){
+  const tip = $("#cm-tip"); if (!tip) return;
+  if (!n || (ev && ev.pointerType === "touch")) { tip.style.display = "none"; return; }
+  tip.innerHTML = "";
+  tip.append(el("b",{}, n.t), n.e, n.b ? el("div",{class:"bsp"}, "z. B. " + n.b) : null);
+  tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY + 16;
+  if (x + w > window.innerWidth - 8) x = Math.max(8, ev.clientX - w - 14);
+  if (y + h > window.innerHeight - 8) y = Math.max(8, ev.clientY - h - 16);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
 }
 function cmSelect(id){
   cmSel = id;
