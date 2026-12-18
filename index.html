@@ -91,6 +91,18 @@ ul.tight{margin:6px 0;padding-left:20px}
 ul.tight li{margin:3px 0}
 .kbd{font-family:var(--mono);background:#efeee9;border-radius:3px;padding:0 4px}
 details summary{cursor:pointer;color:var(--accent)}
+.abi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:8px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.abi-col{background:#f7f7f4;border:1px solid var(--line);border-radius:8px;padding:8px}
+.abi-col h3{font-size:.82rem;margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.abi-item{font-size:.86rem;padding:5px 8px;margin:4px 0;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.abi-item small{display:block;color:var(--muted);font-size:.76rem}
+.abi-item.now{background:#fff4d6;border:2px solid #d98e04;font-weight:700}
+.abi-item.now small{color:#6b4a00;font-weight:400}
+.abi-item.also{border-color:#d98e04;border-style:dashed}
+.abi-arrow{color:#b45f00;font-weight:700;font-size:.85rem;margin:6px 0 0;display:flex;align-items:center;gap:4px}
+.abi-arrow span.pfeil{font-size:1.4rem;line-height:1;animation:abi-bob 1.4s ease-in-out infinite}
+@keyframes abi-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.abi-arrow span.pfeil{animation:none}}
 .cm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;background:#fff}
 .cm-wrap svg{display:block;width:100%;min-width:880px;height:auto}
 .cm-node{cursor:pointer}
@@ -176,6 +188,38 @@ table.zu select{font-size:.9rem;padding:3px}
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline.</p>
       <div id="overall"></div>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
+    </div>
+    <div class="card">
+      <h2>Abitur 2027 im Überblick (Leistungskurs)</h2>
+      <p class="small muted">Die fünf Inhaltsfelder des Kernlehrplans mit ihren Schwerpunkten, nach den Abiturvorgaben 2027. Alles davon kann im Abitur drankommen.</p>
+      <div class="abi-grid">
+        <div class="abi-col"><h3>Daten und ihre Strukturierung</h3>
+          <div class="abi-item">Objekte und Klassen<small>Implementationsdiagramme, Listen, Stapel, Schlangen, Bäume, Graphen</small></div>
+          <div class="abi-arrow"><span class="pfeil">⬇</span> Unser aktuelles Thema</div>
+          <div class="abi-item now">Datenbanken<small>ER-Modell, Relationenschema, Normalisierung, SQL, Java: DatabaseConnector und QueryResult</small></div>
+        </div>
+        <div class="abi-col"><h3>Algorithmen</h3>
+          <div class="abi-item">Analyse, Entwurf und Implementierung von Algorithmen<small>Struktogramme</small></div>
+          <div class="abi-item">Algorithmen in ausgewählten informatischen Kontexten<small>Kommunikation in Netzwerken (Client, Server)</small></div>
+        </div>
+        <div class="abi-col"><h3>Formale Sprachen und Automaten</h3>
+          <div class="abi-item also">Syntax und Semantik einer Programmiersprache<small>Java und <b>SQL</b></small></div>
+          <div class="abi-item">Endliche Automaten und Kellerautomaten</div>
+          <div class="abi-item">Grammatiken regulärer und kontextfreier Sprachen</div>
+          <div class="abi-item">Scanner, Parser und Interpreter</div>
+          <div class="abi-item">Möglichkeiten und Grenzen von Automaten und formalen Sprachen</div>
+        </div>
+        <div class="abi-col"><h3>Informatiksysteme</h3>
+          <div class="abi-item">Einzelrechner und Rechnernetzwerke</div>
+          <div class="abi-item">Nutzung von Informatiksystemen</div>
+          <div class="abi-item also">Sicherheit<small>auch: sichere Nutzung von Datenbanken</small></div>
+        </div>
+        <div class="abi-col"><h3>Informatik, Mensch und Gesellschaft</h3>
+          <div class="abi-item">Wirkungen der Automatisierung<small>Grundprinzipien des Datenschutzes</small></div>
+          <div class="abi-item">Grenzen der Automatisierung</div>
+        </div>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Gestrichelt umrandet: Hier spielen Datenbanken und SQL ebenfalls eine Rolle. Quelle: Vorgaben Zentralabitur 2027 Informatik, abitur.nrw.</p>
     </div>
     <div class="card">
       <h2>Concept Map: Datenbanken und SQL</h2>
@@ -674,10 +718,10 @@ const CM_NODES = [
    e:"Löscht Datensätze. Ohne WHERE werden alle Zeilen gelöscht!", b:"DELETE FROM Kunde WHERE KundenNr = 9"},
 
   /* SQL: abfragen */
-  {id:"sel",   a:"dql", x:790, y:515, t:"SELECT … FROM", ueb:"bau",
-   e:"Grundgerüst jeder Abfrage: SELECT nennt die Spalten, FROM die Tabelle(n). Das Ergebnis ist wieder eine Tabelle.", b:"SELECT Titel, Preis FROM Buch"},
-  {id:"where", a:"dql", x:430, y:575, t:"WHERE", ueb:"bau",
-   e:"Filtert Zeilen: Nur Datensätze, die die Bedingung erfüllen, kommen ins Ergebnis.", b:"SELECT Titel FROM Buch WHERE Genre = 'Krimi'"},
+  {id:"sel",   a:"dql", x:790, y:515, t:"SELECT … FROM (Projektion)", ueb:"bau",
+   e:"Grundgerüst jeder Abfrage: SELECT nennt die Spalten, FROM die Tabelle(n). Das Ergebnis ist wieder eine Tabelle. Das Auswählen von Spalten heißt Projektion.", b:"SELECT Titel, Preis FROM Buch"},
+  {id:"where", a:"dql", x:430, y:575, t:"WHERE (Selektion)", ueb:"bau",
+   e:"Filtert Zeilen: Nur Datensätze, die die Bedingung erfüllen, kommen ins Ergebnis. Das Auswählen von Zeilen heißt Selektion.", b:"SELECT Titel FROM Buch WHERE Genre = 'Krimi'"},
   {id:"order", a:"dql", x:720, y:410, t:"ORDER BY", ueb:"bau",
    e:"Sortiert das Ergebnis, aufsteigend (ASC) oder absteigend (DESC).", b:"… ORDER BY Preis DESC"},
   {id:"dist",  a:"dql", x:900, y:410, t:"DISTINCT", ueb:"bau",
@@ -692,13 +736,13 @@ const CM_NODES = [
    e:"Besondere Vergleiche: Textmuster mit % (LIKE), Bereiche (BETWEEN), Werte aus einer Liste (IN).", b:"WHERE Titel LIKE 'Harry%'"},
   {id:"null",  a:"dql", x:660, y:575, t:"IS NULL", ueb:"fehler",
    e:"NULL heißt: kein Wert vorhanden. Mit = NULL findet man nichts, man schreibt IS NULL.", b:"WHERE Autor IS NULL"},
-  {id:"join",  a:"dql", x:430, y:410, t:"Join", ueb:"bau",
-   e:"Verknüpft Tabellen über Fremdschlüssel und Primärschlüssel. Es gibt zwei gleichwertige Schreibweisen.", b:"Buchtitel mit dem Namen des Verlags"},
+  {id:"join",  a:"dql", x:430, y:410, t:"Join (Verbund)", ueb:"bau",
+   e:"Verknüpft Tabellen über Fremdschlüssel und Primärschlüssel. Der deutsche Fachbegriff ist Verbund. Es gibt zwei gleichwertige Schreibweisen.", b:"Buchtitel mit dem Namen des Verlags"},
   {id:"joinon",a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"bau",
    e:"Join-Schreibweise mit Schlüsselwort JOIN und der Verknüpfungsbedingung nach ON.", b:"FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID"},
   {id:"joinw", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"bau",
    e:"Join-Schreibweise mit Komma: Tabellen im FROM, Verknüpfungsbedingung im WHERE. Fehlt die Bedingung, wird jede Zeile mit jeder kombiniert (Kreuzprodukt).", b:"FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID"},
-  {id:"left",  a:"dql", x:603, y:410, t:"LEFT JOIN", ueb:"frei",
+  {id:"left",  a:"dql", x:622, y:410, t:"LEFT JOIN", ueb:"frei",
    e:"Wie JOIN, behält aber auch Zeilen der linken Tabelle ohne Partner. Fehlende Werte werden NULL.", b:"Alle Kunden, auch die ohne Bestellung"},
   {id:"aggr",  a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"vor",
    e:"Fassen viele Werte zu einem zusammen: COUNT (Anzahl), SUM (Summe), AVG (Durchschnitt), MIN, MAX. NULL-Werte werden (außer bei COUNT(*)) ignoriert.", b:"SELECT AVG(Preis) FROM Buch"},
