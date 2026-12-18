@@ -96,7 +96,10 @@ details summary{cursor:pointer;color:var(--accent)}
 .abi-col.fokus{border:2px solid #1d5fa8;background:#eef4fb}
 .abi-item.now.fokus{border-color:#d98e04;background:#fff4d6;box-shadow:0 0 0 3px #1d5fa8}
 .abi-legende{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0 0;align-items:center}
-.abi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:8px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.abi-stack{display:flex;flex-direction:column;gap:8px}
+.abi-stack .abi-col{flex:1}
+.abi-stack .abi-item{padding:3px 7px;margin:3px 0;font-size:.82rem}
+.abi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .abi-col{background:#f7f7f4;border:1px solid var(--line);border-radius:8px;padding:8px}
 .abi-col h3{font-size:.82rem;margin:0 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 .abi-item{font-size:.86rem;padding:5px 8px;margin:4px 0;border-radius:6px;background:#fff;border:1px solid var(--line)}
@@ -216,6 +219,7 @@ table.zu select{font-size:.9rem;padding:3px}
           <div class="abi-item">Scanner, Parser und Interpreter</div>
           <div class="abi-item">Möglichkeiten und Grenzen von Automaten und formalen Sprachen</div>
         </div>
+        <div class="abi-stack">
         <div class="abi-col"><h3>Informatiksysteme</h3>
           <div class="abi-item">Einzelrechner und Rechnernetzwerke</div>
           <div class="abi-item">Nutzung von Informatiksystemen</div>
@@ -224,6 +228,7 @@ table.zu select{font-size:.9rem;padding:3px}
         <div class="abi-col"><h3>Informatik, Mensch und Gesellschaft</h3>
           <div class="abi-item">Wirkungen der Automatisierung<small>Grundprinzipien des Datenschutzes</small></div>
           <div class="abi-item">Grenzen der Automatisierung</div>
+        </div>
         </div>
       </div>
       <div class="abi-legende"><span><span class="abi-fokus">★ Abi-Schwerpunkt</span> besonderer Fokus fürs schriftliche Abitur (Klausurtypen)</span><span>Orange: unser aktuelles Thema</span><span>Gestrichelt: Hier kommen Datenbanken und SQL ebenfalls vor.</span></div>
