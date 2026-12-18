@@ -139,6 +139,19 @@ details summary{cursor:pointer;color:var(--accent)}
 .cm-info .bsp{font-family:var(--mono);font-size:.9rem;background:#f4f4f1;border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0;white-space:pre-wrap}
 .cm-info ul{margin:6px 0;padding-left:20px}
 
+.bl-petals{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.bl-petal{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:118px;padding:10px 12px 8px;border:2px solid #f0c7da;background:#fff7fb;border-radius:40px 40px 14px 14px;cursor:pointer;font-family:inherit;color:#222}
+.bl-petal:hover{background:#fdeaf3}
+.bl-petal.current{border-color:#b0306a;box-shadow:0 0 0 3px #f6d5e5}
+.bl-petal.done{background:var(--ok-soft);border-color:#9fd3ae}
+.bl-petal.done::after{content:"✓";position:absolute;top:4px;right:10px;color:var(--ok);font-weight:700}
+.bl-sym{font-size:1.7rem;line-height:1}
+.bl-petal.rot .bl-sym{color:#c0262d}
+.bl-typ{font-size:.75rem;color:var(--muted)}
+.bl-tipp{font-size:.68rem;background:#b0306a;color:#fff;border-radius:8px;padding:0 6px}
+.bl-check{display:flex;flex-direction:column;gap:6px;margin:4px 0}
+.bl-check label{display:flex;gap:8px;align-items:flex-start;font-size:.93rem;cursor:pointer}
+.bl-check input{margin-top:3px}
 .merkekasten{margin:10px 0;border:1px solid #e6cf6b;background:#fffbe6;border-radius:8px;padding:0 12px}
 .merkekasten summary{cursor:pointer;font-weight:700;padding:8px 0;color:#5c4a00}
 .merkekasten[open] summary{border-bottom:1px solid #f0e2a0;margin-bottom:6px}
@@ -176,7 +189,7 @@ table.zu tr.bad td{background:var(--bad-soft)}
 table.zu select{font-size:.9rem;padding:3px}
 
 /* ---------- Bereiche, Stufenleiter ---------- */
-nav button{position:relative}
+nav button{position:relative;padding:10px 12px}
 nav button.active{border-bottom-color:var(--ac,var(--accent))}
 nav button .nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75rem;font-weight:700;margin-right:6px}
 nav button.frei{margin-left:auto;color:var(--ac);font-weight:600}
@@ -258,6 +271,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
     <button data-tab="sql" style="--ac:#1e7a3c"><span class="nr">2</span>SQL-Abfragen <span class="count" id="c-sql"></span></button>
     <button data-tab="entwurf" style="--ac:#7a2e9a"><span class="nr">3</span>Datenbank entwerfen <span class="count" id="c-entwurf"></span></button>
     <button data-tab="java" style="--ac:#3b4a9c"><span class="nr">4</span>SQL in Java <span class="count" id="c-java"></span></button>
+    <button data-tab="blueten" style="--ac:#b0306a">✿ Blüten <span class="count" id="c-blueten"></span></button>
     <button data-tab="instahub" style="--ac:#5d6670">🚧 InstaHub</button>
     <button data-tab="frei" class="frei" style="--ac:#0f6e6e">Freies SQL</button>
   </nav>
@@ -275,6 +289,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
         <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Am Ende wird aus dem Entwurf ein CREATE TABLE.</li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
+        <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline.</p>
@@ -331,6 +346,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
   <section id="tab-sql" hidden><div id="sql-head"></div><div id="sql-body"></div></section>
   <section id="tab-entwurf" hidden></section>
   <section id="tab-java" hidden></section>
+  <section id="tab-blueten" hidden></section>
   <section id="tab-instahub" hidden>
     <div class="card baustelle">
       <div class="schild">🚧</div>
@@ -2127,7 +2143,7 @@ function compare(exp, got, ordered){
 }
 
 /* ---------- Navigation: vier Bereiche ---------- */
-const TABS = ["start","grundlagen","sql","entwurf","java","instahub","frei"];
+const TABS = ["start","grundlagen","sql","entwurf","java","blueten","instahub","frei"];
 const AREA = {
   grundlagen:{nr:1, t:"Grundlagen", c:"#1d5fa8", bg:"#eaf1fa"},
   sql:{nr:2, t:"SQL-Abfragen", c:"#1e7a3c", bg:"#eaf5ed"},
@@ -2167,6 +2183,7 @@ function go(route){
   const [area, a, b] = (legacy[route] || route).split("/");
   if (area === "sql") { if (a) setStufe(+a); if (b && sqlTypen().includes(b)) sqlState.typ = b; sqlRender(); }
   if ((area === "entwurf" || area === "java") && a) { areaState[area].sub = a; renderArea(area); }
+  if (area === "blueten" && a) { const k = BLUETEN.findIndex(B => B.key === a); if (k >= 0) { blState.b = k; bluetenRender(); } }
   showTab(area);
 }
 function routeLabel(route){
@@ -2196,11 +2213,12 @@ function updateCounts(){
   $("#c-sql").textContent = f(sqlDoneTotal());
   $("#c-entwurf").textContent = f(areaDoneTotal("entwurf"));
   $("#c-java").textContent = f(areaDoneTotal("java"));
+  $("#c-blueten").textContent = f(bluetenDoneTotal());
   if (!$("#tab-sql").hidden) sqlHeadRender();
   if (!$("#tab-entwurf").hidden || !$("#tab-java").hidden) document.querySelectorAll(".subcount").forEach(s => { const [a,k] = s.dataset.k.split("|"); const sub=(a==="java"?JAVA:ENTWURF).find(x=>x.key===k); s.textContent = `${doneCount(a+":"+k)}/${sub.items.length}`; });
 }
 function renderOverall(){
-  const parts = [[doneCount("begriffe"), B_TOTAL()], sqlDoneTotal(), areaDoneTotal("entwurf"), areaDoneTotal("java")];
+  const parts = [[doneCount("begriffe"), B_TOTAL()], sqlDoneTotal(), areaDoneTotal("entwurf"), areaDoneTotal("java"), bluetenDoneTotal()];
   const done = parts.reduce((s,p)=>s+p[0],0), total = parts.reduce((s,p)=>s+p[1],0);
   const o = $("#overall"); o.innerHTML = "";
   o.append(el("div",{class:"small"}, `Gelöst: ${done} von ${total} Aufgaben`),
@@ -2476,7 +2494,7 @@ function itemJfehler(card, item, st, done, i, rerender){
 }
 function renderAll(){
   $("#area-head-grundlagen").innerHTML = ""; $("#area-head-grundlagen").append(areaHead("grundlagen", datenDetails()));
-  begriffeRender(); sqlRender(); renderArea("entwurf"); renderArea("java");
+  begriffeRender(); sqlRender(); renderArea("entwurf"); renderArea("java"); bluetenRender();
 }
 /* ---------- Start: Schema & Tabellen ---------- */
 /* Relationenschema und Tabelleninhalte zum Einblenden (in jedem Bereich) */
@@ -3166,6 +3184,361 @@ function zuRender(root){
     el("button",{class:"b", onclick:()=>{ bState.zu={}; begriffeRender(); }},"Neu mischen")));
   if (st.checked) { const f = el("div",{class:"fb show bad"}, `${nRight} von ${ZUORDNEN.length} richtig. Falsche Zeilen sind rot markiert.`); if (nRight===ZUORDNEN.length) okFb(f, "Alles richtig zugeordnet!", "", ZU_MERKE); card.append(f); }
   root.append(card);
+}
+
+
+/* =====================================================================
+   Blütenaufgaben (nach Schupp; Aufgabentypen nach Bruder)
+   Eine Blüte = 4–5 Blätter zu einem Thema, von geschlossen bis offen.
+   Die Blätter tragen Symbole statt Nummern und dürfen in beliebiger
+   Reihenfolge bearbeitet werden. ♣ ist der empfohlene Einstieg.
+   Blatt-Typen:
+     mc    – eine Antwort wählen: frage, opts, ok, why, merke; w[] = Erläuterung je falscher Option;
+             sql = Abfrage, die gezeigt wird (nach dem Lösen wird sie ausgeführt)
+     sql   – Abfrage schreiben, geprüft über das Ergebnis (compare); ziel:true zeigt das gewünschte Ergebnis;
+             flex:true = nur die erste Spalte der Lösung muss als Spalte im Ergebnis vorkommen;
+             verbot/verbotMsg = Regex, die nicht vorkommen darf
+     offen – offene Aufgabe: Spielwiese (eigene DB-Kopie), Checkliste zur Selbstprüfung, Beispiellösungen (bsp)
+   Kontext wie in Bereich 3: er:true, sqlNF, sqlDB, html.
+   Neue Blätter hinten anhängen, sonst verrutscht der gespeicherte Fortschritt.
+   ===================================================================== */
+const BL_TYP = {
+  grund:  {t:"Grundaufgabe",       g:"Frage und Weg",          s:"Ergebnis"},
+  begr:   {t:"Begründungsaufgabe", g:"Frage und Ergebnis",     s:"die Erklärung (der Weg)"},
+  umkehr: {t:"Umkehraufgabe",      g:"das Ergebnis",           s:"der Weg dorthin"},
+  umform: {t:"Grundaufgabe (Umformen)", g:"Frage und ein Weg", s:"ein zweiter Weg"},
+  problem:{t:"Problemaufgabe",     g:"eine Alltagsfrage",      s:"Weg und Ergebnis"},
+  offen:  {t:"offene Aufgabe",     g:"nur das Thema",          s:"Frage, Weg und Ergebnis"}
+};
+const BLUETEN = [
+ {key:"b1", titel:"Bücher finden", passt:"SQL-Abfragen, Stufe 1 (WHERE, AND, OR, NULL)", petals:[
+  {sym:"♣", typ:"grund", type:"mc",
+   sql:"SELECT Titel\nFROM Buch\nWHERE Genre = 'Fantasy' AND Preis < 20;",
+   frage:"Welche Bücher liefert diese Abfrage?",
+   opts:["Momo, Der Hobbit, Ein gutes Omen, Harry Potter und der Stein der Weisen",
+         "Momo, Der Hobbit, Ein gutes Omen, Harry Potter und der Stein der Weisen, Die unendliche Geschichte",
+         "Alle sechs Fantasy-Bücher",
+         "Alle Bücher, die weniger als 20 € kosten"], ok:0,
+   w:[null,"„Die unendliche Geschichte“ kostet genau 20,00 €. Die Bedingung Preis < 20 heißt „kleiner als 20“, 20 selbst gehört nicht dazu.",
+      "„Der Herr der Ringe“ (30 €) und „Die unendliche Geschichte“ (20 €) erfüllen Preis < 20 nicht. Bei AND müssen beide Bedingungen stimmen.",
+      "Das wäre nur die zweite Bedingung. Bei AND muss außerdem das Genre Fantasy sein."],
+   why:"Bei AND muss eine Zeile beide Bedingungen erfüllen: Genre Fantasy und Preis unter 20 €. Das gilt für genau vier Bücher.",
+   merke:"AND: beide Bedingungen müssen gelten. < heißt „echt kleiner“, für „höchstens“ schreibt man <=."},
+  {sym:"♦", typ:"begr", type:"mc",
+   sql:"SELECT Titel\nFROM Buch\nWHERE Genre = 'Fantasy' OR Preis < 20;",
+   frage:"Jonas möchte alle Fantasy-Bücher, die weniger als 20 € kosten. Er bekommt aber 10 Bücher, darunter „Tschick“ und „Der Herr der Ringe“. Woran liegt das?",
+   opts:["OR reicht eine der beiden Bedingungen. Deshalb kommen alle Fantasy-Bücher und alle billigen Bücher heraus.",
+         "Es fehlen Klammern um Genre = 'Fantasy'.",
+         "'Fantasy' muss ohne Anführungszeichen geschrieben werden.",
+         "Preis < 20 rechnet mit Cent, nicht mit Euro."], ok:0,
+   w:[null,"Klammern ändern hier nichts, es gibt nur zwei Bedingungen. Das Problem ist das Wort zwischen ihnen.",
+      "Texte stehen in SQL immer in Anführungszeichen. Ohne sie sucht SQL eine Spalte namens Fantasy.",
+      "Der Preis ist in Euro gespeichert (z. B. 13.5). Daran liegt es nicht."],
+   why:"„Tschick“ ist kein Fantasy-Buch, kostet aber unter 20 €. „Der Herr der Ringe“ ist Fantasy, kostet aber 30 €. Mit OR genügt jeweils eine Bedingung. Richtig wäre AND.",
+   merke:"OR: mindestens eine Bedingung muss gelten. Mit OR wird das Ergebnis eher größer, mit AND eher kleiner."},
+  {sym:"♥", typ:"umkehr", type:"sql", ziel:true,
+   frage:"Die Buchhändlerin will alle Bücher sehen, bei denen keine Autorin und kein Autor eingetragen ist. Das Ergebnis soll so aussehen wie unten. Schreibe die Abfrage.",
+   sol:"SELECT Titel FROM Buch WHERE Autor IS NULL;",
+   why:"Ein fehlender Wert ist NULL. Er ist nicht gleich irgendetwas, auch nicht gleich NULL. Deshalb prüft man mit IS NULL.",
+   merke:"Fehlende Werte findest du mit IS NULL, vorhandene mit IS NOT NULL. „= NULL“ findet nie etwas."},
+  {sym:"♠", typ:"problem", type:"sql", flex:true,
+   frage:"Eine Kundin hat einen Gutschein über 15 € und liest gern Krimis und Fantasy. Sie will nichts dazuzahlen. Welche Bücher kannst du ihr empfehlen? Welche Spalten du zeigst und wie du sortierst, entscheidest du selbst. Es muss nur eine Spalte mit den Titeln dabei sein.",
+   sol:"SELECT Titel, Genre, Preis\nFROM Buch\nWHERE (Genre = 'Krimi' OR Genre = 'Fantasy') AND Preis <= 15\nORDER BY Preis;",
+   why:"Vier Bücher passen: Momo, Der Hobbit, Der Hund der Baskervilles und Ein gutes Omen. Wichtig sind die Klammern um die OR-Bedingung. Ohne sie würde SQL zuerst Genre = 'Fantasy' AND Preis <= 15 auswerten und alle Krimis dazunehmen.",
+   merke:"Wenn AND und OR zusammen vorkommen, setze Klammern. AND bindet stärker als OR, wie Punkt vor Strich."},
+  {sym:"✿", typ:"offen", type:"offen",
+   frage:"Denke dir eine Frage aus, die die Buchhändlerin an ihre Datenbank stellen könnte und die man nur mit einer Bedingung beantworten kann. Schreibe die Frage auf, schreibe die Abfrage und probiere sie hier aus.",
+   start:"SELECT *\nFROM Buch\nWHERE ",
+   check:["Meine Frage steht in Alltagssprache da (z. B. als Kommentar mit -- davor).",
+          "Die Abfrage läuft ohne Fehlermeldung.",
+          "Ich habe das Ergebnis mit den Tabellendaten verglichen. Es passt zu meiner Frage.",
+          "Ich habe mindestens zwei Bedingungen mit AND oder OR verknüpft."],
+   bsp:[{t:"Welche Bücher sind 2022 oder später erschienen und kosten weniger als 20 €?", sql:"SELECT Titel, Jahr, Preis\nFROM Buch\nWHERE Jahr >= 2022 AND Preis < 20;"},
+        {t:"Welche Kundinnen und Kunden wohnen nicht in Köln? (Achtung: Jonas hat keinen Wohnort.)", sql:"SELECT Vorname, Nachname, Wohnort\nFROM Kunde\nWHERE Wohnort <> 'Köln' OR Wohnort IS NULL;"}],
+   merke:"Eine gute Abfrage beginnt mit einer klaren Frage. Prüfe das Ergebnis immer an den Daten."}
+ ]},
+
+ {key:"b2", titel:"Tabellen verbinden", passt:"SQL-Abfragen, Stufe 2 (Joins)", petals:[
+  {sym:"♣", typ:"grund", type:"mc",
+   sql:"SELECT Buch.Titel, Verlag.Name\nFROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID\nWHERE Verlag.Ort = 'Köln';",
+   frage:"In Köln sitzen die Verlage Lesezeichen und Buchfink. Wie viele Zeilen liefert die Abfrage?",
+   opts:["4","5","2","12"], ok:0,
+   w:[null,"Buchfink sitzt zwar in Köln, hat aber kein Buch in der Datenbank. Beim JOIN erscheinen nur Paare, die wirklich zusammenpassen.",
+      "Es gibt zwei Verlage in Köln, aber jede Zeile im Ergebnis ist ein Buch mit seinem Verlag.",
+      "12 ist die Zahl aller Bücher. Die Bedingung Ort = 'Köln' filtert aber."],
+   why:"Lesezeichen hat vier Bücher: Der Herr der Ringe, Der Hobbit, Tschick und Der Hund der Baskervilles. Buchfink hat keine Bücher und fehlt deshalb.",
+   merke:"Ein JOIN zeigt nur Zeilen, zu denen es in der anderen Tabelle einen Partner gibt. Wer keinen Partner hat, fehlt (dafür gibt es LEFT JOIN)."},
+  {sym:"♦", typ:"umform", type:"sql", verbot:/\bjoin\b/i, verbotMsg:"Schreibe die Abfrage ohne das Wort JOIN, also mit FROM Buch, Verlag WHERE …",
+   frage:"Schreibe die Abfrage aus ♣ in der anderen Schreibweise: ohne JOIN, mit FROM Buch, Verlag und der Verbundbedingung in WHERE.",
+   start:"SELECT Buch.Titel, Verlag.Name\nFROM Buch, Verlag\nWHERE ",
+   sol:"SELECT Buch.Titel, Verlag.Name\nFROM Buch, Verlag\nWHERE Buch.VerlagID = Verlag.VerlagID AND Verlag.Ort = 'Köln';",
+   why:"Beide Schreibweisen liefern dasselbe. In der WHERE-Schreibweise stehen Verbundbedingung und Filter zusammen, verbunden mit AND.",
+   merke:"FROM a, b WHERE a.x = b.x ist dasselbe wie FROM a JOIN b ON a.x = b.x. Im Abitur kommen beide Schreibweisen vor."},
+  {sym:"♥", typ:"begr", type:"mc",
+   sql:"SELECT Titel, Name\nFROM Buch, Verlag;",
+   frage:"Lea wollte zu jedem Buch den Verlag sehen. Sie bekommt 48 Zeilen, obwohl es nur 12 Bücher gibt. Warum?",
+   opts:["Die Verbundbedingung fehlt. SQL kombiniert jedes Buch mit jedem Verlag: 12 · 4 = 48.",
+         "Jeder Verlag hat 12 Bücher.",
+         "Es fehlt DISTINCT.",
+         "Die Tabellen sind in der falschen Reihenfolge angegeben."], ok:0,
+   w:[null,"Die Verlage haben unterschiedlich viele Bücher, Buchfink sogar keines. 48 ist kein Zufall: Rechne 12 mal 4.",
+      "DISTINCT entfernt nur doppelte Zeilen. Hier ist jede Kombination verschieden, es bleiben 48.",
+      "Die Reihenfolge der Tabellen ändert die Zeilenzahl nicht."],
+   why:"Ohne Verbundbedingung entsteht das Kreuzprodukt: jede Zeile der einen Tabelle mit jeder Zeile der anderen. Erst WHERE Buch.VerlagID = Verlag.VerlagID behält die passenden Paare.",
+   merke:"Mehrere Tabellen ohne Verbundbedingung ergeben das Kreuzprodukt. Für n Tabellen brauchst du n − 1 Verbundbedingungen."},
+  {sym:"♠", typ:"problem", type:"sql", flex:true,
+   frage:"Die Buchhandlung plant einen Fantasy-Leseabend und will alle einladen, die schon einmal ein Fantasy-Buch bestellt haben. Wer kommt auf die Liste? Es muss eine Spalte mit den Vornamen dabei sein.",
+   sol:"SELECT DISTINCT Kunde.Vorname, Kunde.Nachname\nFROM Kunde\n  JOIN Bestellung ON Bestellung.KundenNr = Kunde.KundenNr\n  JOIN Bestellposten ON Bestellposten.BestellNr = Bestellung.BestellNr\n  JOIN Buch ON Buch.ISBN = Bestellposten.ISBN\nWHERE Buch.Genre = 'Fantasy';",
+   why:"Lina, Tom, Aylin und Mia haben Fantasy bestellt. Der Weg führt über vier Tabellen: Kunde → Bestellung → Bestellposten → Buch, also drei Verbundbedingungen.",
+   merke:"Wenn zwei Tabellen nicht direkt verbunden sind, gehst du über die Tabellen dazwischen. Mit DISTINCT erscheint jede Person nur einmal."},
+  {sym:"✿", typ:"offen", type:"offen",
+   frage:"Stelle eine eigene Frage an die Buchhandlung, für die man mindestens zwei Tabellen braucht. Schreibe sie in beiden Schreibweisen (JOIN … ON und FROM a, b WHERE). Tausche deine Frage anschließend mit jemandem aus.",
+   start:"-- Meine Frage: \nSELECT \nFROM \n",
+   check:["Meine Frage braucht wirklich Daten aus mindestens zwei Tabellen.",
+          "Für jede weitere Tabelle gibt es eine Verbundbedingung (Fremdschlüssel = Primärschlüssel).",
+          "Beide Schreibweisen liefern dasselbe Ergebnis.",
+          "Das Ergebnis hat nicht verdächtig viele Zeilen (kein Kreuzprodukt)."],
+   bsp:[{t:"Welche Bücher hat Lina Schulz bestellt?", sql:"SELECT Buch.Titel\nFROM Kunde\n  JOIN Bestellung ON Bestellung.KundenNr = Kunde.KundenNr\n  JOIN Bestellposten ON Bestellposten.BestellNr = Bestellung.BestellNr\n  JOIN Buch ON Buch.ISBN = Bestellposten.ISBN\nWHERE Kunde.Vorname = 'Lina';"},
+        {t:"Dieselbe Frage in der WHERE-Schreibweise", sql:"SELECT Buch.Titel\nFROM Kunde, Bestellung, Bestellposten, Buch\nWHERE Bestellung.KundenNr = Kunde.KundenNr\n  AND Bestellposten.BestellNr = Bestellung.BestellNr\n  AND Buch.ISBN = Bestellposten.ISBN\n  AND Kunde.Vorname = 'Lina';"}],
+   merke:"Zeichne dir den Weg durch die Tabellen kurz auf, bevor du schreibst: Welche Schlüssel verbinden sie?"}
+ ]},
+
+ {key:"b3", titel:"Zählen und Gruppieren", passt:"SQL-Abfragen, Stufe 3 (COUNT, SUM, GROUP BY)", petals:[
+  {sym:"♣", typ:"grund", type:"mc",
+   sql:"SELECT Genre, COUNT(*)\nFROM Buch\nGROUP BY Genre;",
+   frage:"Wie viele Zeilen hat das Ergebnis?",
+   opts:["5","4","12","1"], ok:0,
+   w:[null,"Fantasy, Krimi, Märchen, Roman … und ein Buch ohne Genre („Buch der Lieder“). Auch NULL bildet eine eigene Gruppe.",
+      "12 ist die Zahl der Bücher. GROUP BY fasst Bücher mit gleichem Genre zu einer Zeile zusammen.",
+      "Eine Zeile gäbe es ohne GROUP BY. Hier entsteht eine Zeile je Genre."],
+   why:"Es gibt die Gruppen Fantasy (6), Krimi (2), Märchen (1), Roman (2) und eine Gruppe NULL (1) für das Buch ohne Genre.",
+   merke:"GROUP BY bildet eine Zeile je verschiedenem Wert. Fehlende Werte (NULL) bilden zusammen eine eigene Gruppe."},
+  {sym:"♦", typ:"begr", type:"mc",
+   sql:"SELECT Titel, Genre, COUNT(*)\nFROM Buch\nGROUP BY Genre;",
+   frage:"SQLite führt diese Abfrage aus, in der Zeile Fantasy steht aber nur „Der Herr der Ringe“. Was ist an der Abfrage falsch?",
+   opts:["Titel steht im SELECT, aber nicht in GROUP BY. Zu einer Gruppe gehören mehrere Titel, angezeigt wird zufällig einer.",
+         "COUNT(*) muss vor Genre stehen.",
+         "Man darf nur eine Spalte gruppieren.",
+         "Es fehlt ORDER BY."], ok:0,
+   w:[null,"Die Reihenfolge der Spalten im SELECT ist egal.",
+      "Man darf auch nach mehreren Spalten gruppieren. Das Problem ist eine Spalte, die gar nicht gruppiert ist.",
+      "ORDER BY sortiert nur. Es ändert nichts daran, welcher Titel angezeigt wird."],
+   why:"Die Fantasy-Gruppe enthält sechs Titel, die Zeile hat aber nur Platz für einen. Viele Datenbanken melden hier einen Fehler, SQLite zeigt einfach irgendeinen Titel an. Das Ergebnis ist irreführend.",
+   merke:"Im SELECT dürfen bei GROUP BY nur gruppierte Spalten und Aggregatfunktionen stehen."},
+  {sym:"♥", typ:"umkehr", type:"sql", ziel:true,
+   frage:"Die Buchhandlung möchte wissen, wie viele Kundinnen und Kunden aus welchem Ort kommen. Das Ergebnis soll so aussehen wie unten. Schreibe die Abfrage.",
+   sol:"SELECT Wohnort, COUNT(*) AS Anzahl FROM Kunde GROUP BY Wohnort;",
+   why:"Gruppiert wird nach Wohnort, gezählt wird je Gruppe. Jonas hat keinen Wohnort, deshalb gibt es eine Gruppe NULL mit 1.",
+   merke:"Fragen mit „je …“ oder „pro …“ deuten auf GROUP BY hin. Mit AS gibst du einer berechneten Spalte einen Namen."},
+  {sym:"♠", typ:"offen", type:"offen",
+   frage:"Die Buchhandlung will ihrer besten Kundin oder ihrem besten Kunden einen Gutschein schenken. Lege selbst fest, was „beste“ heißt: die meisten Bestellungen, die meisten Bücher oder der höchste Umsatz? Begründe deine Wahl in einem Satz und schreibe die Abfrage.",
+   start:"-- „Beste“ heißt für mich: \nSELECT \nFROM Kunde\n",
+   check:["Ich habe festgelegt und begründet, was „beste“ bedeutet.",
+          "Die Abfrage gruppiert nach Kunde (am besten nach KundenNr).",
+          "Ich habe sortiert, sodass die beste Person oben steht.",
+          "Ich habe überlegt, ob eine andere Festlegung zu einer anderen Person führt."],
+   bsp:[{t:"Meiste Bestellungen: Lina (3)", sql:"SELECT Kunde.Vorname, COUNT(*) AS Bestellungen\nFROM Kunde JOIN Bestellung ON Bestellung.KundenNr = Kunde.KundenNr\nGROUP BY Kunde.KundenNr\nORDER BY Bestellungen DESC;"},
+        {t:"Meiste Bücher: Lina (7), danach Mia und Tom (je 5)", sql:"SELECT Kunde.Vorname, SUM(Bestellposten.Anzahl) AS Buecher\nFROM Kunde\n  JOIN Bestellung ON Bestellung.KundenNr = Kunde.KundenNr\n  JOIN Bestellposten ON Bestellposten.BestellNr = Bestellung.BestellNr\nGROUP BY Kunde.KundenNr\nORDER BY Buecher DESC;"},
+        {t:"Höchster Umsatz: Lina (132 €), danach Mia (74 €)", sql:"SELECT Kunde.Vorname, SUM(Bestellposten.Anzahl * Buch.Preis) AS Umsatz\nFROM Kunde\n  JOIN Bestellung ON Bestellung.KundenNr = Kunde.KundenNr\n  JOIN Bestellposten ON Bestellposten.BestellNr = Bestellung.BestellNr\n  JOIN Buch ON Buch.ISBN = Bestellposten.ISBN\nGROUP BY Kunde.KundenNr\nORDER BY Umsatz DESC;"}],
+   merke:"Bevor man zählt, muss klar sein, was gezählt wird. Dieselbe Frage kann je nach Festlegung verschiedene Antworten haben."}
+ ]},
+
+ {key:"b4", titel:"Das ER-Modell der Buchhandlung", passt:"Datenbank entwerfen (ER-Modell, Chen-Notation)", petals:[
+  {sym:"♣", typ:"grund", type:"mc", er:true,
+   frage:"Wie lautet die Kardinalität der Beziehung verlegt zwischen Verlag und Buch, und warum?",
+   opts:["1:n. Ein Verlag verlegt viele Bücher, jedes Buch hat genau einen Verlag.",
+         "n:m. Ein Buch kann bei vielen Verlagen erscheinen.",
+         "1:1. Jeder Verlag hat genau ein Buch.",
+         "n:1. Ein Buch hat viele Verlage."], ok:0,
+   w:[null,"In der Buchhandlung ist jedes Buch eine Ausgabe mit eigener ISBN. Eine Ausgabe gehört zu genau einem Verlag.",
+      "Lesezeichen hat vier Bücher. Ein Verlag kann also mehrere Bücher haben.",
+      "Lies an der Seite von Buch: Ein Buch hat genau einen Verlag, nicht viele."],
+   why:"Im Diagramm steht die 1 bei Verlag und das n bei Buch. In der Tabelle Buch zeigt der Fremdschlüssel VerlagID auf genau einen Verlag.",
+   merke:"Bei einer 1:n-Beziehung kommt der Fremdschlüssel in die Tabelle auf der n-Seite."},
+  {sym:"♦", typ:"begr", type:"mc", er:true,
+   frage:"Tim hat die Beziehung enthaelt mit einer 1 bei Bestellung und einem n bei Buch gezeichnet. Was ist daran falsch?",
+   opts:["Ein Buch kann in vielen Bestellungen vorkommen. Deshalb gehört auch auf die Seite von Bestellung ein „viele“: n:m.",
+         "Nichts, eine Bestellung enthält viele Bücher.",
+         "Die 1 und das n sind nur vertauscht.",
+         "Beziehungen zwischen Bestellung und Buch gibt es nicht."], ok:0,
+   w:[null,"Das stimmt für die eine Richtung. Prüfe auch die andere: „Harry Potter“ steht in den Bestellungen 101 und 104.",
+      "Dann hätte jedes Buch viele Bestellungen, aber jede Bestellung nur ein Buch. Bestellung 102 enthält aber drei Bücher.",
+      "Doch: Die Tabelle Bestellposten verbindet genau diese beiden."],
+   why:"Man prüft beide Richtungen: Eine Bestellung enthält viele Bücher, und ein Buch kommt in vielen Bestellungen vor. Also n:m.",
+   merke:"Kardinalitäten immer in beide Richtungen prüfen: „Ein A hat wie viele B?“ und „Ein B hat wie viele A?“"},
+  {sym:"♥", typ:"umkehr", type:"mc",
+   html:"<p>Gegeben ist nur die Tabelle:</p><p><b>Bestellposten</b>(<u>↑BestellNr</u>, <u>↑ISBN</u>, Anzahl)</p>",
+   frage:"Zu welchem Ausschnitt eines ER-Diagramms passt diese Tabelle?",
+   opts:["Bestellung — n — enthaelt — m — Buch, das Attribut Anzahl hängt an der Raute enthaelt",
+         "Bestellung — 1 — enthaelt — n — Buch, Anzahl ist ein Attribut von Buch",
+         "Ein eigener Entitätstyp Bestellposten ohne Beziehungen",
+         "Buch — 1 — enthaelt — 1 — Bestellung, Anzahl hängt an Bestellung"], ok:0,
+   w:[null,"Bei 1:n bräuchte man keine eigene Tabelle, der Fremdschlüssel käme in die Tabelle auf der n-Seite. Und die Anzahl ändert sich je Bestellung, sie gehört nicht zum Buch.",
+      "Beide Schlüsselteile sind Fremdschlüssel. Die Tabelle verbindet also zwei andere Tabellen.",
+      "Bei 1:1 bräuchte man keine eigene Tabelle mit zusammengesetztem Schlüssel."],
+   why:"Ein zusammengesetzter Primärschlüssel aus zwei Fremdschlüsseln ist das Kennzeichen einer n:m-Beziehung. Die Anzahl gehört zu einem Paar aus Bestellung und Buch, also an die Raute.",
+   merke:"Eine n:m-Beziehung wird zu einer eigenen Tabelle. Ihr Primärschlüssel besteht aus den beiden Fremdschlüsseln."},
+  {sym:"♠", typ:"problem", type:"offen", er:true,
+   frage:"Die Buchhandlung möchte, dass Kundinnen und Kunden Bücher bewerten können: 1 bis 5 Sterne und ein kurzer Text. Ergänze das ER-Diagramm (auf Papier oder am Tablet) und schreibe die neue Tabelle als Relationenschema auf. Wer möchte, legt sie hier mit CREATE TABLE an.",
+   start:"CREATE TABLE Bewertung (\n  \n);",
+   check:["Ich habe entschieden, ob Bewertung eine Beziehung oder ein eigener Entitätstyp ist.",
+          "Ich habe die Kardinalität in beide Richtungen geprüft.",
+          "Sterne und Text hängen an der richtigen Stelle.",
+          "Mein Relationenschema hat einen Primärschlüssel und passende Fremdschlüssel."],
+   bsp:[{t:"Möglicher Entwurf: Kunde — n — bewertet — m — Buch, Attribute Sterne und Text an der Raute. Tabelle: Bewertung(↑KundenNr, ↑ISBN, Sterne, Text) mit Primärschlüssel (KundenNr, ISBN). Dann kann jede Person ein Buch nur einmal bewerten. Soll sie es öfter dürfen, braucht die Tabelle eine eigene BewertungNr.",
+         sql:"CREATE TABLE Bewertung (\n  KundenNr INTEGER REFERENCES Kunde(KundenNr),\n  ISBN     TEXT    REFERENCES Buch(ISBN),\n  Sterne   INTEGER NOT NULL,\n  Text     TEXT,\n  PRIMARY KEY (KundenNr, ISBN)\n);"}],
+   merke:"Beim Modellieren gibt es oft mehr als eine gute Lösung. Wichtig ist, dass du deine Entscheidung begründen kannst."},
+  {sym:"✿", typ:"offen", type:"offen", er:true,
+   frage:"Überlege dir selbst, was die Buchhandlung noch speichern könnte (z. B. Autorinnen und Autoren als eigene Entität, Filialen, Gutscheine, Lieferungen). Modelliere deine Idee im ER-Diagramm und überführe sie in Tabellen.",
+   start:"-- Meine Idee: \n",
+   check:["Meine Idee ist in einem Satz beschrieben.",
+          "Neue Entitätstypen haben einen Schlüssel.",
+          "Alle neuen Beziehungen haben Kardinalitäten, in beide Richtungen geprüft.",
+          "Die Tabellen passen zu meinem Diagramm (n:m → eigene Tabelle, 1:n → Fremdschlüssel)."],
+   bsp:[{t:"Beispiel Autor: Ein Buch kann mehrere Autorinnen und Autoren haben („Ein gutes Omen“), und eine Person schreibt viele Bücher. Also Autor — n — schreibt — m — Buch. Tabellen: Autor(AutorID, Name), schreibt(↑AutorID, ↑ISBN).", sql:""}],
+   merke:"Ein gutes Datenmodell bildet die Wirklichkeit so genau ab, wie es für die Fragen nötig ist."}
+ ]},
+
+ {key:"b5", titel:"Wiederholung vor der Klausur", passt:"Stufe 4 (HAVING, AVG, Unterabfragen) und Normalisierung", petals:[
+  {sym:"♣", typ:"grund", type:"mc",
+   sql:"SELECT Genre, COUNT(*)\nFROM Buch\nGROUP BY Genre\nHAVING COUNT(*) > 1;",
+   frage:"Welche Genres liefert die Abfrage?",
+   opts:["Fantasy, Krimi, Roman","Fantasy","Fantasy, Krimi, Märchen, Roman","alle Genres, aber nur Bücher, die mehr als 1 € kosten"], ok:0,
+   w:[null,"Krimi und Roman haben je zwei Bücher. 2 ist größer als 1, also bleiben sie.",
+      "Märchen hat nur ein Buch. HAVING COUNT(*) > 1 entfernt diese Gruppe.",
+      "COUNT(*) zählt Zeilen, nicht Euro. HAVING filtert ganze Gruppen."],
+   why:"Zuerst wird gruppiert: Fantasy 6, Krimi 2, Märchen 1, Roman 2, NULL 1. Dann behält HAVING nur Gruppen mit mehr als einem Buch.",
+   merke:"HAVING filtert Gruppen nach dem Gruppieren. WHERE filtert einzelne Zeilen vor dem Gruppieren."},
+  {sym:"♦", typ:"begr", type:"mc",
+   sql:"SELECT Genre, COUNT(*)\nFROM Buch\nWHERE COUNT(*) > 1\nGROUP BY Genre;",
+   frage:"Diese Abfrage führt zu einer Fehlermeldung. Warum?",
+   opts:["WHERE wird vor dem Gruppieren ausgewertet. Da gibt es noch keine Gruppen, die man zählen könnte.",
+         "COUNT(*) muss klein geschrieben werden.",
+         "WHERE muss hinter GROUP BY stehen.",
+         "Es fehlt ein Alias mit AS."], ok:0,
+   w:[null,"SQL unterscheidet bei Schlüsselwörtern nicht zwischen Groß- und Kleinschreibung.",
+      "Die Reihenfolge WHERE vor GROUP BY ist richtig. Das Problem ist, was in WHERE steht.",
+      "Ein Alias ist praktisch, aber nicht nötig."],
+   why:"Die Reihenfolge der Auswertung ist FROM → WHERE → GROUP BY → HAVING → SELECT. Eine Bedingung über eine Gruppe gehört deshalb in HAVING.",
+   merke:"Aggregatfunktionen wie COUNT, SUM oder AVG dürfen nicht in WHERE stehen, sondern in HAVING."},
+  {sym:"♥", typ:"problem", type:"sql",
+   frage:"Welche Bücher sind teurer als ein Buch im Durchschnitt? Gib Titel und Preis aus. Tipp: Den Durchschnitt kann eine Unterabfrage berechnen.",
+   sol:"SELECT Titel, Preis\nFROM Buch\nWHERE Preis > (SELECT AVG(Preis) FROM Buch);",
+   why:"Der Durchschnittspreis ist 17 €. Teurer sind Der Herr der Ringe, Harry Potter, Die unendliche Geschichte, Der Zauberberg und Tausendundeine Nacht.",
+   merke:"Eine Unterabfrage in Klammern liefert einen Wert, mit dem die äußere Abfrage vergleicht. So muss man den Durchschnitt nicht von Hand ausrechnen."},
+  {sym:"♠", typ:"begr", type:"mc",
+   sqlNF:"SELECT BestellNr, KundenNr, Kunde, Wohnort, Titel FROM Bestelluebersicht ORDER BY KundenNr",
+   frage:"In dieser Tabelle steht jede Bestellung mit allen Kundendaten. Tom Becker zieht nach Köln. Jemand ändert den Wohnort aber nur in einer seiner Zeilen. Was passiert?",
+   opts:["Tom wohnt danach gleichzeitig in Bonn und in Köln. Das ist eine Änderungsanomalie.",
+         "Nichts, die Datenbank ändert die anderen Zeilen automatisch.",
+         "Toms Bestellung wird gelöscht. Das ist eine Löschanomalie.",
+         "Man kann Tom nicht mehr eintragen. Das ist eine Einfügeanomalie."], ok:0,
+   w:[null,"Die Zeilen hängen nicht zusammen. Jede Zeile hat ihre eigene Kopie des Wohnorts.",
+      "Beim Ändern wird nichts gelöscht. Es geht darum, dass dieselbe Information mehrfach gespeichert ist.",
+      "Tom steht ja schon drin. Es geht um eine Änderung."],
+   why:"Der Wohnort hängt nur von der KundenNr ab, steht aber in jeder Bestellzeile. Solche Wiederholungen (Redundanz) führen zu Widersprüchen. Die Lösung ist eine eigene Tabelle Kunde (3. NF).",
+   merke:"Redundanz führt zu Anomalien. Normalisieren heißt: jede Information nur einmal speichern."},
+  {sym:"✿", typ:"offen", type:"offen",
+   frage:"Erstelle selbst eine kleine Blüte mit drei Blättern zu dem Thema, bei dem du dich am sichersten fühlst: ein geschlossenes Blatt (Ergebnis vorhersagen), ein Fehler-Blatt und ein offenes Blatt. Schreibe die Lösungen dazu und lass deine Blüte von jemand anderem lösen.",
+   start:"-- Blatt 1 (Ergebnis vorhersagen):\n\n-- Blatt 2 (Fehler finden):\n\n-- Blatt 3 (offen):\n",
+   check:["Alle drei Blätter gehören zu einem gemeinsamen Thema.",
+          "Ich habe meine Abfragen hier ausprobiert und die Lösungen geprüft.",
+          "Beim Fehler-Blatt kann ich erklären, warum der Fehler einer ist.",
+          "Jemand anderes hat meine Blüte gelöst, und wir haben darüber gesprochen."],
+   bsp:[{t:"Beispiel zum Thema Unterabfragen. Blatt 1: Was liefert SELECT Titel FROM Buch WHERE Preis = (SELECT MAX(Preis) FROM Buch)? Blatt 2: Warum funktioniert WHERE Preis = MAX(Preis) nicht? Blatt 3: Finde eine eigene Frage, die man nur mit einer Unterabfrage beantworten kann.", sql:"SELECT Titel FROM Buch WHERE Preis = (SELECT MAX(Preis) FROM Buch);"}],
+   merke:"Wer eine Aufgabe selbst stellen und lösen kann, hat das Thema verstanden."}
+ ]}
+];
+const blState = {b:0, p:{}, st:{}};
+function bluetenDoneTotal(){ let d = 0, n = 0; BLUETEN.forEach(B => { n += B.petals.length; d += doneCount("bluete:"+B.key); }); return [d, n]; }
+function flexCompare(exp, got){
+  if (got.error) return {ok:false, msg:"Deine Abfrage ist fehlerhaft: " + got.error};
+  const want = new Set(exp.rows.map(r => norm(r[0])));
+  for (let c = 0; c < got.cols.length; c++) {
+    const vals = got.rows.map(r => norm(r[c])), s = new Set(vals);
+    if (s.size === want.size && [...want].every(v => s.has(v))) return {ok:true, dup: vals.length > s.size};
+  }
+  return {ok:false, msg:`In deinem Ergebnis fehlt eine Spalte mit genau den richtigen Werten (gesucht: ${want.size} verschiedene Werte für ${exp.cols[0]}). Prüfe deine Bedingungen.`};
+}
+function bluetenRender(){
+  const root = $("#tab-blueten"); root.innerHTML = "";
+  const B = BLUETEN[blState.b], pi = blState.p[B.key] || 0, P = B.petals[pi], sec = "bluete:"+B.key;
+  const head = el("div",{class:"card bl-head"},
+    el("h2",{},"✿ Blütenaufgaben"),
+    el("p",{class:"small"},"Eine Blüte hat mehrere Blätter zu einem Thema. Manche sind geschlossen (Weg und Ziel sind vorgegeben), andere ganz offen (du stellst selbst die Frage). ",
+      el("b",{},"Bearbeite mindestens zwei Blätter."), " ♣ ist ein guter Einstieg. Danach entscheidest du selbst, welches Blatt du nimmst. Die Symbole sind keine Rangfolge: Was dir leicht- oder schwerfällt, ist verschieden."),
+    el("div",{class:"subnav"}, BLUETEN.map((X,k) => el("button",{class:"b"+(k===blState.b?" primary":""), onclick:()=>{ blState.b=k; bluetenRender(); }},
+      X.titel, " ", el("span",{class:"count"}, `${doneCount("bluete:"+X.key)}/${X.petals.length}`)))),
+    datenDetails());
+  root.append(head);
+  const card = el("div",{class:"card"});
+  card.append(el("div",{class:"small muted"}, "Passt zu: ", B.passt));
+  const petals = el("div",{class:"bl-petals"}, B.petals.map((X,k) => el("button",{class:"bl-petal"+(k===pi?" current":"")+(isDone(sec,k)?" done":"")+(/[♥♦]/.test(X.sym)?" rot":""), "data-i":k, title:BL_TYP[X.typ].t, onclick:()=>{ blState.p[B.key]=k; bluetenRender(); }},
+    el("span",{class:"bl-sym"}, X.sym), el("span",{class:"bl-typ"}, BL_TYP[X.typ].t), k===0 ? el("span",{class:"bl-tipp"},"Einstieg") : null)));
+  card.append(petals);
+  const T = BL_TYP[P.typ];
+  card.append(el("div",{class:"klasse"}, el("b",{}, P.sym+" "+T.t), " · ", el("b",{},"Gegeben: "), T.g, " · ", el("b",{},"Gesucht: "), T.s));
+  const st = blState.st[sec+"#"+pi] ||= {};
+  const done = () => { if (!isDone(sec,pi)) { markDone(sec,pi); const b = card.querySelector(`.bl-petal[data-i="${pi}"]`); if (b) b.classList.add("done"); } };
+  ({mc:blMC, sql:blSQL, offen:blOffen})[P.type](card, P, st, done, bluetenRender);
+  root.append(card);
+}
+function blMC(card, P, st, done, rr){
+  kontext(card, P);
+  if (P.sql) card.append(el("pre",{class:"sql"}, P.sql));
+  card.append(el("div",{class:"task"}, P.frage));
+  st.order ||= shuffle(P.opts.map((_,k)=>k));
+  const fb = el("div",{class:"fb"});
+  card.append(el("div",{class:"mc"}, st.order.map(k => el("button",{class:"mc-opt"+(st.pick===k?(k===P.ok?" right":" wrong"):""), html:P.opts[k], onclick:()=>{ st.pick=k; rr(); }}))), fb);
+  if (st.pick === undefined) return;
+  if (st.pick === P.ok) {
+    okFb(fb, "Richtig.", P.why, P.merke); done();
+    if (P.sql) card.append(el("div",{class:"zone-label"},"Das liefert die Abfrage wirklich:"), resultTable(run(P.sql)));
+  } else { fb.className = "fb bad show"; fb.innerHTML = ""; fb.append(el("b",{},"Nicht ganz. "), (P.w && P.w[st.pick]) || "Lies die Aufgabe noch einmal genau.", " Wähle eine andere Antwort."); }
+}
+function blSQL(card, P, st, done){
+  kontext(card, P);
+  card.append(el("div",{class:"task"}, P.frage));
+  if (P.ziel) card.append(el("div",{class:"zone-label"},"So soll das Ergebnis aussehen:"), resultTable(run(P.sol)));
+  const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ?? (P.start || "");
+  ta.addEventListener("input", () => { st.text = ta.value; });
+  const fb = el("div",{class:"fb"}), out = el("div",{});
+  card.append(ta, el("div",{class:"btns"},
+    el("button",{class:"b primary", onclick:()=>{
+      out.innerHTML = "";
+      const got = run(ta.value);
+      if (P.verbot && P.verbot.test(ta.value)) { fb.className = "fb bad show"; fb.textContent = P.verbotMsg; return; }
+      const c = P.flex ? flexCompare(run(P.sol), got) : compare(run(P.sol), got, isOrdered(P.sol));
+      if (c.ok) { okFb(fb, "Richtig!", (c.dup ? "Einige Zeilen kommen doppelt vor; mit DISTINCT verschwinden sie. " : "") + P.why, P.merke); done(); }
+      else { fb.className = "fb bad show"; fb.textContent = c.msg; }
+      if (!got.error) out.append(resultTable(got));
+    }},"Prüfen"),
+    el("button",{class:"b", onclick:()=>{ fb.className = "fb info show"; fb.innerHTML = ""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, P.sol)); }},"Lösung zeigen")), fb, out);
+}
+function blOffen(card, P, st, done){
+  kontext(card, P);
+  card.append(el("div",{class:"task"}, P.frage));
+  card.append(el("div",{class:"zone-label"},"Deine Spielwiese (eigene Kopie der Buchhandlung)"));
+  const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ?? (P.start || "");
+  ta.addEventListener("input", () => { st.text = ta.value; });
+  const out = el("div",{});
+  card.append(ta, el("div",{class:"btns"},
+    el("button",{class:"b primary", onclick:()=>{
+      out.innerHTML = ""; st.db ||= freshDb();
+      let res; try { res = st.db.exec(ta.value); } catch(e) { out.append(resultTable({error: translateError(e.message)})); return; }
+      if (!res.length) out.append(el("div",{class:"fb ok show"},"Ausgeführt. (Keine Ergebnistabelle, z. B. bei CREATE TABLE.)"));
+      res.forEach(r => out.append(resultTable({cols:r.columns, rows:r.values})));
+    }},"Ausführen"),
+    el("button",{class:"b", onclick:()=>{ if (st.db) st.db.close(); st.db = null; out.innerHTML = ""; out.append(el("div",{class:"small muted"},"Die Buchhandlung ist wieder im Ausgangszustand.")); }},"Buchhandlung neu laden")), out);
+  st.c ||= {};
+  const fb = el("div",{class:"fb"});
+  const showFb = () => { if (P.check.every((_,k)=>st.c[k])) { okFb(fb, "Gut gemacht.", "Vergleiche deine Lösung jetzt mit einer Beispiellösung oder mit jemandem aus dem Kurs.", P.merke); done(); } else { fb.className = "fb"; } };
+  card.append(el("div",{class:"zone-label"},"Prüfe dich selbst"),
+    el("div",{class:"bl-check"}, P.check.map((t,k) => { const cb = el("input",{type:"checkbox"}); cb.checked = !!st.c[k]; cb.addEventListener("change", () => { st.c[k] = cb.checked; showFb(); }); return el("label",{}, cb, " ", t); })), fb);
+  const d = el("details",{class:"daten"}, el("summary",{}, P.bsp.length > 1 ? "Beispiellösungen ansehen" : "Beispiellösung ansehen"));
+  P.bsp.forEach(x => d.append(el("p",{class:"small"}, x.t), x.sql ? el("pre",{class:"sql"}, x.sql) : null));
+  card.append(d);
+  showFb();
 }
 
 
