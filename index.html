@@ -13,7 +13,9 @@
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px 0}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 0 0}
+.head-in{max-width:1100px;margin:0 auto;padding:0 20px}
+.head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
 header h1{font-size:1.25rem;margin:0 0 2px}
 header .sub{color:var(--muted);font-size:.9rem;margin-bottom:10px}
 .banner{background:var(--accent-soft);color:#173f6d;border:1px solid #bcd0ea;border-radius:8px;padding:8px 12px;font-size:.88rem;margin:0 0 10px}
@@ -189,7 +191,10 @@ table.zu tr.bad td{background:var(--bad-soft)}
 table.zu select{font-size:.9rem;padding:3px}
 
 /* ---------- Bereiche, Stufenleiter ---------- */
-nav button{position:relative;padding:10px 12px}
+nav button{position:relative;padding:10px 6px;font-size:.9rem;white-space:nowrap}
+.head-top .kurs{margin-bottom:6px}
+nav{gap:2px}
+nav .count{margin-left:2px;padding:1px 6px}
 nav button.active{border-bottom-color:var(--ac,var(--accent))}
 nav button .nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75rem;font-weight:700;margin-right:6px}
 nav button.frei{margin-left:auto;color:var(--ac);font-weight:600}
@@ -259,12 +264,29 @@ details.aufbau>summary h2{display:inline;margin:0}
 details.aufbau>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--muted);transition:transform .15s}
 details.aufbau[open]>summary::before{transform:rotate(90deg)}
 details.aufbau[open]>summary{margin-bottom:10px}
+/* GK/LK-Schalter */
+.kurs{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+.kurs-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f7f7f4}
+.kurs-sw button{border:0;background:none;padding:5px 12px;font-size:.85rem;cursor:pointer;color:var(--muted)}
+.kurs-sw button+button{border-left:1px solid var(--line)}
+.kurs-sw button.on{background:var(--accent);color:#fff;font-weight:600}
+body:not(.gk) .nur-gk{display:none!important}
+body.gk .nur-lk{display:none!important}
+.lk-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;background:#8a5a00;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.lk-hinweis{background:#fdf3dc;color:#6b4a00;border:1px dashed #d9a63a;border-radius:8px;padding:8px 12px;font-size:.88rem;margin:0 0 10px}
+.cm-node.lk rect{stroke-dasharray:5 4}
+.cm-node.lk .cm-lk{fill:#8a5a00;font-size:11px;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-  <h1>SQL-Training: Buchhandlung</h1>
-  <div class="sub">Informatik LK Q2 · Grundlagen, SQL-Abfragen, Datenbank entwerfen, SQL in Java</div>
+ <div class="head-in">
+  <div class="head-top">
+    <div><h1>SQL-Training: Buchhandlung</h1>
+    <div class="sub">Informatik <span id="kurs-kurz">LK</span> Q2 · Grundlagen, SQL-Abfragen, Datenbank entwerfen, SQL in Java</div></div>
+    <div class="kurs" title="Im Grundkurs werden Inhalte, die nur der Leistungskurs hat, als LK-Zusatz gekennzeichnet.">Mein Kurs:
+      <span class="kurs-sw" role="group" aria-label="Kurs wählen"><button data-kurs="gk">Grundkurs</button><button data-kurs="lk">Leistungskurs</button></span></div>
+  </div>
   <nav id="nav">
     <button data-tab="start" class="active">Start</button>
     <button data-tab="grundlagen" style="--ac:#1d5fa8"><span class="nr">1</span>Grundlagen <span class="count" id="c-grundlagen"></span></button>
@@ -275,6 +297,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
     <button data-tab="instahub" style="--ac:#5d6670">🚧 InstaHub</button>
     <button data-tab="frei" class="frei" style="--ac:#0f6e6e">Freies SQL</button>
   </nav>
+ </div>
 </header>
 <main>
   <div id="loading" class="card">Datenbank wird geladen …</div>
@@ -287,7 +310,7 @@ details.aufbau[open]>summary{margin-bottom:10px}
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
         <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>.</li>
-        <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Am Ende wird aus dem Entwurf ein CREATE TABLE.</li>
+        <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
@@ -297,25 +320,27 @@ details.aufbau[open]>summary{margin-bottom:10px}
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
     </details>
     <div class="card">
-      <h2>Abitur 2027 im Überblick (Leistungskurs)</h2>
+      <h2>Abitur 2027 im Überblick (<span class="nur-lk">Leistungskurs</span><span class="nur-gk">Grundkurs</span>)</h2>
       <p class="small muted">Die fünf Inhaltsfelder des Kernlehrplans mit ihren Schwerpunkten, nach den Abiturvorgaben 2027. Alles davon kann im Abitur drankommen.</p>
       <div class="abi-grid">
         <div class="abi-col"><h3>Daten und ihre Strukturierung</h3>
           <div class="abi-item">Objekte und Klassen<small>Implementationsdiagramme</small></div>
           <div class="abi-item fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Lineare Datenstrukturen<small>Array (bis zweidimensional), Stapel (Stack), Schlange (Queue), lineare Liste (List)</small></div>
-          <div class="abi-item fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Nicht-lineare Datenstrukturen<small>Binärbaum, binärer Suchbaum, Graph</small></div>
+          <div class="abi-item fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Nicht-lineare Datenstrukturen<small>Binärbaum, binärer Suchbaum<span class="nur-lk">, Graph</span></small></div>
           <div class="abi-arrow"><span class="pfeil">⬇</span> Unser aktuelles Thema</div>
           <div class="abi-item now fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><br>Datenbanken<small>ER-Modell, Relationenschema, Normalisierung, SQL, Java: DatabaseConnector und QueryResult</small></div>
         </div>
         <div class="abi-col"><h3>Algorithmen</h3>
           <div class="abi-item">Analyse, Entwurf und Implementierung von Algorithmen<small>Struktogramme</small></div>
-          <div class="abi-item">Algorithmen in ausgewählten informatischen Kontexten<small>Kommunikation in Netzwerken (Client, Server)</small></div>
+          <div class="abi-item">Algorithmen in ausgewählten informatischen Kontexten<small class="nur-lk">Kommunikation in Netzwerken (Client, Server)</small></div>
         </div>
         <div class="abi-col fokus"><span class="abi-fokus">★ Abi-Schwerpunkt</span><h3>Formale Sprachen und Automaten</h3>
           <div class="abi-item also">Syntax und Semantik einer Programmiersprache<small>Java und <b>SQL</b></small></div>
-          <div class="abi-item">Endliche Automaten und Kellerautomaten</div>
-          <div class="abi-item">Grammatiken regulärer und kontextfreier Sprachen</div>
-          <div class="abi-item">Scanner, Parser und Interpreter</div>
+          <div class="abi-item nur-lk">Endliche Automaten und Kellerautomaten</div>
+          <div class="abi-item nur-gk">Endliche Automaten<small>deterministisch und nichtdeterministisch</small></div>
+          <div class="abi-item nur-lk">Grammatiken regulärer und kontextfreier Sprachen</div>
+          <div class="abi-item nur-gk">Grammatiken regulärer Sprachen</div>
+          <div class="abi-item nur-lk">Scanner, Parser und Interpreter</div>
           <div class="abi-item">Möglichkeiten und Grenzen von Automaten und formalen Sprachen</div>
         </div>
         <div class="abi-stack">
@@ -1070,9 +1095,9 @@ const CM_NODES = [
    e:"2. NF und kein Nicht-Schlüsselattribut hängt von einem anderen Nicht-Schlüsselattribut ab.", b:"Verlagsort hängt von VerlagID ab → eigene Tabelle Verlag"},
 
   /* SQL: anlegen & ändern */
-  {id:"create", a:"ddl", x:155, y:420, t:"CREATE TABLE", ueb:"entwurf/create",
+  {id:"create", a:"ddl", x:155, y:420, t:"CREATE TABLE", lk:true, ueb:"entwurf/create",
    e:"Legt eine neue Tabelle mit ihren Attributen und Datentypen an.", b:"CREATE TABLE Buch (ISBN TEXT, Titel TEXT, Preis REAL)"},
-  {id:"keys",  a:"ddl", x:155, y:495, t:"PRIMARY KEY · FOREIGN KEY", ueb:"entwurf/create",
+  {id:"keys",  a:"ddl", x:155, y:495, t:"PRIMARY KEY · FOREIGN KEY", lk:true, ueb:"entwurf/create",
    e:"Legt beim Anlegen fest, welches Attribut Primärschlüssel ist und welches auf eine andere Tabelle verweist.", b:"FOREIGN KEY (VerlagID) REFERENCES Verlag(VerlagID)"},
   {id:"ins",   a:"ddl", x:75, y:580, t:"INSERT", ueb:"frei",
    e:"Fügt neue Datensätze in eine Tabelle ein.", b:"INSERT INTO Kunde VALUES (9, 'Mia', 'Lang', 'Bonn')"},
@@ -1330,7 +1355,8 @@ const ENTWURF = [
    why:"Kunde und Wohnort hängen von KundenNr ab, Verlagsort hängt vom Verlag ab. Diese transitiven Abhängigkeiten werden ausgelagert.",
    merke:"Zur 3. NF: Attribute, die von einem Nicht-Schlüsselattribut abhängen, mit diesem in eine eigene Relation auslagern. Das Ergebnis ist unser Schema der Buchhandlung."}
  ]},
- {key:"create", gruppe:"ddl", label:"CREATE TABLE und INSERT", items:[
+ {key:"create", gruppe:"ddl", label:"CREATE TABLE und INSERT", lk:true,
+  lkText:"Ein Relationenschema als Datenbank implementieren (CREATE TABLE) gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren.", items:[
   {type:"create",
    frage:"Lege die Relation Autor(<u>AutorID</u>, Vorname, Nachname, Geburtsjahr) aus Version 2 mit CREATE TABLE an. AutorID und Geburtsjahr sind ganze Zahlen.",
    start:"CREATE TABLE Autor (\n  \n);",
@@ -2068,6 +2094,31 @@ let SQL, db;
 const DB_SQL = $("#db-sql").textContent;
 function freshDb(){ const d = new SQL.Database(); d.run(DB_SQL); return d; }
 
+/* ---------- Kurs: Grundkurs oder Leistungskurs ----------
+   Voreinstellung LK. Mit ?kurs=gk im Link startet die Datei im Grundkurs.
+   Im GK werden Inhalte mit lk:true (nur Kernlehrplan LK) als LK-Zusatz
+   gekennzeichnet und nicht im Fortschritt mitgezählt. */
+const KURS_STORE = "sqltraining-kurs";
+let KURS = "lk";
+try { KURS = localStorage.getItem(KURS_STORE) || "lk"; } catch(e) {}
+{ const q = new URLSearchParams(location.search).get("kurs"); if (q === "gk" || q === "lk") KURS = q; }
+const GK = () => KURS === "gk";
+function applyKurs(){
+  document.body.classList.toggle("gk", GK());
+  document.querySelectorAll(".kurs-sw button").forEach(b => b.classList.toggle("on", b.dataset.kurs === KURS));
+  $("#kurs-kurz").textContent = GK() ? "GK" : "LK";
+  document.title = `SQL-Training – Buchhandlung (${GK() ? "GK" : "LK"} Informatik Q2)`;
+}
+function setKurs(k){
+  KURS = k; try { localStorage.setItem(KURS_STORE, k); } catch(e) {}
+  applyKurs();
+  if (typeof SQL !== "undefined" && SQL) { renderConceptMap(); renderAll(); updateCounts(); renderOverall(); }
+}
+const lkTag = () => el("span",{class:"lk-tag", title:"Nur im Leistungskurs verpflichtend"},"LK");
+const lkHinweis = text => el("div",{class:"lk-hinweis"}, el("b",{},"LK-Zusatz: "), text);
+applyKurs();
+document.querySelectorAll(".kurs-sw button").forEach(b => b.onclick = () => setKurs(b.dataset.kurs));
+
 /* ---------- Fortschritt ---------- */
 const STORE = "sqltraining-buchhandlung-v1";
 let nfDb;
@@ -2204,7 +2255,7 @@ function sqlDoneTotal(stufe){
 }
 function areaDoneTotal(area){
   const subs = area === "java" ? JAVA : ENTWURF; let d = 0, n = 0;
-  subs.forEach(s => { n += s.items.length; d += doneCount(area+":"+s.key); });
+  subs.forEach(s => { if (s.lk && GK()) return; n += s.items.length; d += doneCount(area+":"+s.key); });
   return [d, n];
 }
 function updateCounts(){
@@ -2320,7 +2371,7 @@ function renderArea(area){
   const subs = area === "java" ? JAVA : ENTWURF, S = areaState[area];
   const sub = subs.find(s=>s.key===S.sub), i = S.idx[sub.key] || 0, item = sub.items[i];
   const sec = area+":"+sub.key;
-  const subBtn = s => el("button",{class:"b"+(S.sub===s.key?" primary":""), onclick:()=>{ S.sub=s.key; renderArea(area); }}, s.label, s.zusatz ? " (Zusatz)" : "", " ", el("span",{class:"count subcount", "data-k":area+"|"+s.key}, `${doneCount(area+":"+s.key)}/${s.items.length}`));
+  const subBtn = s => el("button",{class:"b"+(S.sub===s.key?" primary":""), onclick:()=>{ S.sub=s.key; renderArea(area); }}, s.label, s.zusatz ? " (Zusatz)" : "", (s.lk && GK()) ? lkTag() : null, " ", el("span",{class:"count subcount", "data-k":area+"|"+s.key}, `${doneCount(area+":"+s.key)}/${s.items.length}`));
   let nav;
   if (area === "entwurf") {
     nav = el("div",{class:"gruppen"}, Object.entries(ENTWURF_GRUPPEN).map(([g,G]) =>
@@ -2336,6 +2387,7 @@ function renderArea(area){
   const card = el("div",{class:"card"});
   const goI = j => { S.idx[sub.key] = j; renderArea(area); };
   card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
+  if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
   const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
@@ -2582,9 +2634,11 @@ function renderConceptMap(){
   const nodeEls = {};
   CM_NODES.forEach(n => {
     const ar = A[n.a];
-    const g = sv("g",{class:"cm-node", tabindex:"0", role:"button", "aria-label":n.t});
+    const lk = n.lk && GK();
+    const g = sv("g",{class:"cm-node"+(lk?" lk":""), tabindex:"0", role:"button", "aria-label":n.t+(lk?" (LK-Zusatz)":"")});
     g.append(sv("rect",{x:n.box.x, y:n.box.y, width:n.box.w, height:n.box.h, rx:16, fill:"#fff", stroke:ar.c}),
              sv("text",{x:n.x, y:n.y+5, "text-anchor":"middle", fill:"#1f2328"}, n.t));
+    if (lk) g.append(sv("text",{class:"cm-lk", x:n.box.x+n.box.w-4, y:n.box.y-3, "text-anchor":"end"}, "LK"));
     const pick = () => cmSelect(n.id === cmSel ? null : n.id);
     g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); pick(); } });
@@ -2603,7 +2657,7 @@ function cmTip(n, ev){
   const tip = $("#cm-tip"); if (!tip) return;
   if (!n || (ev && ev.pointerType === "touch")) { tip.style.display = "none"; return; }
   tip.innerHTML = "";
-  tip.append(el("b",{}, n.t), n.e, n.b ? el("div",{class:"bsp"}, "z. B. " + n.b) : null);
+  tip.append(el("b",{}, n.t, (n.lk && GK()) ? lkTag() : null), n.e, n.b ? el("div",{class:"bsp"}, "z. B. " + n.b) : null);
   tip.style.display = "block";
   const w = tip.offsetWidth, h = tip.offsetHeight;
   let x = ev.clientX + 14, y = ev.clientY + 16;
@@ -2634,7 +2688,8 @@ function cmSelect(id){
   });
   info.append(
     el("span",{class:"topic", style:`background:${ar.bg};color:${ar.c}`}, ar.t),
-    el("h3",{}, n.t),
+    el("h3",{}, n.t, (n.lk && GK()) ? lkTag() : null),
+    (n.lk && GK()) ? lkHinweis("Nur im Leistungskurs verpflichtend.") : null,
     el("div",{}, n.e),
     n.b ? el("div",{class:"bsp"}, "Beispiel: " + n.b) : null,
     links.length ? el("div",{class:"small"}, el("b",{},"Verbindungen:"), el("ul",{}, links)) : null,
@@ -3378,7 +3433,8 @@ const BLUETEN = [
       "Bei 1:1 bräuchte man keine eigene Tabelle mit zusammengesetztem Schlüssel."],
    why:"Ein zusammengesetzter Primärschlüssel aus zwei Fremdschlüsseln ist das Kennzeichen einer n:m-Beziehung. Die Anzahl gehört zu einem Paar aus Bestellung und Buch, also an die Raute.",
    merke:"Eine n:m-Beziehung wird zu einer eigenen Tabelle. Ihr Primärschlüssel besteht aus den beiden Fremdschlüsseln."},
-  {sym:"♠", typ:"problem", type:"offen", er:true,
+  {sym:"♠", typ:"problem", type:"offen", er:true, lk:true,
+   lkText:"Im Grundkurs reicht das Relationenschema, z. B. Bewertung(↑KundenNr, ↑ISBN, Sterne, Text). Die Tabelle mit CREATE TABLE anzulegen, gehört nur zum Leistungskurs.",
    frage:"Die Buchhandlung möchte, dass Kundinnen und Kunden Bücher bewerten können: 1 bis 5 Sterne und ein kurzer Text. Ergänze das ER-Diagramm (auf Papier oder am Tablet) und schreibe die neue Tabelle als Relationenschema auf. Wer möchte, legt sie hier mit CREATE TABLE an.",
    start:"CREATE TABLE Bewertung (\n  \n);",
    check:["Ich habe entschieden, ob Bewertung eine Beziehung oder ein eigener Entitätstyp ist.",
@@ -3474,9 +3530,10 @@ function bluetenRender(){
   const card = el("div",{class:"card"});
   card.append(el("div",{class:"small muted"}, "Passt zu: ", B.passt));
   const petals = el("div",{class:"bl-petals"}, B.petals.map((X,k) => el("button",{class:"bl-petal"+(k===pi?" current":"")+(isDone(sec,k)?" done":"")+(/[♥♦]/.test(X.sym)?" rot":""), "data-i":k, title:BL_TYP[X.typ].t, onclick:()=>{ blState.p[B.key]=k; bluetenRender(); }},
-    el("span",{class:"bl-sym"}, X.sym), el("span",{class:"bl-typ"}, BL_TYP[X.typ].t), k===0 ? el("span",{class:"bl-tipp"},"Einstieg") : null)));
+    el("span",{class:"bl-sym"}, X.sym), el("span",{class:"bl-typ"}, BL_TYP[X.typ].t), (X.lk && GK()) ? lkTag() : null, k===0 ? el("span",{class:"bl-tipp"},"Einstieg") : null)));
   card.append(petals);
   const T = BL_TYP[P.typ];
+  if (P.lk && GK()) card.append(lkHinweis(P.lkText));
   card.append(el("div",{class:"klasse"}, el("b",{}, P.sym+" "+T.t), " · ", el("b",{},"Gegeben: "), T.g, " · ", el("b",{},"Gesucht: "), T.s));
   const st = blState.st[sec+"#"+pi] ||= {};
   const done = () => { if (!isDone(sec,pi)) { markDone(sec,pi); const b = card.querySelector(`.bl-petal[data-i="${pi}"]`); if (b) b.classList.add("done"); } };
