@@ -191,7 +191,8 @@ table.zu tr.bad td{background:var(--bad-soft)}
 table.zu select{font-size:.9rem;padding:3px}
 
 /* ---------- Bereiche, Stufenleiter ---------- */
-nav button{position:relative;padding:10px 6px;font-size:.9rem;white-space:nowrap}
+nav button{position:relative;padding:10px 5px;font-size:.88rem;white-space:nowrap}
+nav .lk-tag{margin-left:2px}
 .head-top .kurs{margin-bottom:6px}
 nav{gap:2px}
 nav .count{margin-left:2px;padding:1px 6px}
@@ -292,7 +293,7 @@ body.gk .nur-lk{display:none!important}
     <button data-tab="grundlagen" style="--ac:#1d5fa8"><span class="nr">1</span>Grundlagen <span class="count" id="c-grundlagen"></span></button>
     <button data-tab="sql" style="--ac:#1e7a3c"><span class="nr">2</span>SQL-Abfragen <span class="count" id="c-sql"></span></button>
     <button data-tab="entwurf" style="--ac:#7a2e9a"><span class="nr">3</span>Datenbank entwerfen <span class="count" id="c-entwurf"></span></button>
-    <button data-tab="java" style="--ac:#3b4a9c"><span class="nr">4</span>SQL in Java <span class="count" id="c-java"></span></button>
+    <button data-tab="java" style="--ac:#3b4a9c"><span class="nr">4</span>SQL in Java <span class="lk-tag nur-gk">LK</span> <span class="count" id="c-java"></span></button>
     <button data-tab="blueten" style="--ac:#b0306a">✿ Blüten <span class="count" id="c-blueten"></span></button>
     <button data-tab="instahub" style="--ac:#5d6670">🚧 InstaHub</button>
     <button data-tab="frei" class="frei" style="--ac:#0f6e6e">Freies SQL</button>
@@ -311,7 +312,7 @@ body.gk .nur-lk{display:none!important}
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
         <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
-        <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
+        <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
@@ -1149,11 +1150,11 @@ const CM_NODES = [
    e:"Wir arbeiten ohne installiertes Programm: mit dieser HTML-Übung im Browser und später mit InstaHub.", b:"Reiter „Freies SQL“"},
 
   /* Java */
-  {id:"dbc",   a:"java", x:895, y:775, ueb:"java/j-ordnen", t:"DatabaseConnector",
+  {id:"dbc",   a:"java", lk:true, x:895, y:775, ueb:"java/j-ordnen", t:"DatabaseConnector",
    e:"Klasse aus den Abiturvorgaben: baut die Verbindung zur Datenbank auf und schickt mit executeStatement(...) eine SQL-Anweisung.", b:"connector.executeStatement(\"SELECT Titel FROM Buch\");"},
-  {id:"qr",    a:"java", x:895, y:840, ueb:"java/j-vor", t:"QueryResult",
+  {id:"qr",    a:"java", lk:true, x:895, y:840, ueb:"java/j-vor", t:"QueryResult",
    e:"Enthält das Ergebnis einer Abfrage: getData() liefert ein zweidimensionales String-Array, getColumnNames() die Spaltennamen, getRowCount() die Zeilenzahl.", b:"String[][] daten = connector.getCurrentQueryResult().getData();"},
-  {id:"inj",   a:"java", x:895, y:900, ueb:"java/j-sicher", t:"Sicherheit: SQL-Injection",
+  {id:"inj",   a:"java", lk:true, x:895, y:900, ueb:"java/j-sicher", t:"Sicherheit: SQL-Injection",
    e:"Werden Eingaben ungeprüft in SQL eingebaut, kann ein Angreifer eigene SQL-Befehle einschleusen.", b:"Eingabe: ' OR '1'='1"},
 ];
 
@@ -2269,7 +2270,7 @@ function updateCounts(){
   if (!$("#tab-entwurf").hidden || !$("#tab-java").hidden) document.querySelectorAll(".subcount").forEach(s => { const [a,k] = s.dataset.k.split("|"); const sub=(a==="java"?JAVA:ENTWURF).find(x=>x.key===k); s.textContent = `${doneCount(a+":"+k)}/${sub.items.length}`; });
 }
 function renderOverall(){
-  const parts = [[doneCount("begriffe"), B_TOTAL()], sqlDoneTotal(), areaDoneTotal("entwurf"), areaDoneTotal("java"), bluetenDoneTotal()];
+  const parts = [[doneCount("begriffe"), B_TOTAL()], sqlDoneTotal(), areaDoneTotal("entwurf"), GK() ? [0,0] : areaDoneTotal("java"), bluetenDoneTotal()];
   const done = parts.reduce((s,p)=>s+p[0],0), total = parts.reduce((s,p)=>s+p[1],0);
   const o = $("#overall"); o.innerHTML = "";
   o.append(el("div",{class:"small"}, `Gelöst: ${done} von ${total} Aufgaben`),
@@ -2371,7 +2372,7 @@ function renderArea(area){
   const subs = area === "java" ? JAVA : ENTWURF, S = areaState[area];
   const sub = subs.find(s=>s.key===S.sub), i = S.idx[sub.key] || 0, item = sub.items[i];
   const sec = area+":"+sub.key;
-  const subBtn = s => el("button",{class:"b"+(S.sub===s.key?" primary":""), onclick:()=>{ S.sub=s.key; renderArea(area); }}, s.label, s.zusatz ? " (Zusatz)" : "", (s.lk && GK()) ? lkTag() : null, " ", el("span",{class:"count subcount", "data-k":area+"|"+s.key}, `${doneCount(area+":"+s.key)}/${s.items.length}`));
+  const subBtn = s => el("button",{class:"b"+(S.sub===s.key?" primary":""), onclick:()=>{ S.sub=s.key; renderArea(area); }}, s.label, s.zusatz ? " (Zusatz)" : "", (s.lk && GK() && area !== "java") ? lkTag() : null, " ", el("span",{class:"count subcount", "data-k":area+"|"+s.key}, `${doneCount(area+":"+s.key)}/${s.items.length}`));
   let nav;
   if (area === "entwurf") {
     nav = el("div",{class:"gruppen"}, Object.entries(ENTWURF_GRUPPEN).map(([g,G]) =>
@@ -2387,7 +2388,8 @@ function renderArea(area){
   const card = el("div",{class:"card"});
   const goI = j => { S.idx[sub.key] = j; renderArea(area); };
   card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
-  if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
+  if (area === "java" && GK()) card.append(lkHinweis("Die Anbindung an Java mit DatabaseConnector und QueryResult machen wir im Leistungskurs. Im Grundkurs kannst du den Bereich freiwillig ausprobieren."));
+  else if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
   const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
