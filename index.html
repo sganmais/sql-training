@@ -325,6 +325,42 @@ table.res.vz-t th,table.res.vz-t td{padding:3px 7px;white-space:nowrap}
 .vz .vz-svg path{background:none}
 .vz-l.strich{stroke-dasharray:5 4}
 @media (max-width:700px){.vz-kopf{grid-template-columns:1fr}.vz-txt{min-height:0}}
+/* ---------- Projekt Fahrschule ---------- */
+.fs-text p{margin:4px 0}
+.fs-w{cursor:pointer;border-radius:3px}
+.fs-w:hover{background:#fff1bf}
+.fs-in{font-size:.95rem;font-family:inherit;padding:6px 9px;border:1px solid #b9b6ab;border-radius:6px;min-width:0;width:210px}
+.fs-in.neu{background:#fff1bf}
+.fs-werk,.fs-panel{border:1px solid var(--line);border-radius:8px;background:#fcfcfa;padding:8px 10px;margin:6px 0}
+.fs-zeile{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0;font-size:.92rem}
+.fs-zeile select{font-size:.92rem;padding:5px;border:1px solid #b9b6ab;border-radius:6px;background:#fff;max-width:180px}
+.fs-kard{display:inline-flex;gap:4px;align-items:center;margin-right:8px}
+.b.small.an{background:#7a2e9a;border-color:#7a2e9a;color:#fff}
+.fs-melde{color:var(--warn)}
+.er-wrap.fs-er svg{min-width:720px;max-height:none}
+.fs-k{cursor:grab;touch-action:none}
+.fs-k text{user-select:none;-webkit-user-select:none}
+.fs-satz{color:var(--ink);margin:2px 0 4px}
+.tile.fs-da{background:#fff;color:var(--muted)}
+.tile.fs-an2{background:var(--accent);border-color:var(--accent);color:#fff}
+.fs-rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin:8px 0;align-items:start}
+.fs-rel{border:2px solid var(--line);border-radius:8px;padding:8px 10px;background:#fcfcfa;min-width:0}
+.fs-rel.akt{border-color:var(--accent);background:#fff}
+.fs-rel .fs-in{flex:1;font-weight:600}
+.fs-rel .schema{margin-top:8px;border-top:1px solid var(--line);padding-top:4px;line-height:1.6;overflow-wrap:anywhere}
+.fs-attr{display:flex;align-items:center;gap:4px;margin:4px 0}
+.fs-an{flex:1;font-family:var(--mono);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.b.small.fs-m{padding:4px 8px;font-size:.8rem}
+button.b.fs-plus{border-style:dashed;min-height:56px}
+.fs-daten{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}
+.fs-fds{display:flex;flex-direction:column;align-items:flex-start}
+.fs-fd{display:flex;gap:8px;align-items:center;margin:3px 0}
+.fs-th{border:0;background:none;font:inherit;cursor:pointer;padding:2px 4px;border-radius:4px}
+.fs-th:hover{background:#fff1bf}
+.fs-th.an{background:var(--accent);color:#fff}
+table.fs-eins td.fs-fest{padding:4px 8px}
+table.fs-eins input{min-width:70px}
+textarea.sql.fs-ta{font-family:inherit;min-height:120px}
 /* GK/LK-Schalter */
 .kurs{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
 .kurs-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f7f7f4}
@@ -371,7 +407,7 @@ body.gk .nur-lk{display:none!important}
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
         <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>. Darunter zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
-        <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
+        <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Im Projekt Fahrschule machst du beides selbst, vom Text bis zur 3. NF. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#b4500f">InstaHub:</b> SQL in einem sozialen Netzwerk einsetzen: Ranglisten, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
@@ -1442,6 +1478,607 @@ const ENTWURF_GRUPPEN = {er:{t:"ER-Modell", c:"#7a2e9a"}, nf:{t:"Normalisierung"
 
 <script>
 /* =====================================================================
+   Projekt Fahrschule (Bereich 3): vom Text über das ER-Modell bis zur 3. NF
+   Ergänzt am 25.12.2026. Schließt zwei Lücken zum Kernlehrplan:
+   ein ER-Diagramm selbst aus einem Text entwickeln, ein fremdes Schema
+   selbst zerlegen und das begründen. Text, Daten und Schema sind eigene.
+
+   Drei Unterbereiche, angehängt an ENTWURF (Aufgabentyp "fs"):
+     fs-er   Zeichenfläche für ER-Diagramme (Chen), Prüfung gegen FS_ER
+     fs-rel  Relationenschema aus dem ER-Modell, Prüfung über Abhängigkeiten
+     fs-nf   Prüfungsliste der Fahrschule Bremsweg: 1. NF, Abhängigkeiten,
+             Normalform begründen, 2. NF, 3. NF, Ergebnis begründen
+
+   Die Prüfung der Relationen (fsPruefeSchema) vergleicht nicht mit einer
+   Musterlösung. Sie rechnet mit den funktionalen Abhängigkeiten (FS_REL.fds,
+   FS_NF.fds) und nimmt deshalb jede richtige Zerlegung an.
+   Der Arbeitsstand liegt im Browser unter FS_STORE.
+   Neue Aufgaben hinten anhängen, sonst verrutscht der Fortschritt.
+   ===================================================================== */
+
+/* ---------- Szenario Teil 1: Fahrschule Kurvenreich ---------- */
+const FS_TEXT = [
+ "Die Fahrschule Kurvenreich verwaltet ihre Daten bisher auf Zetteln. Das soll eine Datenbank übernehmen. Jeder Fahrschüler bekommt bei der Anmeldung eine eigene Kundennummer. Außerdem werden sein Name und seine Telefonnummer notiert. Das Büro ist montags bis freitags geöffnet. Für jeden Fahrlehrer gibt es ein eindeutiges Kürzel, zum Beispiel WOL, und seinen Namen. Ein Fahrlehrer betreut viele Fahrschüler. Jeder Fahrschüler wird von genau einem Fahrlehrer betreut.",
+ "Zu jedem Auto speichert die Fahrschule das Kennzeichen und das Modell. Jeder Fahrlehrer fährt genau ein Auto, und jedes Auto wird von genau einem Fahrlehrer gefahren. Dazu kommen die Theorieabende. Jeder Theorieabend hat eine eigene Abendnummer, ein Thema und ein Datum. Ein Fahrschüler besucht mehrere Theorieabende, und an einem Theorieabend nehmen viele Fahrschüler teil. Am Ende schreiben alle einen kurzen Test. Für jeden Fahrschüler wird gespeichert, wie viele Punkte er an diesem Abend erreicht hat."
+];
+
+/* teil: ab welchem Abschnitt das Element verlangt wird. satz: Textstelle für den zweiten Tipp. */
+const FS_ER = {
+ ent:[
+  {k:"schueler", teil:1, t:"Fahrschüler", syn:["Fahrschüler","Schüler","Fahrschülerin","Schülerin","Kunde"], satz:"Jeder Fahrschüler bekommt bei der Anmeldung eine eigene Kundennummer.",
+   attr:[{t:"Kundennummer", key:true, syn:["Kundennummer","KundenNr","Nummer","Nr","KNr","Schülernummer","SchülerNr"]}, {t:"Name", syn:["Name","Schülername"]}, {t:"Telefonnummer", syn:["Telefonnummer","Telefon","TelefonNr","Tel","Handynummer"]}],
+   attrSatz:"… eine eigene Kundennummer. Außerdem werden sein Name und seine Telefonnummer notiert."},
+  {k:"lehrer", teil:1, t:"Fahrlehrer", syn:["Fahrlehrer","Lehrer","Fahrlehrerin","Lehrerin"], satz:"Für jeden Fahrlehrer gibt es ein eindeutiges Kürzel …",
+   attr:[{t:"Kürzel", key:true, syn:["Kürzel","Lehrerkürzel","Personalkürzel"]}, {t:"Name", syn:["Name","Lehrername"]}],
+   attrSatz:"Für jeden Fahrlehrer gibt es ein eindeutiges Kürzel, zum Beispiel WOL, und seinen Namen."},
+  {k:"auto", teil:2, t:"Auto", syn:["Auto","Fahrzeug","Wagen","Fahrschulauto"], satz:"Zu jedem Auto speichert die Fahrschule das Kennzeichen und das Modell.",
+   attr:[{t:"Kennzeichen", key:true, syn:["Kennzeichen","Autokennzeichen","KFZ-Kennzeichen"]}, {t:"Modell", syn:["Modell","Automodell"]}],
+   attrSatz:"Zu jedem Auto speichert die Fahrschule das Kennzeichen und das Modell."},
+  {k:"abend", teil:2, t:"Theorieabend", syn:["Theorieabend","Abend","Theorie","Theoriestunde"], satz:"Jeder Theorieabend hat eine eigene Abendnummer, ein Thema und ein Datum.",
+   attr:[{t:"Abendnummer", key:true, syn:["Abendnummer","AbendNr","Nummer","Nr"]}, {t:"Thema", syn:["Thema"]}, {t:"Datum", syn:["Datum","Termin"]}],
+   attrSatz:"Jeder Theorieabend hat eine eigene Abendnummer, ein Thema und ein Datum."}
+ ],
+ bez:[
+  {a:"lehrer", b:"schueler", ka:"1", kb:"n", teil:1, t:"betreut", attr:[], satz:"Ein Fahrlehrer betreut viele Fahrschüler. Jeder Fahrschüler wird von genau einem Fahrlehrer betreut."},
+  {a:"lehrer", b:"auto", ka:"1", kb:"1", teil:2, t:"fährt", attr:[], satz:"Jeder Fahrlehrer fährt genau ein Auto, und jedes Auto wird von genau einem Fahrlehrer gefahren."},
+  {a:"schueler", b:"abend", ka:"n", kb:"m", teil:2, t:"besucht", satz:"Ein Fahrschüler besucht mehrere Theorieabende, und an einem Theorieabend nehmen viele Fahrschüler teil.",
+   attr:[{t:"Punkte", syn:["Punkte","Punktzahl","Testpunkte","Punktestand","Testergebnis"]}],
+   attrSatz:"Für jeden Fahrschüler wird gespeichert, wie viele Punkte er an diesem Abend erreicht hat."}
+ ],
+ /* Wörter aus dem Text, die kein Entitätstyp sind */
+ kein:[
+  [["Fahrschule","Kurvenreich","Fahrschule Kurvenreich"], "Es geht nur um diese eine Fahrschule. Ein Entitätstyp lohnt sich erst, wenn es mehrere Dinge dieser Art zu speichern gibt."],
+  [["Büro","Zettel","Datenbank","Anmeldung","Öffnungszeit","Raum"], "Das steht im Text, aber dazu sollen keine Daten gespeichert werden."],
+  [["Test","Kurztest"], "Zum Test wird nur die erreichte Punktzahl gespeichert. Überlege, wozu dieser Wert gehört."],
+  [["Besuch","Teilnahme"], "Das ist eher eine Verbindung zwischen zwei Entitätstypen. Zeichne dafür eine Raute."]
+ ]
+};
+const FS_ER_MUSTER = teil => {
+ const pos = {schueler:[190,160], lehrer:[810,160], auto:[810,400], abend:[190,400]};
+ return {n:0, ent:FS_ER.ent.filter(e => e.teil <= teil).map(e => ({id:e.k, name:e.t, x:pos[e.k][0], y:pos[e.k][1], attr:e.attr.map((a,i) => ({id:e.k+i, name:a.t, key:!!a.key}))})),
+  bez:FS_ER.bez.filter(b => b.teil <= teil).map((b,i) => ({id:"b"+i, name:b.t, a:b.a, b:b.b, ka:b.ka, kb:b.kb, attr:b.attr.map((a,j) => ({id:"b"+i+j, name:a.t}))}))};
+};
+
+/* ---------- Teil 2: Attribute und Abhängigkeiten zum ER-Modell ---------- */
+const FS_REL = {
+ pool:["KundenNr","SchuelerName","Telefon","Kuerzel","LehrerName","Kennzeichen","Modell","AbendNr","Thema","Datum","Punkte"],
+ fds:[[["KundenNr"],["SchuelerName","Telefon","Kuerzel"]], [["Kuerzel"],["LehrerName","Kennzeichen"]], [["Kennzeichen"],["Modell","Kuerzel"]], [["AbendNr"],["Thema","Datum"]], [["KundenNr","AbendNr"],["Punkte"]]],
+ kern:{x:["KundenNr","AbendNr"], t:"Du kannst noch nicht speichern, wer welchen Theorieabend besucht hat. Eine n:m-Beziehung braucht eine eigene Relation."},
+ muster:[["Fahrschueler",["KundenNr"],["SchuelerName","Telefon"],["Kuerzel"]], ["Fahrlehrer",["Kuerzel"],["LehrerName"],["Kennzeichen"]], ["Auto",["Kennzeichen"],["Modell"],[]], ["Theorieabend",["AbendNr"],["Thema","Datum"],[]], ["besucht",["KundenNr","AbendNr"],["Punkte"],["KundenNr","AbendNr"]]]
+};
+
+/* ---------- Teil 3: Prüfungsliste der Fahrschule Bremsweg ---------- */
+const FS_NF = {
+ pool:["SchuelerNr","Name","Klasse","Gebuehr","TerminNr","Datum","PrueferNr","Pruefer","Ergebnis"],
+ fds:[[["SchuelerNr"],["Name","Klasse"]], [["Klasse"],["Gebuehr"]], [["TerminNr"],["Datum","PrueferNr"]], [["PrueferNr"],["Pruefer"]], [["SchuelerNr","TerminNr"],["Ergebnis"]]],
+ kern:{x:["SchuelerNr","TerminNr"], t:"Man erkennt nicht mehr, wer an welchem Termin geprüft wurde. Es fehlt eine Relation, die SchuelerNr und TerminNr zusammen enthält."},
+ rows:[
+  [11,"Emre Aydin","B",130,1,"12.04.2027","P1","Wolters","nicht bestanden"],
+  [12,"Lea Brandt","A",150,1,"12.04.2027","P1","Wolters","bestanden"],
+  [13,"Jonas Falk","B",130,2,"12.04.2027","P2","Nowak","nicht bestanden"],
+  [14,"Emre Aydin","AM",110,2,"12.04.2027","P2","Nowak","bestanden"],
+  [11,"Emre Aydin","B",130,3,"26.04.2027","P1","Wolters","bestanden"],
+  [15,"Mia Sommer","BE",130,3,"26.04.2027","P1","Wolters","nicht bestanden"],
+  [13,"Jonas Falk","B",130,4,"10.05.2027","P3","Wolters","bestanden"],
+  [15,"Mia Sommer","BE",130,4,"10.05.2027","P3","Wolters","bestanden"]
+ ],
+ regeln:["Jeder Fahrschüler hat eine eigene SchuelerNr und macht genau eine Führerscheinklasse.",
+  "Die Prüfungsgebühr ist für jede Klasse festgelegt.",
+  "Jeder Prüfungstermin hat eine eigene TerminNr, ein Datum und genau einen Prüfer.",
+  "Jeder Prüfer hat eine eigene PrueferNr. Verschiedene Prüfer können gleich heißen.",
+  "Ein Fahrschüler tritt an einem Termin höchstens einmal an. Danach steht sein Ergebnis fest."],
+ zwei:[["Schueler",["SchuelerNr"],["Name","Klasse","Gebuehr"],[]], ["Termin",["TerminNr"],["Datum","PrueferNr","Pruefer"],[]], ["Teilnahme",["SchuelerNr","TerminNr"],["Ergebnis"],["SchuelerNr","TerminNr"]]],
+ muster:[["Schueler",["SchuelerNr"],["Name"],["Klasse"]], ["Klasse",["Klasse"],["Gebuehr"],[]], ["Termin",["TerminNr"],["Datum"],["PrueferNr"]], ["Pruefer",["PrueferNr"],["Pruefer"],[]], ["Teilnahme",["SchuelerNr","TerminNr"],["Ergebnis"],["SchuelerNr","TerminNr"]]]
+};
+
+/* ---------- Arbeitsstand ---------- */
+const FS_STORE = "sqltraining-fahrschule-v1";
+const fsLeer = () => ({er:{n:0, ent:[], bez:[]}, rel:null, zwei:null, drei:null, fd:[], text:{}});
+let fsS = fsLeer();
+try { fsS = Object.assign(fsS, JSON.parse(localStorage.getItem(FS_STORE)) || {}); } catch(e) {}
+const fsSave = () => { try { localStorage.setItem(FS_STORE, JSON.stringify(fsS)); } catch(e) {} };
+function fsReset(){ fsS = fsLeer(); fsSave(); ENTWURF.filter(s => s.gruppe === "fs").forEach(s => s.items.forEach((_,i) => { delete areaState.entwurf.st[`entwurf:${s.key}#${i}`]; })); }
+const fsQ = a => `„${a}“`;
+const fsUnd = l => l.length < 2 ? l.join("") : l.slice(0,-1).join(", ") + " und " + l[l.length-1];
+
+/* =====================================================================
+   ER-Diagramm: Prüfung
+   ===================================================================== */
+const fsNorm = s => String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"");
+function fsPasst(name, syn){
+  const formen = s => { const n = fsNorm(s); return [n, ...["en","n","e","s"].filter(x => n.length > x.length+2 && n.endsWith(x)).map(x => n.slice(0,-x.length))]; };
+  const f = formen(name); return syn.some(s => formen(s).some(x => f.includes(x)));
+}
+/* liefert eine Liste von Hinweisen {t, satz}; leer = alles richtig */
+function fsErPruefen(D, teil){
+  const M = [], sag = (t, satz) => M.push({t, satz}), zu = {}, von = {};
+  D.ent.forEach(e => {
+    const T = FS_ER.ent.find(x => fsPasst(e.name, x.syn));
+    if (T) { if (zu[T.k]) sag(`${fsQ(zu[T.k].name)} und ${fsQ(e.name)} meinen dasselbe. Ein Entitätstyp steht nur einmal im Diagramm.`); else { zu[T.k] = e; von[e.id] = T.k; } return; }
+    const k = FS_ER.kein.find(([w]) => fsPasst(e.name, w));
+    if (k) return sag(`${fsQ(e.name)} ist hier kein Entitätstyp. ${k[1]}`);
+    const alsAttr = [...FS_ER.ent, ...FS_ER.bez].some(x => x.attr.some(a => fsPasst(e.name, a.syn)));
+    sag(alsAttr ? `${fsQ(e.name)} ist nur ein einzelner Wert. Wovon ist das eine Eigenschaft? Zeichne es dort als Attribut.` : `${fsQ(e.name)} kann ich nicht zuordnen. Verwende die Wörter aus dem Text.`);
+  });
+  const soll = FS_ER.ent.filter(x => x.teil <= teil), fehlt = soll.filter(x => !zu[x.k]);
+  if (fehlt.length) sag(`Es ${fehlt.length === 1 ? "fehlt noch ein Entitätstyp" : `fehlen noch ${fehlt.length} Entitätstypen`}. Suche Dinge oder Personen, zu denen mehrere Angaben gespeichert werden.`, fehlt[0].satz);
+  const fremd = (name, T) => [...FS_ER.ent, ...FS_ER.bez].filter(x => x !== T).find(x => x.attr.some(a => a.syn.length > 0 && fsPasst(name, a.syn)));
+  const attrs = (o, T, wo) => {
+    const da = new Set();
+    o.attr.forEach(a => {
+      const A = T.attr.find(x => fsPasst(a.name, x.syn));
+      if (A) { if (da.has(A)) sag(`Bei ${fsQ(o.name)} steht ${fsQ(A.t)} doppelt.`); da.add(A);
+        if (T.k && A.key && !a.key) sag(`Woran erkennt man jede Entität vom Typ ${fsQ(o.name)} eindeutig? Markiere das Schlüsselattribut.`);
+        if (T.k && !A.key && a.key) sag(`${fsQ(a.name)} ist kein guter Schlüssel für ${fsQ(o.name)}, denn der Wert kann doppelt vorkommen.`);
+        return; }
+      const F = fremd(a.name, T);
+      if (F && !F.k) sag(`${fsQ(a.name)} gehört nicht zu ${fsQ(o.name)} allein. Der Wert gilt für einen bestimmten Fahrschüler an einem bestimmten Abend. Wo im Diagramm treffen sich die beiden?`);
+      else if (F && F.attr.some(x => x.key && fsPasst(a.name, x.syn))) sag(`${fsQ(a.name)} ist der Schlüssel eines anderen Entitätstyps. Im ER-Modell gibt es keine Fremdschlüssel, die Verbindung zeigt schon die Raute.`);
+      else if (F) sag(`${fsQ(a.name)} gehört nicht zu ${fsQ(o.name)}. Lies nach, wessen Eigenschaft das ist.`);
+      else sag(`Das Attribut ${fsQ(a.name)} bei ${fsQ(o.name)} steht nicht im Text.`);
+    });
+    const f = T.attr.filter(x => !da.has(x));
+    if (f.length) sag(`${wo} ${fsQ(o.name)} ${f.length === 1 ? "fehlt noch ein Attribut" : `fehlen noch ${f.length} Attribute`}.`, T.attrSatz);
+  };
+  soll.forEach(T => { if (zu[T.k]) attrs(zu[T.k], T, "Bei"); });
+  const gefunden = new Set();
+  D.bez.forEach(b => {
+    const ka = von[b.a], kb = von[b.b]; if (!ka || !kb) return;
+    const na = zu[ka].name, nb = zu[kb].name;
+    if (ka === kb) return sag(`Die Beziehung ${fsQ(b.name)} verbindet ${fsQ(na)} mit sich selbst. Davon steht nichts im Text.`);
+    const T = FS_ER.bez.find(x => (x.a === ka && x.b === kb) || (x.a === kb && x.b === ka));
+    if (!T) return sag(`Zwischen ${fsQ(na)} und ${fsQ(nb)} beschreibt der Text keine direkte Beziehung.`);
+    if (gefunden.has(T)) return sag(`Zwischen ${fsQ(na)} und ${fsQ(nb)} gibt es schon eine Beziehung. Eine genügt.`);
+    gefunden.add(T);
+    if (T.teil > teil) return;
+    const [sa, sb] = T.a === ka ? [T.ka, T.kb] : [T.kb, T.ka], viel = x => x !== "1";
+    if (!b.ka || !b.kb) sag(`An der Beziehung ${fsQ(b.name)} fehlen noch Kardinalitäten.`, T.satz);
+    else if (viel(b.ka) !== viel(sa) || viel(b.kb) !== viel(sb)) sag(viel(b.ka) === viel(sb) && viel(b.kb) === viel(sa)
+      ? `Die Kardinalitäten bei ${fsQ(b.name)} sind vertauscht. So steht im Diagramm: Zu einem ${fsQ(viel(b.ka) ? nb : na)} gehören viele ${fsQ(viel(b.ka) ? na : nb)}.`
+      : `Die Kardinalitäten bei ${fsQ(b.name)} passen noch nicht zum Text. Frage in beide Richtungen: Wie viele ${fsQ(nb)} gehören zu einem ${fsQ(na)}, und wie viele ${fsQ(na)} zu einem ${fsQ(nb)}?`, T.satz);
+    attrs(b, T, "An der Beziehung");
+  });
+  const fb = FS_ER.bez.filter(x => x.teil <= teil && !gefunden.has(x) && zu[x.a] && zu[x.b]);
+  if (fb.length) sag(`Es ${fb.length === 1 ? "fehlt noch eine Beziehung" : `fehlen noch ${fb.length} Beziehungen`}. Achte auf die Verben im Text.`, fb[0].satz);
+  return M;
+}
+
+/* =====================================================================
+   ER-Diagramm: Zeichnen (Chen-Notation, automatische Anordnung, verschiebbar)
+   ===================================================================== */
+const FS_W = 1000, FS_H = 560, FS_PLATZ = [[190,160],[810,160],[810,400],[190,400],[500,160],[500,400]];
+const fsSvg = (tag, a, ...k) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [n,v] of Object.entries(a)) e.setAttribute(n, v); e.append(...k); return e; };
+const fsBr = (t, min) => Math.max(min, t.length * 8.6 + 26);
+function fsAnordnen(D){
+  const P = {}, E = Object.fromEntries(D.ent.map(e => [e.id, e]));
+  const auf = (o, x, y, wo) => {   /* Attribute neben ihr Element legen; wo: [dx, dy] Richtung */
+    const w = o.attr.map(a => fsBr(a.name, 74)), eng = o.attr.length > 3, zeile = i => eng ? i % 2 : 0;
+    [0,1].forEach(z => {
+      const ids = o.attr.map((_,i) => i).filter(i => zeile(i) === z), ges = ids.reduce((s,i) => s + w[i] + 12, -12);
+      const mx = x + wo[0]*(ges/2 + 85); let cx = Math.max(8, Math.min(FS_W - 8 - ges, mx - ges/2));
+      ids.forEach(i => { const a = o.attr[i]; P[a.id] = {x:cx + w[i]/2 + (a.dx||0), y:y + wo[1]*(100 + z*48) + (a.dy||0), w:w[i], h:38, typ:"attr", o:a, bei:o.id}; cx += w[i] + 12; });
+    });
+  };
+  D.ent.forEach(e => { P[e.id] = {x:e.x, y:e.y, w:fsBr(e.name, 110), h:46, typ:"ent", o:e}; auf(e, e.x, e.y, [0, e.y < FS_H/2 ? -1 : 1]); });
+  const paar = {};
+  D.bez.forEach(b => {
+    const a = E[b.a], c = E[b.b], key = [b.a,b.b].sort().join("|"), k = paar[key] = (paar[key] ?? -1) + 1;
+    const quer = Math.abs(a.x-c.x) >= Math.abs(a.y-c.y);
+    let x = (a.x+c.x)/2 + (quer ? 0 : k*150), y = (a.y+c.y)/2 + (quer ? k*85 : 0);
+    if (b.a === b.b) { x += a.x < FS_W/2 ? 190 : -190; }
+    x += b.dx||0; y += b.dy||0;
+    P[b.id] = {x, y, w:fsBr(b.name, 100) + 34, h:66, typ:"bez", o:b};
+    auf(b, x, y, quer ? [0, y < FS_H/2 ? .85 : -.85] : [x < FS_W/2 ? 1 : -1, 0]);
+  });
+  return P;
+}
+function fsZeichne(svg, D, sel){
+  const P = fsAnordnen(D); svg.replaceChildren();
+  const linie = (a,b) => fsSvg("line",{x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke:"#1f2328", "stroke-width":1.5});
+  const an = id => sel && sel === id;
+  const text = (p, t, u) => fsSvg("text",{x:p.x, y:p.y+5, "text-anchor":"middle", "font-size":15, fill:"#1f2328", ...(u ? {"text-decoration":"underline"} : {})}, t);
+  Object.values(P).forEach(p => { if (p.typ === "attr") svg.append(linie(p, P[p.bei])); });
+  D.bez.forEach(b => [["a","ka",-1],["b","kb",1]].forEach(([s,k,r]) => {
+    const e = P[b[s]], z = P[b.id]; svg.append(linie(z, e));
+    const dx = z.x-e.x, dy = z.y-e.y, l = Math.hypot(dx,dy) || 1;
+    const rand = Math.min(dx ? e.w/2/Math.abs(dx/l) : 1e9, dy ? e.h/2/Math.abs(dy/l) : 1e9) + 18;
+    const selbst = b.a === b.b ? r*14 : 0;
+    svg.append(fsSvg("text",{x:e.x + dx/l*rand - dy/l*13, y:e.y + dy/l*rand - Math.abs(dx/l)*13 + 5 + selbst, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:"#7a2e9a"}, b[k] || "?"));
+  }));
+  Object.entries(P).forEach(([id,p]) => {
+    const st = {fill:an(id) ? "#f0dcf9" : p.typ === "ent" ? "#f6eefa" : "#fff", stroke:an(id) ? "#7a2e9a" : "#1f2328", "stroke-width":an(id) ? 3 : 1.5};
+    const g = fsSvg("g",{"data-id":id, class:"fs-k"},
+      p.typ === "ent" ? fsSvg("rect",{x:p.x-p.w/2, y:p.y-p.h/2, width:p.w, height:p.h, ...st})
+      : p.typ === "bez" ? fsSvg("polygon",{points:`${p.x-p.w/2},${p.y} ${p.x},${p.y-p.h/2} ${p.x+p.w/2},${p.y} ${p.x},${p.y+p.h/2}`, ...st})
+      : fsSvg("ellipse",{cx:p.x, cy:p.y, rx:p.w/2, ry:p.h/2, ...st}),
+      text(p, p.o.name, p.typ === "attr" && p.o.key));
+    svg.append(g);
+  });
+  return P;
+}
+const fsSvgNeu = label => fsSvg("svg",{viewBox:`0 0 ${FS_W} ${FS_H}`, role:"img", "aria-label":label, "font-family":"Arial, Helvetica, sans-serif"});
+
+function fsErEditor(card, item, st, done, i){
+  const D = fsS.er, teil = item.teil;
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
+  const wort = el("input",{type:"text", class:"fs-in", placeholder:"Name", "aria-label":"Name des neuen Elements", maxlength:"24"});
+  const absatz = t => el("p",{}, t.split(/([A-Za-zÄÖÜäöüß]+)/).map((w,k) => k % 2 ? el("span",{class:"fs-w", onclick:()=>{ wort.value = w; wort.classList.add("neu"); setTimeout(()=>wort.classList.remove("neu"), 500); }}, w) : w));
+  card.append(el("div",{class:"kontext fs-text"}, FS_TEXT.slice(0, teil).map((t,k) => { const p = absatz(t); if (k < teil-1) p.className = "muted"; return p; })));
+  const wohin = el("select",{"aria-label":"Attribut gehört zu"}), vonS = el("select",{"aria-label":"Erster Entitätstyp"}), bisS = el("select",{"aria-label":"Zweiter Entitätstyp"});
+  const melde = el("div",{class:"small fs-melde", "aria-live":"polite"}), panel = el("div",{class:"fs-panel"}), fb = el("div",{class:"fb", "aria-live":"polite"}), muster = el("div",{});
+  const svg = fsSvgNeu("Dein ER-Diagramm");
+  const alle = () => [...D.ent, ...D.bez];
+  const finde = id => { for (const o of alle()) { if (o.id === id) return {o, art:D.ent.includes(o) ? "ent" : "bez"}; const a = o.attr.find(x => x.id === id); if (a) return {o:a, art:"attr", bei:o}; } return null; };
+  const neuId = p => p + (++D.n);
+  const name = was => { const v = wort.value.trim(); melde.textContent = v ? "" : `Schreibe zuerst einen Namen für ${was} in das Feld oder klicke ein Wort im Text an.`; if (!v) wort.focus(); return v; };
+  const fertig = id => { st.sel = id; wort.value = ""; fb.className = "fb"; fsSave(); zeige(); };
+  const plusEnt = () => { const v = name("den Entitätstyp"); if (!v) return;
+    if (D.ent.length >= 8) { melde.textContent = "So viele Entitätstypen brauchst du nicht. Lösche zuerst einen."; return; }
+    const frei = FS_PLATZ.find(([x,y]) => !D.ent.some(e => Math.abs(e.x-x) < 120 && Math.abs(e.y-y) < 80)) || [500, 280];
+    const id = neuId("e"); D.ent.push({id, name:v, x:frei[0], y:frei[1], attr:[]}); st.wohin = id; fertig(id); };
+  const plusAttr = () => { if (!alle().length) { melde.textContent = "Lege zuerst einen Entitätstyp an."; return; } const v = name("das Attribut"); if (!v) return;
+    const o = finde(wohin.value).o; const id = neuId("a"); o.attr.push({id, name:v, key:false}); fertig(id); wort.focus(); };
+  const plusBez = () => { if (D.ent.length < 2) { melde.textContent = "Für eine Beziehung brauchst du zwei Entitätstypen."; return; } const v = name("die Beziehung, am besten ein Verb"); if (!v) return;
+    const id = neuId("b"); D.bez.push({id, name:v, a:vonS.value, b:bisS.value, ka:"", kb:"", attr:[]}); st.wohin = id; fertig(id); };
+  wort.addEventListener("keydown", e => { if (e.key === "Enter") (alle().length ? plusAttr : plusEnt)(); });
+  wohin.addEventListener("change", () => { st.wohin = wohin.value; });
+  vonS.addEventListener("change", () => { st.von = vonS.value; }); bisS.addEventListener("change", () => { st.bis = bisS.value; });
+
+  function zeige(){
+    fsZeichne(svg, D, st.sel);
+    const fuelle = (s, liste, wert, sonst) => { s.replaceChildren(...(liste.length ? liste : [{id:"", name:"–"}]).map(o => el("option",{value:o.id}, o.name))); const w = liste.some(o => o.id === wert) ? wert : (liste[sonst] || liste[0] || {id:""}).id; s.value = w; };
+    fuelle(wohin, alle(), st.wohin, 0); fuelle(vonS, D.ent, st.von, 0); fuelle(bisS, D.ent, st.bis, 1);
+    panelZeigen();
+  }
+  function panelZeigen(){
+    panel.replaceChildren(); const S = finde(st.sel);
+    if (!S) { panel.append(el("div",{class:"small muted"}, alle().length ? "Klicke ein Element im Diagramm an, um es zu ändern. Du kannst alles auch verschieben." : "Hier entsteht dein Diagramm.")); return; }
+    const {o, art, bei} = S, nam = el("input",{type:"text", class:"fs-in", value:o.name, maxlength:"24", "aria-label":"Name ändern"});
+    nam.addEventListener("input", () => { if (nam.value.trim()) { o.name = nam.value.trim(); fsSave(); fsZeichne(svg, D, st.sel); if (lese) lese(); } });
+    nam.addEventListener("change", zeige);
+    let lese = null;
+    const z = el("div",{class:"fs-zeile"}, el("b",{}, {ent:"Entitätstyp", bez:"Beziehungstyp", attr:"Attribut"}[art]), nam);
+    if (art === "attr" && D.ent.includes(bei)) z.append(el("button",{class:"b small"+(o.key ? " an" : ""), "aria-pressed":String(!!o.key), onclick:()=>{ o.key = !o.key; fsSave(); zeige(); }}, o.key ? "✓ Schlüsselattribut" : "Als Schlüssel markieren"));
+    z.append(el("button",{class:"b small", onclick:()=>{
+      if (art === "attr") bei.attr.splice(bei.attr.indexOf(o), 1);
+      else if (art === "bez") D.bez.splice(D.bez.indexOf(o), 1);
+      else { D.ent.splice(D.ent.indexOf(o), 1); D.bez = D.bez.filter(b => b.a !== o.id && b.b !== o.id); }
+      fertig(null); }}, "Löschen"));
+    panel.append(z);
+    if (art === "bez") {
+      const E = id => D.ent.find(e => e.id === id), lesen = el("div",{class:"small"});
+      const wahl = (k, e) => el("span",{class:"fs-kard"}, `bei ${fsQ(E(e).name)}: `, ["1","n","m"].map(x => el("button",{class:"b small"+(o[k] === x ? " an" : ""), "aria-pressed":String(o[k] === x), onclick:()=>{ o[k] = x; fb.className = "fb"; fsSave(); zeige(); }}, x)));
+      const satz = (von, k, zu) => o[k] ? `Zu einem ${fsQ(E(von).name)} ${o[k] === "1" ? "gehört höchstens ein" : "können viele"} ${fsQ(E(zu).name)}${o[k] === "1" ? "" : " gehören"}.` : "";
+      lese = () => { lesen.replaceChildren(...(o.ka || o.kb ? [el("b",{},"So liest man das: "), [satz(o.a,"kb",o.b), satz(o.b,"ka",o.a)].filter(Boolean).join(" ")] : ["Wähle auf beiden Seiten eine Kardinalität."])); };
+      lese(); panel.append(el("div",{class:"fs-zeile"}, "Kardinalität", wahl("ka", o.a), wahl("kb", o.b)), lesen);
+    }
+  }
+  /* Auswählen und Verschieben (Maus, Finger, Stift) */
+  let zug = null;
+  const punkt = e => { const r = svg.getBoundingClientRect(); return [(e.clientX-r.left)*FS_W/r.width, (e.clientY-r.top)*FS_H/r.height]; };
+  svg.addEventListener("pointerdown", e => { const g = e.target.closest("[data-id]"); if (!g) { st.sel = null; zeige(); return; }
+    e.preventDefault(); const S = finde(g.dataset.id), [x,y] = punkt(e); zug = {...S, id:g.dataset.id, x, y, x0:S.art === "ent" ? S.o.x : S.o.dx||0, y0:S.art === "ent" ? S.o.y : S.o.dy||0, bewegt:false}; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove", e => { if (!zug) return; const [x,y] = punkt(e), dx = x-zug.x, dy = y-zug.y; if (!zug.bewegt && Math.hypot(dx,dy) < 6) return; zug.bewegt = true;
+    if (zug.art === "ent") { zug.o.x = Math.max(70, Math.min(FS_W-70, zug.x0+dx)); zug.o.y = Math.max(40, Math.min(FS_H-40, zug.y0+dy)); } else { zug.o.dx = zug.x0+dx; zug.o.dy = zug.y0+dy; }
+    fsZeichne(svg, D, zug.id); });
+  const los = () => { if (!zug) return; st.sel = zug.id; if (zug.art !== "attr") st.wohin = zug.id; if (!zug.bewegt && zug.art === "attr") st.wohin = zug.bei.id; zug = null; fsSave(); zeige(); };
+  svg.addEventListener("pointerup", los); svg.addEventListener("pointercancel", los);
+
+  const pruefen = () => {
+    const M = fsErPruefen(D, teil); st.versuche = (st.versuche||0) + 1;
+    if (!M.length) { okFb(fb, "Dein ER-Modell passt zum Text.", item.why, item.merke); fb.append(fsWeiter(item.weiter)); done(); return; }
+    fb.className = "fb bad show"; fb.replaceChildren(el("b",{}, "Noch nicht ganz:"), el("ul",{class:"tight"}, M.slice(0,3).map(m => el("li",{}, m.t, m.satz && st.versuche > 1 ? el("div",{class:"small fs-satz"}, "Textstelle: ", el("i",{}, m.satz)) : null))),
+      M.length > 3 ? el("div",{class:"small"}, `Danach gibt es noch ${M.length-3} weitere${M.length === 4 ? "n Punkt" : " Punkte"}.`) : "");
+  };
+  card.append(el("div",{class:"zone-label"},"Neues Element"),
+    el("div",{class:"fs-werk"},
+      el("div",{class:"fs-zeile"}, wort, el("span",{class:"small muted"},"Tippe einen Namen ein oder klicke ein Wort im Text an.")),
+      el("div",{class:"fs-zeile"}, el("button",{class:"b small", onclick:plusEnt},"▭ Entitätstyp anlegen")),
+      el("div",{class:"fs-zeile"}, el("button",{class:"b small", onclick:plusAttr},"⬭ Attribut anlegen"), "bei", wohin),
+      el("div",{class:"fs-zeile"}, el("button",{class:"b small", onclick:plusBez},"◇ Beziehungstyp anlegen"), "zwischen", vonS, "und", bisS), melde),
+    el("div",{class:"zone-label"},"Dein ER-Diagramm"), el("div",{class:"er-wrap fs-er"}, svg), panel,
+    el("div",{class:"btns"}, el("button",{class:"b primary", onclick:pruefen},"Prüfen"),
+      el("button",{class:"b", onclick:()=>{ if (muster.firstChild) { muster.replaceChildren(); return; } const s = fsSvgNeu("Mögliche Lösung"); fsZeichne(s, FS_ER_MUSTER(teil)); muster.append(el("div",{class:"zone-label"},"Eine mögliche Lösung"), el("div",{class:"er-wrap fs-er"}, s)); }},"Lösung zeigen"),
+      el("button",{class:"b", onclick:()=>{ if (st.leeren) { D.ent = []; D.bez = []; st.leeren = false; fertig(null); } else { st.leeren = true; melde.textContent = "Klicke noch einmal auf „Alles löschen“, wenn du neu anfangen willst."; } }},"Alles löschen")), fb, muster);
+  zeige();
+}
+function fsWeiter(w){ return w ? el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ const [k,i] = w[0]; areaState.entwurf.sub = k; areaState.entwurf.idx[k] = i; renderArea("entwurf"); $("#tab-entwurf").querySelectorAll(".card")[1].scrollIntoView({block:"start"}); }}, w[1] + " →")) : ""; }
+
+/* =====================================================================
+   Funktionale Abhängigkeiten und Normalformen
+   fds: Liste [Bestimmende, Abhängige]
+   ===================================================================== */
+const fsTeil = (a, b) => a.every(x => b.includes(x));
+function fsHuelle(X, fds){ const H = new Set(X); let neu = true; while (neu) { neu = false; fds.forEach(([l,r]) => { if (l.every(x => H.has(x))) r.forEach(y => { if (!H.has(y)) { H.add(y); neu = true; } }); }); } return [...H]; }
+function fsTeilmengen(A){ return Array.from({length:1 << A.length}, (_,m) => A.filter((_,i) => m >> i & 1)).sort((a,b) => a.length-b.length); }
+function fsSchluessel(A, fds){ const K = []; fsTeilmengen(A).forEach(X => { if (!K.some(k => fsTeil(k, X)) && fsTeil(A, fsHuelle(X, fds))) K.push(X); }); return K; }
+/* verlorene Abhängigkeiten: welche fds lassen sich in keiner Relation mehr nachprüfen? */
+function fsVerloren(rel, fds){
+  const L = [];
+  fds.forEach(([l,r]) => { const Z = new Set(l); let neu = true;
+    while (neu) { neu = false; rel.forEach(A => fsHuelle(A.filter(x => Z.has(x)), fds).forEach(y => { if (A.includes(y) && !Z.has(y)) { Z.add(y); neu = true; } })); }
+    r.filter(y => !Z.has(y)).forEach(y => L.push([l,y])); });
+  return L;
+}
+/* R: [{name, attr:[{a, pk, fk}]}], ziel: 2 oder 3. Liefert {M: Hinweise, N: Anmerkungen bei richtiger Lösung} */
+function fsPruefeSchema(R, F, ziel){
+  const M = [], N = [], nam = r => r.name.trim(), at = r => r.attr.map(x => x.a), pk = r => r.attr.filter(x => x.pk).map(x => x.a);
+  R = R.filter(r => r.attr.length || nam(r));
+  if (!R.length) return {M:["Lege zuerst eine Relation an."], N};
+  if (R.some(r => !nam(r))) M.push("Jede Relation braucht einen Namen.");
+  const doppelt = R.find((r,i) => nam(r) && R.findIndex(s => fsNorm(nam(s)) === fsNorm(nam(r))) < i);
+  if (doppelt) M.push(`Der Name ${fsQ(nam(doppelt))} kommt zweimal vor.`);
+  R.filter(r => !r.attr.length).forEach(r => M.push(`Die Relation ${fsQ(nam(r))} hat noch keine Attribute.`));
+  R.filter(r => r.attr.length && !pk(r).length).forEach(r => M.push(`Die Relation ${fsQ(nam(r) || "ohne Namen")} hat noch keinen Primärschlüssel.`));
+  const fehlt = F.pool.filter(a => !R.some(r => at(r).includes(a)));
+  if (fehlt.length) M.push(`Noch nicht verwendet: ${fsUnd(fehlt)}.`);
+  if (M.length) return {M, N};
+  /* Schlüssel */
+  R.forEach(r => {
+    const H = fsHuelle(pk(r), F.fds), offen = at(r).filter(a => !H.includes(a));
+    if (offen.length) return M.push(`${nam(r)}: Der Primärschlüssel (${pk(r).join(", ")}) legt ${fsQ(offen[0])} nicht eindeutig fest. Entweder fehlt etwas im Schlüssel, oder ${fsQ(offen[0])} gehört in eine andere Relation.`);
+    const zuviel = pk(r).find(a => fsTeil(at(r), fsHuelle(pk(r).filter(x => x !== a), F.fds)));
+    if (zuviel) M.push(`${nam(r)}: ${fsQ(zuviel)} ist im Primärschlüssel überflüssig. Der Rest genügt schon, um jede Zeile eindeutig zu bestimmen.`);
+  });
+  if (M.length) return {M, N};
+  /* Normalformen */
+  R.forEach(r => {
+    const A = at(r), K = fsSchluessel(A, F.fds), prim = new Set(K.flat());
+    let m = null;
+    for (const X of fsTeilmengen(A)) {
+      if (!X.length) continue; const H = fsHuelle(X, F.fds); if (fsTeil(A, H)) continue;
+      const ab = A.filter(a => H.includes(a) && !X.includes(a) && !prim.has(a)); if (!ab.length) continue;
+      if (K.some(k => fsTeil(X, k))) { m = `${nam(r)} ist noch nicht in der 2. NF: ${fsUnd(ab.map(fsQ))} ${ab.length > 1 ? "hängen" : "hängt"} schon von ${fsQ(X.join(", "))} ab, also nur von einem Teil des Schlüssels (${pk(r).join(", ")}).`; break; }
+      if (ziel === 3) { m = `${nam(r)} ist noch nicht in der 3. NF: ${fsUnd(ab.map(fsQ))} ${ab.length > 1 ? "hängen" : "hängt"} von ${fsQ(X.join(", "))} ab, und das ist hier kein Schlüssel.`; break; }
+    }
+    if (m) M.push(m);
+  });
+  if (M.length) return {M, N};
+  /* Nichts verloren, nichts doppelt */
+  const alle = R.map(at), kern = rel => rel.some(A => fsTeil(F.kern.x, A));
+  if (!kern(alle)) M.push(F.kern.t);
+  const verl = {}; fsVerloren(alle, F.fds).forEach(([l,y]) => { if (!(l.length > 1 && !kern(alle))) (verl[l.join(", ")] ||= []).push(y); });
+  Object.entries(verl).forEach(([l,ys]) => M.push(`Eine Verbindung ist verloren gegangen: Man kann von ${fsQ(l)} nicht mehr auf ${fsUnd(ys.map(fsQ))} schließen. Welcher Fremdschlüssel fehlt?`));
+  if (M.length) return {M, N};
+  const ok = rel => kern(rel) && !fsVerloren(rel, F.fds).length && F.pool.every(a => rel.some(A => A.includes(a)));
+  const ueber = R.find((_,i) => ok(alle.filter((_,j) => j !== i)));
+  if (ueber) return {M:[`Die Relation ${fsQ(nam(ueber))} brauchst du nicht. Alles, was darin steht, ist schon in den anderen Relationen gespeichert.`], N};
+  for (let i=0;i<R.length;i++) for (const x of R[i].attr) if (!x.pk && ok(alle.map((A,j) => j === i ? A.filter(a => a !== x.a) : A))) return {M:[`${fsQ(x.a)} ist in ${fsQ(nam(R[i]))} überflüssig, denn diese Information steht schon an anderer Stelle. Doppelte Angaben willst du gerade vermeiden.`], N};
+  /* Fremdschlüssel */
+  R.forEach(r => r.attr.forEach(x => {
+    const ziele = R.filter(s => s !== r && pk(s).length === 1 && pk(s)[0] === x.a);
+    if (ziele.length && !x.fk && !(x.pk && pk(r).length === 1)) M.push(`${nam(r)}: ${fsQ(x.a)} ist der Primärschlüssel von ${fsQ(nam(ziele[0]))}. Markiere das Attribut hier als Fremdschlüssel.`);
+    if (!ziele.length && x.fk) M.push(`${nam(r)}: ${fsQ(x.a)} ist als Fremdschlüssel markiert, ist aber in keiner anderen Relation Primärschlüssel.`);
+  }));
+  if (M.length) return {M, N};
+  R.forEach((r,i) => R.slice(i+1).forEach(s => { if (pk(r).slice().sort().join() === pk(s).slice().sort().join()) N.push(`${fsQ(nam(r))} und ${fsQ(nam(s))} haben denselben Primärschlüssel. Das ist richtig, du könntest sie aber zu einer Relation zusammenlegen.`); }));
+  return {M, N};
+}
+
+/* ---------- Oberfläche: Relationen zusammenstellen ---------- */
+const fsVonMuster = m => m.map(([name,k,rest,fk]) => ({name, attr:[...k.map(a => ({a, pk:true, fk:fk.includes(a)})), ...rest.map(a => ({a})), ...fk.filter(a => !k.includes(a)).map(a => ({a, fk:true}))]}));
+const fsSchemaHtml = r => { const e = document.createElement("span"); e.append((r.name.trim() || "…") + "("); const s = [...r.attr.filter(x => x.pk), ...r.attr.filter(x => !x.pk)]; s.forEach((x,i) => { e.append(i ? ", " : "", x.pk ? el("u",{}, (x.fk ? "↑" : "") + x.a) : (x.fk ? "↑" : "") + x.a); }); e.append(")"); return e; };
+const fsSchemaBox = R => el("div",{class:"schema"}, R.map(r => el("div",{}, fsSchemaHtml(r))));
+function fsRelEditor(card, item, st, done, i){
+  const F = item.F, K = item.key;
+  if (!fsS[K]) fsS[K] = item.start();
+  const box = el("div",{class:"fs-rels"}), pool = el("div",{class:"pool"}), fb = el("div",{class:"fb", "aria-live":"polite"}), extra = el("div",{}), muster = el("div",{});
+  const R = () => fsS[K]; st.akt = Math.min(st.akt||0, Math.max(0, R().length-1));
+  const neu = () => { fb.className = "fb"; extra.replaceChildren(); fsSave(); zeige(); };
+  function zeige(){
+    pool.replaceChildren(...F.pool.map(a => { const n = R().filter(r => r.attr.some(x => x.a === a)).length;
+      return el("button",{class:"tile"+(n ? " fs-da" : ""), title:n ? `kommt in ${n} Relation${n > 1 ? "en" : ""} vor` : "noch nicht verwendet", onclick:()=>{ const r = R()[st.akt]; if (!r) return; const k = r.attr.findIndex(x => x.a === a); if (k < 0) r.attr.push({a}); else r.attr.splice(k,1); neu(); }}, a, n ? " ✓" : ""); }));
+    box.replaceChildren(...R().map((r,k) => {
+      const nam = el("input",{type:"text", class:"fs-in", value:r.name, placeholder:"Name der Relation", maxlength:"24", "aria-label":"Name der Relation"});
+      nam.addEventListener("focus", () => { if (st.akt !== k) { st.akt = k; box.querySelectorAll(".fs-rel").forEach((e,j) => e.classList.toggle("akt", j === k)); } });
+      const vor = el("div",{class:"schema small"}, fsSchemaHtml(r));
+      nam.addEventListener("input", () => { r.name = nam.value; fsSave(); vor.replaceChildren(fsSchemaHtml(r)); });
+      const marke = (x, f, t, n) => el("button",{class:"b small fs-m"+(x[f] ? " an" : ""), "aria-pressed":String(!!x[f]), title:n, "aria-label":`${x.a}: ${n}`, onclick:e=>{ e.stopPropagation(); x[f] = !x[f]; st.akt = k; neu(); }}, t);
+      return el("div",{class:"fs-rel"+(k === st.akt ? " akt" : ""), onclick:e=>{ if (st.akt !== k && !e.target.closest("button,input")) { st.akt = k; zeige(); } }},
+        el("div",{class:"fs-zeile"}, nam, el("button",{class:"b small", "aria-label":"Relation löschen", title:"Relation löschen", onclick:e=>{ e.stopPropagation(); R().splice(k,1); st.akt = Math.max(0, Math.min(st.akt, R().length-1)); neu(); }}, "✕")),
+        r.attr.length ? r.attr.map((x,j) => el("div",{class:"fs-attr"}, el("span",{class:"fs-an"}, x.a), marke(x,"pk","PS","Primärschlüssel"), marke(x,"fk","↑ FS","Fremdschlüssel"),
+          el("button",{class:"b small fs-m", "aria-label":`${x.a} entfernen`, title:"entfernen", onclick:e=>{ e.stopPropagation(); r.attr.splice(j,1); st.akt = k; neu(); }}, "✕"))) : el("div",{class:"small muted"}, k === st.akt ? "Klicke oben Attribute an." : "Noch leer."), vor);
+    }), el("button",{class:"b fs-plus", onclick:()=>{ R().push({name:"", attr:[]}); st.akt = R().length-1; neu(); const e = box.querySelectorAll(".fs-rel input")[st.akt]; if (e) e.focus(); }}, "+ Relation"));
+  }
+  const pruefen = () => {
+    const {M, N} = fsPruefeSchema(R(), F, item.ziel); extra.replaceChildren();
+    if (M.length) { fb.className = "fb bad show"; fb.replaceChildren(el("b",{},"Noch nicht ganz:"), el("ul",{class:"tight"}, M.slice(0,3).map(m => el("li",{}, m))), M.length > 3 ? el("div",{class:"small"}, `Danach gibt es noch ${M.length-3} weitere${M.length === 4 ? "n Punkt" : " Punkte"}.`) : ""); return; }
+    const schon3 = item.ziel === 2 && !fsPruefeSchema(R(), F, 3).M.length;
+    okFb(fb, item.gut, item.why + (schon3 ? " Du bist sogar schon einen Schritt weiter: Dein Schema erfüllt auch die 3. NF." : ""), item.merke);
+    N.forEach(n => fb.append(el("div",{class:"small", style:"margin-top:6px"}, n))); fb.append(fsWeiter(item.weiter)); done();
+    if (item.rows) extra.append(el("div",{class:"zone-label"},"Deine Relationen mit den Daten aus der Liste"), el("div",{class:"fs-daten"}, R().filter(r => r.attr.length).map(r => {
+      const ix = r.attr.map(x => F.pool.indexOf(x.a)), gesehen = new Set(), rows = F.rows.map(z => ix.map(j => z[j])).filter(z => { const s = JSON.stringify(z); return !gesehen.has(s) && gesehen.add(s); });
+      return el("div",{}, el("b",{class:"small"}, r.name), resultTable({cols:r.attr.map(x => x.a), rows})); })));
+  };
+  card.append(el("div",{class:"zone-label"},"Attribute (ein Klick fügt sie in die markierte Relation ein, ein zweiter nimmt sie wieder heraus)"), pool,
+    el("div",{class:"zone-label"},"Deine Relationen"), el("div",{class:"small muted"},"PS = Primärschlüssel, ↑ FS = Fremdschlüssel. Ein Attribut darf in mehreren Relationen stehen und beides zugleich sein."), box,
+    el("div",{class:"btns"}, el("button",{class:"b primary", onclick:pruefen},"Prüfen"),
+      el("button",{class:"b", onclick:()=>{ if (muster.firstChild) muster.replaceChildren(); else muster.append(el("div",{class:"zone-label"},"Eine mögliche Lösung"), fsSchemaBox(fsVonMuster(item.muster))); }},"Lösung zeigen"),
+      el("button",{class:"b", onclick:()=>{ fsS[K] = item.start(); st.akt = 0; neu(); }},"Neu anfangen")), fb, extra, muster);
+  zeige();
+}
+
+/* ---------- 1. NF herstellen: Zeile ergänzen, Schlüssel wählen ---------- */
+const fsTabelle = () => resultTable({cols:FS_NF.pool, rows:FS_NF.rows});
+function fsZettel(){
+  const t = {}; FS_NF.rows.forEach(r => (t[r[4]] ||= []).push(r));
+  return resultTable({cols:["TerminNr","Datum","Pruefer","Prueflinge"], rows:Object.values(t).map(L => [L[0][4], L[0][5], `${L[0][6]} ${L[0][7]}`, L.map(r => `${r[0]} ${r[1]}, Klasse ${r[2]} (${r[3]} €): ${r[8]}`).join("; ")])});
+}
+const fsZelle = v => { const s = String(v).toLowerCase().replace(/€|euro/g,"").trim(), d = s.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{2}|\d{4})$/); return d ? `${+d[1]}.${+d[2]}.${d[3].slice(-2)}` : s.replace(/\s+/g," ").replace(/,00$/,""); };
+function fsErsteNF(card, item, st, done){
+  const F = FS_NF, soll = F.rows[1]; st.z ||= F.pool.map(() => ""); st.k ||= [];
+  const fb = el("div",{class:"fb", "aria-live":"polite"}), fb2 = el("div",{class:"fb", "aria-live":"polite"}), teil2 = el("div",{});
+  const inp = F.pool.map((a,j) => { const e = el("input",{type:"text", value:st.z[j], "aria-label":a}); e.addEventListener("input", () => { st.z[j] = e.value; }); return e; });
+  const zellen = inp.map(e => el("td",{}, e));
+  const zwei = () => {
+    teil2.replaceChildren();
+    const ganz = fsTabelle(); const ths = ganz.querySelectorAll("th");
+    ths.forEach((th,j) => { const a = F.pool[j]; th.replaceChildren(el("button",{class:"fs-th"+(st.k.includes(a) ? " an" : ""), "aria-pressed":String(st.k.includes(a)), onclick:()=>{ st.k = st.k.includes(a) ? st.k.filter(x => x !== a) : [...st.k, a]; zwei(); }}, a)); });
+    fb2.className = "fb";
+    teil2.append(el("div",{class:"task", style:"margin-top:16px"}, el("b",{},"b) "), "So sieht die ganze Liste jetzt aus. Welche Attribute bilden zusammen den Primärschlüssel? Klicke sie in der Kopfzeile an."), ganz,
+      el("div",{class:"btns"}, el("button",{class:"b primary", onclick:()=>{
+        const H = fsHuelle(st.k, F.fds), zuviel = st.k.find(a => fsTeil(F.pool, fsHuelle(st.k.filter(x => x !== a), F.fds)));
+        if (!st.k.length) { fb2.className = "fb bad show"; fb2.textContent = "Klicke mindestens ein Attribut in der Kopfzeile an."; }
+        else if (!fsTeil(F.pool, H)) { const w = fsGegenbeispiel(st.k, F.pool.find(a => !H.includes(a))); fb2.className = "fb bad show"; fb2.textContent = w ? `Damit ist eine Zeile noch nicht eindeutig bestimmt: ${w.gleich} kommt mehrmals vor.` : "In dieser Liste gibt es zwar keine zwei gleichen Werte, aber das ist Zufall. Der Primärschlüssel muss auch für neue Einträge eindeutig sein."; }
+        else if (zuviel) { fb2.className = "fb bad show"; fb2.textContent = `Eindeutig ist das schon, aber ${fsQ(zuviel)} brauchst du dafür nicht. Ein Schlüssel ist so klein wie möglich.`; }
+        else { okFb(fb2, "Richtig.", item.why, item.merke); fb2.append(fsWeiter(item.weiter)); done(); }
+      }},"Schlüssel prüfen")), fb2);
+  };
+  card.append(el("div",{class:"zone-label"},"Prüfungsliste der Fahrschule Bremsweg"), fsZettel(),
+    el("div",{class:"task", style:"margin-top:12px"}, el("b",{},"a) "), "In der neuen Tabelle bekommt jeder Prüfling eines Termins eine eigene Zeile. Die erste Zeile ist fertig. Ergänze die zweite Zeile für den nächsten Prüfling von Termin 1."),
+    el("div",{class:"res-wrap"}, el("table",{class:"res predict fs-eins"}, el("tr",{}, F.pool.map(a => el("th",{}, a))), el("tr",{}, F.rows[0].map(v => el("td",{class:"fs-fest"}, fmt(v)))), el("tr",{}, zellen))),
+    el("div",{class:"btns"}, el("button",{class:"b primary", onclick:()=>{
+      const f = soll.map((v,j) => fsZelle(st.z[j]) === fsZelle(v)); zellen.forEach((td,j) => { td.className = f[j] ? "ok" : "bad"; });
+      if (f.every(Boolean)) { okFb(fb, "Richtig.", "Jede Zelle enthält jetzt genau einen Wert. TerminNr, Datum und Prüfer musstest du dafür noch einmal schreiben."); st.a = true; zwei(); }
+      else { fb.className = "fb bad show"; fb.textContent = f.filter(x => !x).length === 1 ? "Eine Zelle stimmt noch nicht." : `${f.filter(x => !x).length} Zellen stimmen noch nicht. Jede Zelle bekommt genau einen Wert, auch die Angaben zum Termin gehören in die Zeile.`; }
+    }},"Zeile prüfen"), el("button",{class:"b", onclick:()=>{ soll.forEach((v,j) => { st.z[j] = inp[j].value = String(v); zellen[j].className = ""; }); }},"Zeile zeigen")), fb, teil2);
+  if (st.a) zwei();
+}
+
+/* ---------- Abhängigkeiten finden ---------- */
+function fsGegenbeispiel(X, a){
+  const F = FS_NF, ix = X.map(x => F.pool.indexOf(x)), j = F.pool.indexOf(a);
+  for (let p=0;p<F.rows.length;p++) for (let q=p+1;q<F.rows.length;q++) { const r = F.rows[p], s = F.rows[q]; if (ix.every(k => r[k] === s[k]) && r[j] !== s[j]) return {gleich:fsUnd(X.map((x,n) => `${x} ${r[ix[n]]}`)), w1:r[j], w2:s[j]}; }
+  return null;
+}
+/* Urteil über eine einzelne Abhängigkeit X → a: ja, trivial, falsch, teil (kleinere linke Seite genügt), umweg (transitiv) */
+function fsUrteil(X, a, F){
+  if (X.includes(a)) return {u:"trivial"};
+  if (!fsHuelle(X, F.fds).includes(a)) return {u:"falsch", g:fsGegenbeispiel(X, a)};
+  const kl = fsTeilmengen(X).find(Y => Y.length && Y.length < X.length && fsHuelle(Y, F.fds).includes(a));
+  if (kl) return {u:"teil", kl};
+  if (F.fds.some(([l,r]) => l.length === X.length && fsTeil(l, X) && r.includes(a))) return {u:"ja"};
+  return {u:"umweg", ueber:F.fds.find(([,r]) => r.includes(a))[0]};
+}
+function fsAbhaengig(card, item, st, done){
+  const F = FS_NF; st.l ||= []; st.r ||= [];
+  const links = el("div",{class:"pool"}), rechts = el("div",{class:"pool"}), liste = el("div",{class:"fs-fds"}), fb = el("div",{class:"fb", "aria-live":"polite"}), ende = el("div",{class:"fb"}), vor = el("code",{class:"sql"}), muster = el("div",{});
+  const ziel = F.fds.flatMap(([l,r]) => r.map(a => l.slice().sort().join("+") + ">" + a));
+  const da = () => new Set(fsS.fd.flatMap(([l,r]) => r.map(a => l.slice().sort().join("+") + ">" + a)));
+  function zeige(){
+    const knopf = (s, a) => el("button",{class:"tile"+(st[s].includes(a) ? " fs-an2" : ""), "aria-pressed":String(st[s].includes(a)), onclick:()=>{ st[s] = st[s].includes(a) ? st[s].filter(x => x !== a) : [...st[s], a]; zeige(); }}, a);
+    links.replaceChildren(...F.pool.map(a => knopf("l",a))); rechts.replaceChildren(...F.pool.map(a => knopf("r",a)));
+    vor.textContent = `${st.l.join(", ") || "…"} → ${st.r.join(", ") || "…"}`;
+    liste.replaceChildren(...(fsS.fd.length ? fsS.fd.map(([l,r],k) => el("div",{class:"fs-fd"}, el("code",{class:"sql"}, `${l.join(", ")} → ${r.join(", ")}`), el("button",{class:"b small fs-m", "aria-label":"entfernen", onclick:()=>{ fsS.fd.splice(k,1); fsSave(); zeige(); }}, "✕"))) : [el("div",{class:"small muted"},"Noch keine gefunden.")]));
+    const h = da(), n = ziel.filter(z => h.has(z)).length;
+    if (n === ziel.length) { okFb(ende, "Du hast alle Abhängigkeiten gefunden.", item.why, item.merke); ende.append(fsWeiter(item.weiter)); done(); }
+    else { ende.className = "fb info show"; ende.textContent = `Gefunden: ${n} von ${ziel.length} abhängigen Attributen.`; }
+  }
+  const plus = () => {
+    if (!st.l.length || !st.r.length) { fb.className = "fb bad show"; fb.textContent = "Wähle links und rechts mindestens ein Attribut."; return; }
+    const L = F.pool.filter(a => st.l.includes(a)), T = [], gut = [];
+    F.pool.filter(a => st.r.includes(a)).forEach(a => { const U = fsUrteil(L, a, F), l = L.join(", ");
+      if (U.u === "ja") gut.push(a);
+      if (U.u === "trivial") T.push(`${a} steht auch links. Das stimmt immer und hilft nicht weiter.`);
+      if (U.u === "falsch") T.push(U.g ? `${l} → ${a} gilt nicht. Gegenbeispiel: Zu ${U.g.gleich} stehen in der Liste ${a} ${U.g.w1} und ${a} ${U.g.w2}.` : `${l} → ${a} gilt nicht. In diesen acht Zeilen fällt das nur nicht auf. Es zählen die Regeln der Fahrschule, nicht der Zufall.`);
+      if (U.u === "teil") T.push(`${l} → ${a} stimmt, aber dafür genügt schon ${U.kl.join(", ")}. Nimm die linke Seite so klein wie möglich.`);
+      if (U.u === "umweg") T.push(`${l} → ${a} stimmt nur über einen Umweg. Welches Attribut legt ${a} direkt fest?`); });
+    if (gut.length) { const e = fsS.fd.find(([l]) => l.join() === L.join()); if (e) gut.forEach(a => { if (!e[1].includes(a)) e[1].push(a); }); else fsS.fd.push([L, gut]); fsSave(); }
+    fb.className = ""; fb.replaceChildren(...(gut.length ? [el("div",{class:"fb ok show"}, `Eingetragen: ${L.join(", ")} → ${gut.join(", ")}`)] : []), ...(T.length ? [el("div",{class:"fb bad show"}, T.map(t => el("div",{}, t)))] : []));
+    st.l = T.length ? st.l : []; st.r = st.r.filter(a => !gut.includes(a)); zeige();
+  };
+  card.append(el("div",{class:"kontext"}, el("b",{},"Regeln der Fahrschule"), el("ul",{class:"tight"}, F.regeln.map(r => el("li",{}, r)))), fsTabelle(),
+    el("div",{class:"cols"}, el("div",{}, el("div",{class:"zone-label"},"Wenn ich das kenne …"), links), el("div",{}, el("div",{class:"zone-label"},"… steht auch das fest"), rechts)),
+    el("div",{class:"btns", style:"align-items:center"}, vor, el("button",{class:"b primary", onclick:plus},"Eintragen"),
+      el("button",{class:"b", onclick:()=>{ if (muster.firstChild) muster.replaceChildren(); else muster.append(el("div",{class:"zone-label"},"Alle Abhängigkeiten"), ...F.fds.map(([l,r]) => el("div",{class:"fs-fd"}, el("code",{class:"sql"}, `${l.join(", ")} → ${r.join(", ")}`)))); }},"Lösung zeigen")), fb,
+    el("div",{class:"zone-label"},"Deine Abhängigkeiten"), liste, ende, muster);
+  zeige();
+}
+
+/* ---------- Begründen: selbst schreiben, dann mit einem Beispiel vergleichen ---------- */
+function fsBegruenden(card, item, st, done, i, rerender){
+  if (item.zeig) card.append(item.zeig());
+  const fb = el("div",{class:"fb", "aria-live":"polite"}), unten = el("div",{}), T = item.key;
+  if (item.opts) {
+    card.append(el("div",{class:"psv-btns"}, item.opts.map((o,k) => el("button",{class:"b small"+(st.pick === k ? (k === item.ok ? " right" : " wrong") : ""), onclick:()=>{ st.pick = k; rerender(); }}, o))));
+    if (st.pick !== undefined && st.pick !== item.ok) { card.append(el("div",{class:"fb bad show"}, item.nein[st.pick])); return; }
+    if (st.pick === undefined) return;
+    card.append(el("div",{class:"fb ok show"}, item.ja));
+  }
+  const ta = el("textarea",{class:"sql fs-ta", placeholder:item.platz || "Schreibe zwei bis vier Sätze."}); ta.value = fsS.text[T] || "";
+  ta.addEventListener("input", () => { fsS.text[T] = ta.value; fsSave(); });
+  const zeige = () => {
+    st.c ||= {}; unten.replaceChildren(el("div",{class:"zone-label"},"So könnte eine Begründung lauten"), el("div",{class:"kontext", html:item.muster}),
+      el("div",{class:"zone-label"},"Vergleiche: Was steht auch in deinem Text? Ergänze, was fehlt."),
+      el("div",{class:"bl-check"}, item.check.map((t,k) => { const cb = el("input",{type:"checkbox"}); cb.checked = !!st.c[k]; cb.addEventListener("change", () => { st.c[k] = cb.checked; voll(); }); return el("label",{}, cb, " ", t); })), fb); voll(); };
+  const voll = () => { if (item.check.every((_,k) => st.c[k])) { okFb(fb, "Verglichen und ergänzt.", item.why || "", item.merke); fb.append(fsWeiter(item.weiter)); done(); } else fb.className = "fb"; };
+  const hin = el("div",{class:"small fs-melde", "aria-live":"polite"});
+  card.append(el("div",{class:"zone-label"},"Deine Begründung"), ta, el("div",{class:"small muted"},"Dein Text bleibt in diesem Browser. Die Seite kann ihn nicht bewerten, du vergleichst ihn selbst."),
+    el("div",{class:"btns"}, el("button",{class:"b primary", onclick:()=>{ if (ta.value.trim().length < 40) { hin.textContent = "Schreibe erst selbst eine Begründung, mindestens einen ganzen Satz."; ta.focus(); return; } hin.textContent = ""; st.auf = true; zeige(); }},"Mit Beispiel vergleichen")), hin, unten);
+  if (st.auf) zeige();
+}
+function itemFs(card, item, st, done, i, rerender){
+  if (item.art === "er") return fsErEditor(card, item, st, done, i);
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
+  if (item.html) card.append(el("div",{class:"kontext", html:item.html}));
+  if (item.vor) card.append(item.vor());
+  ({rel:fsRelEditor, eins:fsErsteNF, fd:fsAbhaengig, begr:fsBegruenden})[item.art](card, item, st, done, i, rerender);
+}
+const fsErBild = () => { const s = fsSvgNeu("ER-Diagramm der Fahrschule Kurvenreich"), eig = !fsErPruefen(fsS.er, 2).length; fsZeichne(s, eig ? fsS.er : FS_ER_MUSTER(2));
+  return el("div",{}, el("div",{class:"small muted"}, eig ? "Dein ER-Diagramm aus dem ersten Teil:" : "ER-Diagramm der Fahrschule Kurvenreich:"), el("div",{class:"er-wrap fs-er"}, s)); };
+const fsFdBox = () => el("details",{class:"daten"}, el("summary",{},"Liste und Abhängigkeiten ansehen"), fsTabelle(), FS_NF.fds.map(([l,r]) => el("div",{class:"fs-fd"}, el("code",{class:"sql"}, `${l.join(", ")} → ${r.join(", ")}`))));
+const fsGanz = () => [{name:"Pruefungsliste", attr:FS_NF.pool.map(a => ({a, pk:FS_NF.kern.x.includes(a)}))}];
+const fsKopie = x => JSON.parse(JSON.stringify(x));
+
+/* =====================================================================
+   Aufgaben
+   ===================================================================== */
+ENTWURF_GRUPPEN.fs = {t:"Projekt Fahrschule: vom Text bis zur 3. NF", c:"#1d5fa8"};
+ENTWURF.push(
+ {key:"fs-er", gruppe:"fs", merke:"er", label:"1 Vom Text zum ER-Diagramm", items:[
+  {type:"fs", art:"er", teil:1, frage:"Lies den Text und zeichne das passende ER-Diagramm. Entscheide selbst, was ein Entitätstyp, ein Attribut und ein Beziehungstyp ist. Nicht jedes Wort gehört ins Diagramm.",
+   why:"Zu Fahrschülern und Fahrlehrern werden mehrere Angaben gespeichert, deshalb sind es Entitätstypen. Die Beziehung verbindet sie.",
+   merke:"Frage bei jedem Nomen: Werden dazu mehrere Angaben gespeichert? Dann ist es ein Entitätstyp. Ist es selbst nur eine Angabe? Dann ist es ein Attribut.", weiter:[["fs-er",1],"Weiter mit dem zweiten Abschnitt"]},
+  {type:"fs", art:"er", teil:2, frage:"Die Fahrschule erklärt mehr. Erweitere dein Diagramm um den zweiten Abschnitt.",
+   why:"Die Punkte hängen an der Raute, denn sie gelten für einen Fahrschüler an einem bestimmten Abend.",
+   merke:"Prüfe jede Beziehung in beide Richtungen. Gehört ein Wert erst zu beiden Entitäten zusammen, ist er ein Attribut der Beziehung.", weiter:[["fs-rel",0],"Weiter zu den Tabellen"]}
+ ]},
+ {key:"fs-rel", gruppe:"fs", merke:"er", label:"2 Vom Diagramm zu Tabellen", items:[
+  {type:"fs", art:"rel", key:"rel", F:FS_REL, ziel:3, start:()=>[{name:"", attr:[]}], muster:FS_REL.muster, vor:fsErBild,
+   frage:"Setze das ER-Diagramm in ein Relationenschema um. Lege die Relationen selbst an und markiere Primär- und Fremdschlüssel. Weil es zwei Namen gibt, heißen sie hier SchuelerName und LehrerName.",
+   gut:"Dein Relationenschema passt zum ER-Modell.", why:"Jede Angabe steht nur einmal, und alle Beziehungen sind über Fremdschlüssel gespeichert.",
+   merke:"1:n: Fremdschlüssel auf die n-Seite. n:m: eigene Relation mit beiden Schlüsseln. 1:1: Fremdschlüssel auf einer der beiden Seiten.", weiter:[["fs-rel",1],"Weiter zur Begründung"]},
+  {type:"fs", art:"begr", key:"relwarum", frage:"Jemand aus deinem Kurs fragt: „Warum steht das Kürzel des Fahrlehrers beim Fahrschüler, aber für die Theorieabende brauchst du eine ganze Relation extra?“ Erkläre es.",
+   muster:"Jeder Fahrschüler hat genau einen Fahrlehrer. Deshalb passt in jede Zeile von Fahrschueler genau ein Kürzel. Umgekehrt ginge es nicht: Ein Fahrlehrer hat viele Fahrschüler, und in einer Zelle darf nur ein Wert stehen.<br>Bei den Theorieabenden gibt es auf beiden Seiten viele. Ein Fahrschüler besucht mehrere Abende, und zu einem Abend kommen viele Fahrschüler. Darum bekommt jedes Paar aus KundenNr und AbendNr eine eigene Zeile. Dort stehen auch die Punkte.",
+   check:["Ich nenne die Kardinalität 1:n und sage, dass zu jedem Fahrschüler nur ein Fahrlehrer gehört.","Ich erkläre, warum der Fremdschlüssel nicht auf der anderen Seite stehen kann.","Ich nenne die Kardinalität n:m und sage, dass es auf beiden Seiten viele gibt.","Ich erkläre, wofür eine Zeile der zusätzlichen Relation steht."],
+   merke:"Begründe die Umsetzung immer mit der Kardinalität: Wie viele Werte müssten in eine Zelle passen?", weiter:[["fs-nf",0],"Weiter zur fremden Tabelle"]}
+ ]},
+ {key:"fs-nf", gruppe:"fs", merke:"nf", label:"3 Eine fremde Tabelle zerlegen", items:[
+  {type:"fs", art:"eins", frage:"Die Fahrschule Kurvenreich übernimmt die Fahrschule Bremsweg. Deren praktische Prüfungen stehen in einer einzigen Liste. Bringe sie in die 1. NF.",
+   why:"Ein Fahrschüler kann mehrmals antreten, und an einem Termin werden mehrere geprüft. Erst beide Nummern zusammen bestimmen eine Zeile.",
+   merke:"Zur 1. NF: Jede Zelle enthält genau einen Wert. Danach brauchst du oft einen zusammengesetzten Primärschlüssel.", weiter:[["fs-nf",1],"Weiter zu den Abhängigkeiten"]},
+  {type:"fs", art:"fd", frage:"Bevor du zerlegst, musst du wissen, was wovon abhängt. Finde alle Abhängigkeiten. Beispiel aus der Buchhandlung: ISBN → Titel heißt, zu jeder ISBN gehört genau ein Titel.",
+   why:"Jede linke Seite wird später zum Primärschlüssel einer eigenen Relation.",
+   merke:"A → B heißt: Wer A kennt, kennt auch B. Ein einziges Gegenbeispiel widerlegt das. Beweisen können es nur die Regeln, nicht die Daten.", weiter:[["fs-nf",2],"Weiter zur Normalform"]},
+  {type:"fs", art:"begr", key:"nfwarum", html:"Pruefungsliste(<u>SchuelerNr</u>, Name, Klasse, Gebuehr, <u>TerminNr</u>, Datum, PrueferNr, Pruefer, Ergebnis)", zeig:fsFdBox,
+   frage:"In welcher Normalform ist diese Relation? Wähle und begründe mit den Abhängigkeiten.",
+   opts:["1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:0, ja:"Das stimmt. Begründe jetzt, warum die 1. NF erfüllt ist und die 2. NF nicht.",
+   nein:{1:"Prüfe die 2. NF genauer: Hängt jedes Nichtschlüsselattribut wirklich von SchuelerNr und TerminNr zusammen ab?", 2:"Dann dürfte kein Nichtschlüsselattribut von etwas anderem als dem ganzen Schlüssel abhängen. Sieh dir die Abhängigkeiten noch einmal an."},
+   muster:"Die 1. NF ist erfüllt, weil jede Zelle nur einen Wert enthält. Der Primärschlüssel besteht aus SchuelerNr und TerminNr. Der Name hängt aber schon von SchuelerNr allein ab, das Datum schon von TerminNr allein. Weil diese Nichtschlüsselattribute nur von einem Teil des Schlüssels abhängen, ist die 2. NF verletzt.",
+   check:["Ich begründe die 1. NF damit, dass alle Werte atomar sind.","Ich nenne den zusammengesetzten Primärschlüssel.","Ich nenne mindestens ein Attribut, das nur von einem Teil des Schlüssels abhängt, und diesen Teil.","Ich ziehe den Schluss, dass die 2. NF verletzt ist."],
+   merke:"So begründest du: Normalform nennen, Bedingung nennen, eine Abhängigkeit als Beleg angeben, Schluss ziehen.", weiter:[["fs-nf",3],"Weiter zur 2. NF"]},
+  {type:"fs", art:"rel", key:"zwei", F:FS_NF, ziel:2, rows:true, start:fsGanz, muster:FS_NF.zwei, vor:fsFdBox,
+   frage:"Zerlege die Prüfungsliste so, dass alle Relationen in der 2. NF sind. Verschiebe Attribute in neue Relationen und achte darauf, dass keine Information verloren geht.",
+   gut:"Alle Relationen sind in der 2. NF.", why:"Jedes Nichtschlüsselattribut hängt jetzt vom ganzen Schlüssel seiner Relation ab.",
+   merke:"Zur 2. NF: Was nur von einem Teil des Schlüssels abhängt, kommt mit diesem Teil in eine eigene Relation. Übrig bleibt, was wirklich beide Teile braucht.", weiter:[["fs-nf",4],"Weiter zur 3. NF"]},
+  {type:"fs", art:"rel", key:"drei", F:FS_NF, ziel:3, rows:true, muster:FS_NF.muster, vor:fsFdBox,
+   start:()=> fsS.zwei && !fsPruefeSchema(fsS.zwei, FS_NF, 2).M.length ? fsKopie(fsS.zwei) : fsVonMuster(FS_NF.zwei),
+   frage:"Hier steht dein Ergebnis in 2. NF. Zerlege weiter, bis alle Relationen in der 3. NF sind.",
+   gut:"Dein Schema ist in der 3. NF.", why:"Die Gebühr steht jetzt für jede Klasse nur einmal, der Name eines Prüfers auch.",
+   merke:"Zur 3. NF: Hängt ein Attribut von einem Nichtschlüsselattribut ab, kommen beide in eine eigene Relation. Das bestimmende Attribut bleibt als Fremdschlüssel zurück.", weiter:[["fs-nf",5],"Weiter zur Begründung"]},
+  {type:"fs", art:"begr", key:"nfende", zeig:()=> el("div",{}, el("div",{class:"small muted"}, fsS.drei && !fsPruefeSchema(fsS.drei, FS_NF, 3).M.length ? "Dein Schema:" : "Ein Schema in 3. NF:"), fsSchemaBox(fsS.drei && !fsPruefeSchema(fsS.drei, FS_NF, 3).M.length ? fsS.drei : fsVonMuster(FS_NF.muster))),
+   frage:"Begründe an einer Relation, dass sie in der 3. NF ist. Zeige dann an einem Beispiel, welche Anomalie es in der alten Liste gab und warum sie jetzt nicht mehr auftritt.",
+   muster:"Termin(<u>TerminNr</u>, Datum, ↑PrueferNr) ist in der 3. NF: Alle Werte sind atomar. Der Schlüssel besteht nur aus einem Attribut, also kann nichts von einem Teil des Schlüssels abhängen. Datum und PrueferNr hängen direkt von TerminNr ab und nicht voneinander.<br>In der alten Liste stand die Gebühr der Klasse B in vier Zeilen. Wird sie erhöht und eine Zeile vergessen, widersprechen sich die Daten. Das ist eine Änderungsanomalie. Jetzt steht die Gebühr nur einmal in Klasse, deshalb genügt eine Änderung.",
+   check:["Ich gehe auf die 1., die 2. und die 3. NF ein.","Ich nenne den Schlüssel und sage, wovon die anderen Attribute abhängen.","Ich beschreibe eine Einfüge-, Änderungs- oder Löschanomalie an einem Beispiel aus der Liste.","Ich erkläre, in welcher Relation die Angabe jetzt nur noch einmal steht."],
+   why:"Damit bist du vom Text bis zur 3. NF gekommen. Bei Kurvenreich hast du zuerst modelliert und musstest nichts mehr zerlegen. Bei Bremsweg hast du eine fertige Liste aufgeräumt.",
+   merke:"Zwei Wege führen zu guten Tabellen: sorgfältig modellieren oder eine vorhandene Tabelle normalisieren."}
+ ]}
+);
+
+</script>
+
+<script>
+/* =====================================================================
    Bereich 4: SQL in Java (DatabaseConnector, QueryResult) + Sicherheit
    Typen:
      ordnen  – Codezeilen in die richtige Reihenfolge bringen: lines (Lösung), extra (Ablenker)
@@ -2435,14 +3072,14 @@ function renderArea(area){
   if (area === "entwurf") {
     nav = el("div",{class:"gruppen"}, Object.entries(ENTWURF_GRUPPEN).map(([g,G]) =>
       el("div",{class:"gruppe", style:`--gc:${G.c}`}, el("div",{class:"gruppe-t"}, G.t), el("div",{class:"subnav"}, subs.filter(s=>s.gruppe===g).map(subBtn)))));
-    nav = el("div",{}, nav, datenDetails());
+    nav = el("div",{}, nav, sub.gruppe === "fs" ? null : datenDetails());
   } else {
     nav = el("div",{}, el("div",{class:"api"}, el("b",{},"Kurzübersicht: "),
       el("code",{class:"sql"},"DatabaseConnector"), ": executeStatement(String sql), getCurrentQueryResult(), getErrorMessage(), close() · ",
       el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()"),
       el("div",{class:"subnav"}, subs.map(subBtn)), datenDetails());
   }
-  root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.gruppe]), area === "entwurf" ? vzKasten(sub.gruppe) : null)));
+  root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.merke || sub.gruppe]), area === "entwurf" ? vzKasten(sub.merke || sub.gruppe) : null)));
   const card = el("div",{class:"card"});
   const goI = j => { S.idx[sub.key] = j; renderArea(area); };
   card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
@@ -2451,7 +3088,7 @@ function renderArea(area){
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
   const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
-  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, i, () => renderArea(area));
+  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, fs:itemFs, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, i, () => renderArea(area));
   card.append(el("div",{class:"btns"}, ...navBtns(i, sub.items.length, goI)));
   root.append(card);
 }
@@ -4597,7 +5234,7 @@ initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
   $("#loading").remove();
   nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent);
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); });
-  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); updateCounts(); renderOverall(); renderAll(); } };
+  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); fsReset(); updateCounts(); renderOverall(); renderAll(); } };
   renderStart(); renderConceptMap(); renderZusammenhang(); renderAll(); freeInit(); updateCounts();
   showTab("start");
 }).catch(e => { $("#loading").textContent = "Die Datenbank konnte nicht geladen werden: " + e.message; });
