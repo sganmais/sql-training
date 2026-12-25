@@ -264,6 +264,67 @@ details.aufbau>summary h2{display:inline;margin:0}
 details.aufbau>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--muted);transition:transform .15s}
 details.aufbau[open]>summary::before{transform:rotate(90deg)}
 details.aufbau[open]>summary{margin-bottom:10px}
+/* ---------- Schritt für Schritt (Visualisierungen) ---------- */
+.vz{margin:10px 0;border:1px solid #bcd0ea;background:#f5f9fe;border-radius:8px;padding:0 12px}
+.vz>summary{font-weight:700;padding:8px 0;color:#173f6d}
+.vz[open]{padding-bottom:10px}
+.vz[open]>summary{border-bottom:1px solid #d5e2f2;margin-bottom:10px}
+.vz-wahl{margin-bottom:8px}
+.vz .vz-wahl .b.primary{background:var(--accent);border-color:var(--accent)}
+.vz .vz-btns .b.primary{background:var(--accent);border-color:var(--accent)}
+.vz-vari{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.vz-vari:empty,.vz-wahl:empty{display:none}
+.vz-vari .chip{--ac:var(--accent);--bg:#fff}
+.vz-vari .chip.an{background:var(--accent);color:#fff}
+.vz-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.vz-sql{margin:0;padding:8px;font-size:.86rem;background:#fff}
+.vz-sql[hidden]{display:none}
+.vz-sql[hidden]+div{grid-column:1/-1}
+.vz-z{display:block;padding:2px 6px;border-left:4px solid transparent;border-radius:3px;color:#59626c}
+.vz-z.an{background:#fff1bf;border-left-color:#d98e04;color:var(--ink);font-weight:600}
+.vz-z.ers{color:var(--accent);font-weight:700}
+.vz-txt{font-size:.95rem;min-height:5.6em}
+.vz-frage{margin-top:6px;color:#6b4a00}
+.vz-btns{align-items:center;margin-top:8px}
+.vz-scroll{overflow-x:auto;margin-top:10px}
+.vz-stage{position:relative;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;width:max-content;min-width:100%;max-width:100%;padding-bottom:4px}
+.vz-stage:has(.vz-luecke){flex-wrap:nowrap;gap:0;max-width:none}
+.vz-luecke{width:54px;flex:none}
+.vz-name{font-weight:700;font-size:.85rem;margin-bottom:2px}
+table.res.vz-t{margin:0;font-size:.82rem}
+table.res.vz-t th,table.res.vz-t td{padding:3px 7px;white-space:nowrap}
+.vz-t tr.weg td{color:#767d85;text-decoration:line-through;background:#f3f2ee}
+.vz-t tr.weg td.vz-u{text-decoration:none}
+.vz-t tr.blass td{opacity:.38}
+.vz-t tr.an td{background:#fff6d6;font-weight:600}
+.vz-t tr.neu td{background:#fff1bf}
+.vz-t td.doppelt{background:#fbe0dc;color:#8f1c12}
+.vz-u.ja{color:var(--ok);font-weight:700}
+.vz-u.nein{color:var(--bad);font-weight:700}
+.vz .vk0{background:#e9e9e6}.vz .vk1{background:#d6e6f8}.vz .vk2{background:#fde3c8}.vz .vk3{background:#d8f0dd}.vz .vk4{background:#eadcf5}
+.vz-t.vz-m td.paar{text-align:center;font-family:var(--mono);background:#fff}
+.vz-t.vz-m td.ja{background:var(--ok-soft);color:var(--ok);font-weight:700;outline:2px solid #6cb583;outline-offset:-2px}
+.vz-t.vz-m td.nein{color:#767d85;background:#f3f2ee}
+.vz-t.vz-m th{font-family:inherit;text-align:left;font-size:.78rem}
+.vz-gruppen{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.vz-gruppe{border:1px solid #b9b6ab;border-radius:8px;padding:6px 8px 8px}
+.vz-gruppe.weg{opacity:.6;border-style:dashed}
+.vz-gt{font-weight:700;font-size:.85rem;margin-bottom:4px}
+.vz-gt span,.vz-fuss b{display:inline-block}
+.vz-fuss{margin-top:6px;font-size:.85rem;font-family:var(--mono)}
+.vz-pfeil{align-self:center;font-size:1.5rem;color:var(--muted)}
+.vz-wert{align-self:center;background:#fff;border:2px solid var(--accent);border-radius:8px;padding:8px 14px}
+.vz-id{display:inline-block;border-radius:5px;padding:1px 9px;margin-left:5px}
+.vz-bar{position:relative;width:150px;height:12px}
+.vz-bar i{position:absolute;left:0;top:0;bottom:0;background:#a9b4c1;border-radius:0 3px 3px 0}
+.vz-bar i.ja{background:#4c9a63}
+.vz-bar s{position:absolute;top:-6px;bottom:-6px;width:2px;background:#b42318}
+.vz-svg{position:absolute;left:0;top:0;pointer-events:none}
+.vz-l{fill:none;stroke-width:2.2}
+.vz-l.vk0{stroke:#767d85}.vz-l.vk1{stroke:#1d5fa8}.vz-l.vk2{stroke:#c26410}.vz-l.vk3{stroke:#1e7a3c}.vz-l.vk4{stroke:#7a2e9a}
+.vz .vz-svg path{background:none}
+.vz-l.strich{stroke-dasharray:5 4}
+@media (max-width:700px){.vz-kopf{grid-template-columns:1fr}.vz-txt{min-height:0}}
 /* GK/LK-Schalter */
 .kurs{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
 .kurs-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f7f7f4}
@@ -309,7 +370,7 @@ body.gk .nur-lk{display:none!important}
       <div class="zus" id="zus"></div>
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
-        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>. Darunter zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
@@ -1032,6 +1093,7 @@ const BEURTEIL = [
    Bereiche (areas) mit Begriffen (nodes) und beschrifteten
    Verbindungen (edges). Koordinaten im viewBox 1200 x 900.
    ueb: Reiter, in dem der Begriff geübt wird (optional).
+   bild: passende Visualisierung aus visual.js (optional).
    ============================================================ */
 const CM_AREAS = [
   {id:"er",   t:"ER-Modell (Chen-Notation)",        x:20,  y:20,  w:380, h:310, c:"#7a2e9a", bg:"#f6eefa"},
@@ -1071,7 +1133,7 @@ const CM_NODES = [
    e:"Ein einzelner Eintrag in einer Zelle: der Wert eines Attributs in einem Tupel. Fehlt er, steht dort NULL.", b:"'Der Hobbit'"},
   {id:"pk",   a:"rel", x:560, y:240, t:"Primärschlüssel", ueb:"begriffe",
    e:"Attribut (oder Kombination von Attributen), das jedes Tupel eindeutig kennzeichnet. Im Schema unterstrichen.", b:"ISBN in Buch, KundenNr in Kunde"},
-  {id:"fk",   a:"rel", x:560, y:305, t:"Fremdschlüssel", ueb:"begriffe",
+  {id:"fk",   bild:"kette", a:"rel", x:560, y:305, t:"Fremdschlüssel", ueb:"begriffe",
    e:"Attribut, das auf den Primärschlüssel einer anderen Tabelle verweist. So werden Tabellen verknüpft. Im Schema mit ↑ markiert.", b:"Buch.VerlagID verweist auf Verlag.VerlagID"},
   {id:"schema", a:"rel", x:505, y:80, t:"Relationenschema", ueb:"begriffe",
    e:"Kurzschreibweise für den Aufbau einer Tabelle: Name, Attribute, Schlüssel. Alle Schemata zusammen ergeben das Datenbankschema.", b:"Buch(ISBN, Titel, Autor, Preis, Jahr, Genre, ↑VerlagID)"},
@@ -1083,9 +1145,9 @@ const CM_NODES = [
    e:"Probleme in schlecht aufgebauten Tabellen: Einfüge-, Lösch- und Änderungsanomalie.", b:"Ändert ein Verlag seinen Ort, müssen viele Zeilen geändert werden."},
   {id:"nf1",  a:"nf", x:940, y:240, ueb:"entwurf/nf-bestimmen", t:"1. NF",
    e:"Alle Attributwerte sind atomar: In jeder Zelle steht nur ein einzelner Wert.", b:"Nicht: Autor = 'Pratchett, Gaiman'"},
-  {id:"nf2",  a:"nf", x:1020, y:240, ueb:"entwurf/nf-bestimmen", t:"2. NF",
+  {id:"nf2",  bild:"zerlegen", a:"nf", x:1020, y:240, ueb:"entwurf/nf-bestimmen", t:"2. NF",
    e:"1. NF und jedes Nicht-Schlüsselattribut hängt vom ganzen Primärschlüssel ab, nicht nur von einem Teil.", b:"Titel hängt nur von ISBN ab, nicht von (BestellNr, ISBN)"},
-  {id:"nf3",  a:"nf", x:1100, y:240, ueb:"entwurf/nf-bestimmen", t:"3. NF",
+  {id:"nf3",  bild:"zerlegen", a:"nf", x:1100, y:240, ueb:"entwurf/nf-bestimmen", t:"3. NF",
    e:"2. NF und kein Nicht-Schlüsselattribut hängt von einem anderen Nicht-Schlüsselattribut ab.", b:"Verlagsort hängt von VerlagID ab → eigene Tabelle Verlag"},
 
   /* SQL: anlegen & ändern */
@@ -1101,17 +1163,17 @@ const CM_NODES = [
    e:"Löscht Datensätze. Ohne WHERE werden alle Zeilen gelöscht!", b:"DELETE FROM Kunde WHERE KundenNr = 9"},
 
   /* SQL: abfragen */
-  {id:"sel",   a:"dql", x:790, y:515, t:"SELECT … FROM (Projektion)", ueb:"sql/1/bau",
+  {id:"sel",   bild:"filter", a:"dql", x:790, y:515, t:"SELECT … FROM (Projektion)", ueb:"sql/1/bau",
    e:"Grundgerüst jeder Abfrage: SELECT nennt die Spalten, FROM die Tabelle(n). Das Ergebnis ist wieder eine Tabelle. Das Auswählen von Spalten heißt Projektion.", b:"SELECT Titel, Preis FROM Buch"},
-  {id:"where", a:"dql", x:430, y:575, t:"WHERE (Selektion)", ueb:"sql/1/bau",
+  {id:"where", bild:"filter", a:"dql", x:430, y:575, t:"WHERE (Selektion)", ueb:"sql/1/bau",
    e:"Filtert Zeilen: Nur Datensätze, die die Bedingung erfüllen, kommen ins Ergebnis. Das Auswählen von Zeilen heißt Selektion.", b:"SELECT Titel FROM Buch WHERE Genre = 'Krimi'"},
-  {id:"order", a:"dql", x:720, y:410, t:"ORDER BY", ueb:"sql/1/bau",
+  {id:"order", bild:"filter", a:"dql", x:720, y:410, t:"ORDER BY", ueb:"sql/1/bau",
    e:"Sortiert das Ergebnis, aufsteigend (ASC) oder absteigend (DESC).", b:"… ORDER BY Preis DESC"},
   {id:"dist",  a:"dql", x:900, y:410, t:"DISTINCT", ueb:"sql/1/bau",
    e:"Entfernt doppelte Zeilen aus dem Ergebnis.", b:"SELECT DISTINCT Wohnort FROM Kunde"},
   {id:"alias", a:"dql", x:1110, y:410, t:"AS (Alias)", ueb:"frei",
    e:"Gibt einer Spalte oder Tabelle im Ergebnis einen anderen Namen.", b:"SELECT COUNT(*) AS Anzahl FROM Buch"},
-  {id:"sub",   a:"dql", x:1110, y:515, t:"Unterabfrage", ueb:"sql/4/bau",
+  {id:"sub",   bild:"unter", a:"dql", x:1110, y:515, t:"Unterabfrage", ueb:"sql/4/bau",
    e:"Eine Abfrage in einer Abfrage. Das Ergebnis der inneren Abfrage wird in der äußeren verwendet, oft mit IN oder einem Vergleich.", b:"… WHERE Preis > (SELECT AVG(Preis) FROM Buch)"},
   {id:"logik", a:"dql", x:380, y:650, t:"AND · OR · NOT", ueb:"sql/1/fehler",
    e:"Verknüpft Bedingungen. AND: beide müssen gelten. OR: mindestens eine. NOT: verneint.", b:"WHERE Genre = 'Krimi' OR Genre = 'Roman'"},
@@ -1119,19 +1181,19 @@ const CM_NODES = [
    e:"Besondere Vergleiche: Textmuster mit % (LIKE), Bereiche (BETWEEN), Werte aus einer Liste (IN).", b:"WHERE Titel LIKE 'Harry%'"},
   {id:"null",  a:"dql", x:660, y:575, t:"IS NULL", ueb:"sql/1/fehler",
    e:"NULL heißt: kein Wert vorhanden. Mit = NULL findet man nichts, man schreibt IS NULL.", b:"WHERE Autor IS NULL"},
-  {id:"join",  a:"dql", x:430, y:410, t:"Join (Verbund)", ueb:"sql/2/bau",
+  {id:"join",  bild:"kreuz", a:"dql", x:430, y:410, t:"Join (Verbund)", ueb:"sql/2/bau",
    e:"Verknüpft Tabellen über Fremdschlüssel und Primärschlüssel. Der deutsche Fachbegriff ist Verbund. Es gibt zwei gleichwertige Schreibweisen.", b:"Buchtitel mit dem Namen des Verlags"},
-  {id:"joinon",a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"sql/2/bau",
+  {id:"joinon",bild:"kreuz", a:"dql", x:370, y:485, t:"JOIN … ON", ueb:"sql/2/bau",
    e:"Join-Schreibweise mit Schlüsselwort JOIN und der Verknüpfungsbedingung nach ON.", b:"FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID"},
-  {id:"joinw", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"sql/2/bau",
+  {id:"joinw", bild:"kreuz", a:"dql", x:545, y:485, t:"FROM a, b WHERE", ueb:"sql/2/bau",
    e:"Join-Schreibweise mit Komma: Tabellen im FROM, Verknüpfungsbedingung im WHERE. Fehlt die Bedingung, wird jede Zeile mit jeder kombiniert (Kreuzprodukt).", b:"FROM Buch, Verlag WHERE Buch.VerlagID = Verlag.VerlagID"},
-  {id:"left",  a:"dql", x:622, y:410, t:"LEFT JOIN", ueb:"sql/2/bau",
+  {id:"left",  bild:"leftjoin", a:"dql", x:622, y:410, t:"LEFT JOIN", ueb:"sql/2/bau",
    e:"Wie JOIN, behält aber auch Zeilen der linken Tabelle ohne Partner. Fehlende Werte werden NULL.", b:"Alle Kunden, auch die ohne Bestellung"},
-  {id:"aggr",  a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"sql/3/vor",
+  {id:"aggr",  bild:"gruppen", a:"dql", x:715, y:620, t:"Aggregatfunktionen", ueb:"sql/3/vor",
    e:"Fassen viele Werte zu einem zusammen: COUNT (Anzahl), SUM (Summe), AVG (Durchschnitt), MIN, MAX. NULL-Werte werden (außer bei COUNT(*)) ignoriert.", b:"SELECT AVG(Preis) FROM Buch"},
-  {id:"group", a:"dql", x:945, y:620, t:"GROUP BY", ueb:"sql/3/bau",
+  {id:"group", bild:"gruppen", a:"dql", x:945, y:620, t:"GROUP BY", ueb:"sql/3/bau",
    e:"Bildet Gruppen von Zeilen mit gleichem Wert. Aggregatfunktionen werden dann pro Gruppe berechnet.", b:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre"},
-  {id:"having",a:"dql", x:1120, y:620, t:"HAVING", ueb:"sql/4/bau",
+  {id:"having",bild:"having", a:"dql", x:1120, y:620, t:"HAVING", ueb:"sql/4/bau",
    e:"Filtert Gruppen nach GROUP BY. WHERE filtert einzelne Zeilen vorher, HAVING ganze Gruppen nachher.", b:"… GROUP BY Wohnort HAVING COUNT(*) > 1"},
 
   /* Datenbanksystem */
@@ -1512,7 +1574,7 @@ const TYPKLASSE = {
 };
 
 const ERKUNDEN = [
- {stufe:1, topic:"WHERE, SELECT und ORDER BY",
+ {stufe:1, topic:"WHERE, SELECT und ORDER BY", bild:"filter",
   klasse:"Abfrage erkunden",
   gegeben:"eine lauffähige Abfrage auf der Tabelle Buch",
   gesucht:"Regeln, was SELECT, WHERE und ORDER BY jeweils bewirken",
@@ -1558,7 +1620,7 @@ const ERKUNDEN = [
   sol:"SELECT Titel FROM Buch WHERE Genre <> 'Fantasy' OR Genre IS NULL",
   merke:"NULL bedeutet „kein Wert“. Ein Vergleich mit NULL ist nie wahr, das Tupel fällt dann weg. Fehlende Werte prüft man mit IS NULL oder IS NOT NULL."},
 
- {stufe:2, topic:"Vom kartesischen Produkt zum Join",
+ {stufe:2, topic:"Vom kartesischen Produkt zum Join", bild:"kreuz",
   klasse:"Abfrage erkunden",
   gegeben:"eine Abfrage über zwei Tabellen ohne Verknüpfungsbedingung",
   gesucht:"eine Regel, wie man zwei Tabellen richtig verknüpft",
@@ -1581,7 +1643,7 @@ const ERKUNDEN = [
   sol:"SELECT Titel, Name, Ort FROM Buch JOIN Verlag ON Buch.VerlagID = Verlag.VerlagID WHERE Ort = 'Köln'",
   merke:"Ein Join ist ein kartesisches Produkt mit Verknüpfungsbedingung (Fremdschlüssel = Primärschlüssel). JOIN … ON und FROM a, b WHERE … sind gleichwertig."},
 
- {stufe:3, topic:"Gruppen bilden",
+ {stufe:3, topic:"Gruppen bilden", bild:"gruppen",
   klasse:"Abfrage erkunden",
   gegeben:"eine Abfrage mit GROUP BY und COUNT",
   gesucht:"Regeln, wie Gruppen entstehen und was Aggregatfunktionen darin berechnen",
@@ -1604,7 +1666,7 @@ const ERKUNDEN = [
   sol:"SELECT Wohnort, COUNT(*) FROM Kunde GROUP BY Wohnort",
   merke:"GROUP BY bildet je Wert eine Gruppe, auch für NULL. Aggregatfunktionen rechnen dann je Gruppe. Im SELECT stehen nur Gruppierungsattribute und Aggregatfunktionen."},
 
- {stufe:4, topic:"WHERE oder HAVING?",
+ {stufe:4, topic:"WHERE oder HAVING?", bild:"having",
   klasse:"Abfrage erkunden",
   gegeben:"eine Abfrage mit WHERE und GROUP BY",
   gesucht:"eine Regel, wann eine Bedingung in WHERE und wann in HAVING steht",
@@ -2328,7 +2390,7 @@ function sqlHeadRender(){
     leiter,
     el("div",{class:"stufe-info"}, el("b",{}, sqlState.stufe===5 ? "Gemischte Runde: " : `Stufe ${S.n} – ${S.t.replace(/^\+ /,"")}: `), S.k, el("br"), el("span",{class:"muted"}, "Du brauchst: " + S.need + "."),
       sqlState.stufe<=4 ? el("div",{style:"margin-top:4px"}, "Danach geht es weiter mit den ", el("button",{class:"chip", style:"--ac:#b4500f;--bg:#fdf1e8", onclick:()=>ihZuStufe(sqlState.stufe)}, `InstaHub-Aufträgen · Stufe ${sqlState.stufe}`)) : null),
-    tabs, typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), daten)));
+    tabs, typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), vzKasten(String(sqlState.stufe)), daten)));
 }
 function sqlRender(){
   sqlHeadRender();
@@ -2380,7 +2442,7 @@ function renderArea(area){
       el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()"),
       el("div",{class:"subnav"}, subs.map(subBtn)), datenDetails());
   }
-  root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.gruppe]))));
+  root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.gruppe]), area === "entwurf" ? vzKasten(sub.gruppe) : null)));
   const card = el("div",{class:"card"});
   const goI = j => { S.idx[sub.key] = j; renderArea(area); };
   card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
@@ -2691,7 +2753,8 @@ function cmSelect(id){
     el("div",{}, n.e),
     n.b ? el("div",{class:"bsp"}, "Beispiel: " + n.b) : null,
     links.length ? el("div",{class:"small"}, el("b",{},"Verbindungen:"), el("ul",{}, links)) : null,
-    n.ueb ? el("button",{class:"b small", onclick:()=>{ go(n.ueb); window.scrollTo(0,0); }}, `Üben: ${routeLabel(n.ueb)} →`) : null
+    n.ueb ? el("button",{class:"b small", onclick:()=>{ go(n.ueb); window.scrollTo(0,0); }}, `Üben: ${routeLabel(n.ueb)} →`) : null,
+    n.bild ? el("span",{}, " ", vzLink(n.bild)) : null
   );
 }
 
@@ -2989,6 +3052,7 @@ function erkundenCore(card, T, st, done, rerender, kasten){
     okFb(f, "Geschafft!", "Du hast die Regel selbst herausgefunden." + (kasten ? " Im Merke-Kasten unten steht das Fachwissen dazu." : ""), T.merke);
     card.append(f);
     if (kasten) card.append(merkeKasten(kasten, true));
+    if (T.bild) card.append(el("div",{class:"btns"}, vzLink(T.bild)));
     done();
   } else if (listeOk && !transferOk) card.append(el("div",{class:"small muted", style:"margin-top:8px"},"Schritt 2 ist fertig. Löse noch Schritt 3."));
 }
@@ -4055,6 +4119,353 @@ function instahubRender(){
     merkeKasten(MERKEKASTEN.sql[S.n]), ihSchema()));
   root.append(bereit && !ihEdit ? ihAuftrag() : ihSetup());
 }
+
+
+/* =====================================================================
+   Schritt für Schritt: Visualisierungen zu SQL und Normalisierung
+   Ergänzt am 25.12.2026.
+
+   Jedes Bild (VIS) gehört zu einer Gruppe: "1" bis "4" = SQL-Stufe,
+   "nf" = Normalisierung im Bereich 3. Es erscheint dort im blauen Kasten
+   „Schritt für Schritt“ unter dem Merke-Kasten.
+
+     t         Titel
+     varianten Umschalter (optional), z. B. JOIN / LEFT JOIN
+     sql(v)    Zeilen der Abfrage (ohne Abfrage: weglassen)
+     schritte(v) Liste von Schritten:
+        z    Nummern der SQL-Zeilen, die gerade ausgeführt werden
+        ers  {Zeile: Text} ersetzt eine SQL-Zeile (z. B. Unterabfrage durch ihren Wert)
+        t    Erklärung (HTML), f = Frage zum Vorausdenken (optional)
+        b    Funktion, die das Bild als Liste von Elementen liefert
+        links [[Zeile links, Zeile rechts], …] Verbindungslinien (optional)
+     merke     Merksatz im letzten Schritt
+     auszug    true, wenn das Bild nur einen Teil der Bücher zeigt
+
+   Bewegung: Zellen mit gleichem data-k wandern beim Schrittwechsel an ihren
+   neuen Platz. Die Daten kommen aus der Datenbank, die Zahlen in den Texten
+   werden daraus berechnet.
+   ===================================================================== */
+
+const vzQ = sql => { const r = run(sql); return r.rows.map(z => Object.fromEntries(r.cols.map((c,i) => [c, z[i]]))); };
+const vzIsbn = s => "…" + s.slice(-6);
+const vzN = (n, ein, mehr) => n === 1 ? ein : `${n} ${mehr}`;
+const vzEuro = v => fmt(v) + " €";
+
+/* Tabelle: cols = Spaltennamen, rows = Objekte mit _k (Schlüssel für die Bewegung).
+   o.key/o.fk: unterstrichene bzw. mit ↑ markierte Spalten, o.cls(row) Klasse der Zeile,
+   o.zelle(row, col) Klasse der Zelle, o.zeig {col: fn} Anzeige, o.kopf {col: Klasse}, o.urteil(row) true/false/null */
+function vzTab(name, cols, rows, o={}){
+  const head = el("tr",{}, cols.map(c => {
+    const th = el("th",{class:(o.kopf && o.kopf[c]) || ""});
+    const inner = (o.key||[]).includes(c) ? el("u",{}, ((o.fk||[]).includes(c) ? "↑" : "") + c) : ((o.fk||[]).includes(c) ? "↑" : "") + c;
+    th.append(inner); return th;
+  }));
+  if (o.urteil) head.append(el("th",{class:"vz-u"}, o.urteilKopf || "passt?"));
+  const t = el("table",{class:"res vz-t"}, head);
+  rows.forEach(r => {
+    const tr = el("tr",{class:o.cls ? o.cls(r) || "" : "", "data-r":r._k});
+    cols.forEach(c => {
+      const v = r[c], leer = v === null || v === undefined;
+      const td = el("td",{class:(leer ? "null " : "") + ((o.zelle && o.zelle(r,c)) || ""), "data-k":(r._z && r._z[c]) || `${r._k}.${c}`});
+      td.append(o.zeig && o.zeig[c] ? o.zeig[c](r) : leer ? "NULL" : fmt(v));
+      tr.append(td);
+    });
+    if (o.urteil) { const u = o.urteil(r); tr.append(el("td",{class:"vz-u " + (u ? "ja" : "nein")}, u ? "✓ ja" : "✗ nein")); }
+    t.append(tr);
+  });
+  return el("div",{class:"vz-box"}, name ? el("div",{class:"vz-name"}, name) : null, t,
+    o.zahl ? el("div",{class:"small muted"}, vzN(rows.length, "1 Zeile", "Zeilen")) : null);
+}
+const vzPfeil = t => el("div",{class:"vz-pfeil"}, t || "→");
+const vzVk = id => "vk" + ((id - 1) % 4 + 1);
+const VZ_GENRE = {Fantasy:"vk1", Krimi:"vk2", Roman:"vk3", "Märchen":"vk4"};
+const vzGk = g => VZ_GENRE[g] || "vk0";
+
+/* vier Bücher und alle Verlage: klein genug, um jedes Paar zu zeigen */
+function vzBuecherVerlage(){
+  const B = vzQ("SELECT Titel, VerlagID FROM Buch WHERE Titel IN ('Der Hobbit','Tschick','Momo','Tausendundeine Nacht') ORDER BY ISBN").map((b,i) => ({...b, _k:"b"+i}));
+  const V = vzQ("SELECT VerlagID, Name FROM Verlag ORDER BY VerlagID").map(v => ({...v, _k:"v"+v.VerlagID}));
+  return {B, V, alleB:vzQ("SELECT COUNT(*) AS n FROM Buch")[0].n};
+}
+function vzGruppen(rows){
+  const G = [];
+  rows.forEach(r => { let g = G.find(x => x.g === r.Genre); if (!g) G.push(g = {g:r.Genre, rows:[]}); g.rows.push(r); });
+  return G;
+}
+const vzGName = g => g === null ? "NULL" : g;
+/* Gruppen als Kästen; o.fuss(g) = [[Spalte, Wert], …], o.urteil(g) */
+function vzGruppenBild(G, o={}){
+  return el("div",{class:"vz-gruppen"}, G.map(g => {
+    const u = o.urteil ? o.urteil(g) : null;
+    return el("div",{class:`vz-gruppe ${vzGk(g.g)}${u === false ? " weg" : ""}`},
+      el("div",{class:"vz-gt"}, "Genre: ", el("span",{"data-k":`g${g.g}.Genre`}, vzGName(g.g))),
+      vzTab(null, ["Titel","Preis"], g.rows),
+      o.fuss ? el("div",{class:"vz-fuss"}, o.fuss(g).map(([c,v]) => el("div",{}, c + " = ", el("b",{"data-k":`g${g.g}.${c}`}, fmt(v))))) : null,
+      u === null ? null : el("div",{class:"vz-u " + (u ? "ja" : "nein")}, u ? "✓ Gruppe bleibt" : "✗ Gruppe fällt weg"));
+  }));
+}
+
+const VIS = {
+ /* ---------- Stufe 1 ---------- */
+ filter:{g:"1", t:"WHERE, SELECT und ORDER BY",
+  sql:() => ["SELECT Titel, Preis","FROM Buch","WHERE Preis >= 18","ORDER BY Preis"],
+  schritte(){
+    const R = vzQ("SELECT ISBN AS _k, Titel, Autor, Genre, Preis FROM Buch ORDER BY ISBN"), ok = r => r.Preis >= 18, T = R.filter(ok);
+    const S = [...T].sort((a,b) => a.Preis - b.Preis), alle = ["Titel","Autor","Genre","Preis"];
+    return [
+     {z:[1], t:`<code>FROM</code> holt die Tabelle Buch mit allen ${R.length} Zeilen. (Drei Spalten sind hier weggelassen.)`,
+      f:"Welche Bücher bleiben übrig, wenn der Preis mindestens 18 € sein soll?", b:() => [vzTab("Buch", alle, R, {zahl:1})]},
+     {z:[2], t:"<code>WHERE</code> prüft jede Zeile einzeln: Ist die Bedingung wahr? Ein Buch für genau 18 € passt auch, denn >= heißt „größer oder gleich“.",
+      b:() => [vzTab("Buch", alle, R, {urteil:ok, urteilKopf:"Preis >= 18?", cls:r => ok(r) ? "" : "weg", zahl:1})]},
+     {z:[2], t:`Nur die passenden Zeilen bleiben: ${T.length} von ${R.length}. Die Spalten sind noch alle da. Zeilen auswählen heißt <b>Selektion</b>.`,
+      b:() => [vzTab("nach WHERE", alle, T, {zahl:1})]},
+     {z:[0], t:"<code>SELECT</code> wählt die Spalten Titel und Preis aus. Die Zahl der Zeilen ändert sich nicht. Spalten auswählen heißt <b>Projektion</b>.",
+      f:"In welcher Reihenfolge stehen die Zeilen nach ORDER BY Preis?", b:() => [vzTab("nach SELECT", ["Titel","Preis"], T, {zahl:1})]},
+     {z:[3], t:"<code>ORDER BY</code> sortiert zum Schluss, hier vom kleinsten zum größten Preis.", b:() => [vzTab("Ergebnis", ["Titel","Preis"], S, {zahl:1})]}
+    ];
+  },
+  merke:"WHERE macht die Tabelle kürzer (weniger Zeilen), SELECT macht sie schmaler (weniger Spalten), ORDER BY ändert nur die Reihenfolge."},
+
+ /* ---------- Stufe 2 ---------- */
+ kreuz:{g:"2", auszug:true, t:"Vom kartesischen Produkt zum Join", varianten:["JOIN … ON","FROM a, b WHERE"],
+  sql:v => v === 0 ? ["SELECT Titel, Name","FROM Buch JOIN Verlag","  ON Buch.VerlagID = Verlag.VerlagID"] : ["SELECT Titel, Name","FROM Buch, Verlag","WHERE Buch.VerlagID = Verlag.VerlagID"],
+  schritte(v){
+    const {B, V, alleB} = vzBuecherVerlage(), wort = v === 0 ? "ON" : "WHERE";
+    const fv = (r,c) => c === "VerlagID" ? vzVk(r.VerlagID) : "";
+    const treffer = B.map(b => { const w = V.find(x => x.VerlagID === b.VerlagID);
+      return {_k:"p"+b._k, Titel:b.Titel, "Buch.VerlagID":b.VerlagID, "Verlag.VerlagID":w.VerlagID, Name:w.Name, _z:{Titel:b._k+".Titel", "Buch.VerlagID":`${b._k}${w._k}`}}; });
+    const matrix = art => {
+      const t = el("table",{class:"res vz-t vz-m"}, el("tr",{}, el("th",{},""), V.map(w => el("th",{class:vzVk(w.VerlagID)}, el("span",{"data-k":w._k+".Name"}, w.Name), el("br"), `VerlagID ${w.VerlagID}`))));
+      B.forEach(b => t.append(el("tr",{}, el("th",{class:vzVk(b.VerlagID)}, el("span",{"data-k":b._k+".Titel"}, b.Titel), el("br"), `VerlagID ${b.VerlagID}`),
+        V.map(w => { const ok = b.VerlagID === w.VerlagID;
+          return el("td",{class:art === "alle" ? "paar" : ok ? "paar ja" : "paar nein", "data-k":`${b._k}${w._k}`},
+            art === "alle" ? `${b.VerlagID} | ${w.VerlagID}` : ok ? `${b.VerlagID} = ${w.VerlagID} ✓` : `${b.VerlagID} ≠ ${w.VerlagID}`); }))));
+      return el("div",{class:"vz-box"}, el("div",{class:"vz-name"},"Jedes Kästchen ist eine Zeile: ein Buch mit einem Verlag"), t);
+    };
+    return [
+     {z:[1], t:`Zwei Tabellen sollen verknüpft werden. Damit das Bild klein bleibt, nehmen wir nur ${B.length} Bücher und alle ${V.length} Verlage. Gleiche Farbe heißt: gleiche VerlagID.`,
+      f:"Wie viele Paare aus Buch und Verlag sind möglich?",
+      b:() => [vzTab("Buch", ["Titel","VerlagID"], B, {fk:["VerlagID"], zelle:fv}), vzTab("Verlag", ["VerlagID","Name"], V, {key:["VerlagID"], zelle:fv})]},
+     {z:[1], t:`Zuerst denkt man sich <b>jedes Buch mit jedem Verlag</b> kombiniert: ${B.length} · ${V.length} = ${B.length*V.length} Paare. Das ist das <b>kartesische Produkt</b>. Mit allen ${alleB} Büchern wären es ${alleB*V.length} Zeilen.`,
+      f:"Welche dieser Paare sind sinnvoll?", b:() => [matrix("alle")]},
+     {z:[2], t:`Die Bedingung hinter <code>${wort}</code> prüft jedes Paar: Ist die VerlagID im Buch gleich der VerlagID im Verlag? Pro Buch passt genau ein Verlag.`, b:() => [matrix("pruef")]},
+     {z:[2], t:`Nur die passenden Paare bleiben: ${treffer.length} Zeilen. In jeder Zeile stehen jetzt das Buch und sein Verlag nebeneinander. Das ist der <b>Verbund (Join)</b>.`,
+      b:() => [vzTab("nach dem Join", ["Titel","Buch.VerlagID","Verlag.VerlagID","Name"], treffer, {zelle:(r,c) => /VerlagID/.test(c) ? vzVk(r["Buch.VerlagID"]) : "", zahl:1})]},
+     {z:[0], t:`<code>SELECT</code> wählt zum Schluss die gewünschten Spalten. ${v === 0 ? "Schalte oben um: Mit <code>FROM a, b WHERE</code> läuft es genauso ab." : "Schalte oben um: Mit <code>JOIN … ON</code> läuft es genauso ab."}`,
+      b:() => [vzTab("Ergebnis", ["Titel","Name"], treffer, {zahl:1})]}
+    ];
+  },
+  merke:"Ein Join behält aus allen möglichen Paaren nur die, bei denen Fremdschlüssel und Primärschlüssel gleich sind.",
+  hinweis:"So kann man sich den Ablauf vorstellen. Echte Datenbanksysteme rechnen geschickter, das Ergebnis ist dasselbe."},
+
+ leftjoin:{g:"2", auszug:true, t:"JOIN und LEFT JOIN im Vergleich", varianten:["JOIN","LEFT JOIN"],
+  sql:v => ["SELECT Verlag.Name, Buch.Titel", v === 0 ? "FROM Verlag JOIN Buch" : "FROM Verlag LEFT JOIN Buch","  ON Verlag.VerlagID = Buch.VerlagID"],
+  schritte(v){
+    const {B, V} = vzBuecherVerlage(), left = v === 1;
+    const paare = []; V.forEach(w => B.filter(b => b.VerlagID === w.VerlagID).forEach(b => paare.push([w,b])));
+    const ohne = V.filter(w => !B.some(b => b.VerlagID === w.VerlagID)), mehr = V.find(w => B.filter(b => b.VerlagID === w.VerlagID).length > 1);
+    const links = paare.map(([w,b]) => [w._k, b._k, vzVk(w.VerlagID)]), namen = ohne.map(w => w.Name).join(", ");
+    const NR = {_k:"nullzeile", VerlagID:null, Titel:null};
+    const fv = (r,c) => c === "VerlagID" && r.VerlagID !== null ? vzVk(r.VerlagID) : "";
+    const bild = (cls, extra) => [vzTab("Verlag (links)", ["Name","VerlagID"], V, {key:["VerlagID"], zelle:fv, cls}), el("div",{class:"vz-luecke"}), vzTab("Buch (rechts)", ["VerlagID","Titel"], extra ? [...B, NR] : B, {fk:["VerlagID"], zelle:fv, cls:r => r === NR ? "neu" : ""})];
+    const erg = paare.map(([w,b]) => ({_k:w._k+b._k, Name:w.Name, Titel:b.Titel, _z:{Titel:b._k+".Titel"}}));
+    if (left) ohne.forEach(w => erg.push({_k:w._k+"n", Name:w.Name, Titel:null, _z:{Name:w._k+".Name", Titel:"nullzeile.Titel"}}));
+    return [
+     {z:[1], t:`Links steht die Tabelle Verlag, rechts die Tabelle Buch (nur ${B.length} Bücher).`, f:"Welcher Verlag findet keinen Partner?", b:() => bild()},
+     {z:[2], t:`Die Bedingung hinter <code>ON</code> verbindet Zeilen mit gleicher VerlagID. Jede Linie wird eine Ergebniszeile. ${mehr ? `${mehr.Name} hat ${B.filter(b => b.VerlagID === mehr.VerlagID).length} Bücher und erscheint deshalb mehrmals.` : ""}`, links, b:() => bild()},
+     left ? {z:[1], t:`${namen} hat kein Buch, also keine Linie. <code>LEFT JOIN</code> behält trotzdem <b>alle Zeilen der linken Tabelle</b>. Als Partner dient eine Zeile voller NULL.`,
+             links:[...links, ...ohne.map(w => [w._k, "nullzeile", "vk0 strich"])], b:() => bild(r => ohne.includes(r) ? "neu" : "", true)}
+          : {z:[1], t:`${namen} hat kein Buch, also keine Linie. Beim normalen <code>JOIN</code> <b>fällt diese Zeile weg</b>.`, links, f:"Wie könnte man den Verlag trotzdem im Ergebnis behalten?", b:() => bild(r => ohne.includes(r) ? "weg" : "")},
+     {z:[0], t:left ? `Das Ergebnis hat ${erg.length} Zeilen: ${paare.length} Paare und dazu ${namen} mit NULL beim Titel.` : `Das Ergebnis hat ${erg.length} Zeilen. ${namen} fehlt. Schalte oben auf <code>LEFT JOIN</code> um und vergleiche.`,
+      b:() => [vzTab("Ergebnis", ["Name","Titel"], erg, {zahl:1, cls:r => r.Titel === null ? "neu" : ""})]}
+    ];
+  },
+  merke:"JOIN liefert nur Zeilen mit Partner. LEFT JOIN liefert alle Zeilen der linken Tabelle, ohne Partner mit NULL."},
+
+ kette:{g:"2", t:"Join über vier Tabellen", varianten:["Aylin","Tom","Lina","Ben"],
+  sql(v){ return ["SELECT Buch.Titel","FROM Kunde","JOIN Bestellung ON Kunde.KundenNr = Bestellung.KundenNr","JOIN Bestellposten ON Bestellung.BestellNr = Bestellposten.BestellNr","JOIN Buch ON Bestellposten.ISBN = Buch.ISBN",`WHERE Kunde.Vorname = '${this.varianten[v]}'`]; },
+  schritte(v){
+    const wer = this.varianten[v];
+    const K = vzQ("SELECT 'k'||KundenNr AS _k, KundenNr, Vorname FROM Kunde ORDER BY KundenNr"), B = vzQ("SELECT 'b'||BestellNr AS _k, BestellNr, KundenNr FROM Bestellung ORDER BY BestellNr"),
+          P = vzQ("SELECT 'p'||BestellNr||ISBN AS _k, BestellNr, ISBN FROM Bestellposten ORDER BY BestellNr, ISBN"), U = vzQ("SELECT 'u'||ISBN AS _k, ISBN, Titel FROM Buch ORDER BY ISBN");
+    const k = K.find(x => x.Vorname === wer), hb = B.filter(x => x.KundenNr === k.KundenNr), hp = P.filter(x => hb.some(b => b.BestellNr === x.BestellNr)), hu = U.filter(x => hp.some(p => p.ISBN === x.ISBN));
+    const an = n => { const S = new Set([k, ...(n>1?hb:[]), ...(n>2?hp:[]), ...(n>3?hu:[])]); return r => S.has(r) ? "an" : "blass"; };
+    const L1 = hb.map(b => [k._k, b._k, "vk1"]), L2 = hp.map(p => ["b"+p.BestellNr, p._k, "vk2"]), L3 = hp.map(p => [p._k, "u"+p.ISBN, "vk3"]);
+    const zI = {ISBN:r => vzIsbn(r.ISBN)};
+    const bild = n => { const c = an(n), l = () => el("div",{class:"vz-luecke"});
+      return [vzTab("Kunde", ["KundenNr","Vorname"], K, {key:["KundenNr"], cls:c}), l(), vzTab("Bestellung", ["KundenNr","BestellNr"], B, {key:["BestellNr"], fk:["KundenNr"], cls:c}), l(),
+        vzTab("Bestellposten", ["BestellNr","ISBN"], P, {key:["BestellNr","ISBN"], fk:["BestellNr","ISBN"], cls:c, zeig:zI}), l(), vzTab("Buch", ["ISBN","Titel"], U, {key:["ISBN"], cls:c, zeig:zI})]; };
+    const erg = hp.map(p => { const u = U.find(x => x.ISBN === p.ISBN); return {_k:p._k+"e", Titel:u.Titel, _z:{Titel:u._k+".Titel"}}; });
+    const leer = !hb.length;
+    return [
+     {z:[1,5], t:`Welche Bücher hat ${wer} bestellt? Die Titel stehen in Buch, der Name steht in Kunde. Dazwischen liegen zwei Tabellen. Wir verfolgen nur die Zeile von ${wer}: KundenNr ${k.KundenNr}. (Von der ISBN sieht man nur das Ende, einige Spalten sind weggelassen.)`,
+      f:`Welche Zeilen in Bestellung gehören zu ${wer}?`, b:() => bild(1)},
+     {z:[2], t:leer ? `Keine Bestellung hat die KundenNr ${k.KundenNr}. Die Kette reißt hier schon ab.` : `Gleiche KundenNr: ${vzN(hb.length, `Zu ${wer} gehört eine Bestellung`, `Bestellungen gehören zu ${wer}`)} (${hb.map(b => b.BestellNr).join(", ")}).`, links:L1, b:() => bild(2)},
+     {z:[3], t:leer ? "Ohne Bestellung gibt es auch keine Bestellposten." : `Gleiche BestellNr: Zu ${hb.length === 1 ? "dieser Bestellung" : "diesen Bestellungen"} gehören ${hp.length} Bestellposten.`, links:[...L1,...L2], b:() => bild(3)},
+     {z:[4], t:leer ? "Also wird auch kein Buch gefunden." : "Gleiche ISBN: Jeder Bestellposten führt zu genau einem Buch. Drei Schritte, also drei Verknüpfungsbedingungen für vier Tabellen.", links:[...L1,...L2,...L3], b:() => bild(4)},
+     {z:[0], t:leer ? `Das Ergebnis ist leer: 0 Zeilen. Das ist kein Fehler, ${wer} hat nur nichts bestellt.` : `<code>SELECT</code> zeigt nur den Titel. Die Tabellen dazwischen braucht man für den Weg, auch wenn sie im Ergebnis nicht zu sehen sind.`,
+      b:() => [erg.length ? vzTab("Ergebnis", ["Titel"], erg, {zahl:1}) : vzTab("Ergebnis", ["Titel"], [], {}), leer ? el("div",{class:"muted small"},"(keine Zeilen)") : null]}
+    ];
+  },
+  merke:"Für n Tabellen braucht man n − 1 Verknüpfungsbedingungen. Den Weg zeigen die Fremdschlüssel.",
+  hinweis:"Zur besseren Übersicht verfolgen wir nur eine Person. Die Bedingung in WHERE wählt genau diese Zeilen aus."},
+
+ /* ---------- Stufe 3 ---------- */
+ gruppen:{g:"3", t:"So arbeitet GROUP BY",
+  sql:() => ["SELECT Genre, COUNT(*), MAX(Preis)","FROM Buch","GROUP BY Genre"],
+  schritte(){
+    const R = vzQ("SELECT ISBN AS _k, Titel, Genre, Preis FROM Buch ORDER BY ISBN"), G = vzGruppen(R), c = ["Titel","Genre","Preis"];
+    const werte = g => [["COUNT(*)", g.rows.length], ["MAX(Preis)", Math.max(...g.rows.map(r => r.Preis))]];
+    const erg = G.map(g => ({_k:"g"+g.g, Genre:g.g, ...Object.fromEntries(werte(g))}));
+    return [
+     {z:[1], t:`<code>FROM</code> holt alle ${R.length} Bücher. Gleiche Farbe heißt: gleiches Genre.`, f:"Wie viele Zeilen hat das Ergebnis am Ende?", b:() => [vzTab("Buch", c, R, {zelle:(r,x) => x === "Genre" ? vzGk(r.Genre) : "", zahl:1})]},
+     {z:[2], t:`<code>GROUP BY Genre</code> legt Bücher mit gleichem Genre auf einen Stapel. Es entstehen ${G.length} Gruppen. Auch das Buch ohne Genre (NULL) bekommt eine Gruppe.`, b:() => [vzGruppenBild(G)]},
+     {z:[0], t:"Die Aggregatfunktionen rechnen <b>in jeder Gruppe einzeln</b>: <code>COUNT(*)</code> zählt die Zeilen, <code>MAX(Preis)</code> sucht den größten Preis.", f:"Warum darf hier nicht auch Titel im SELECT stehen?", b:() => [vzGruppenBild(G, {fuss:werte})]},
+     {z:[0], t:`Aus jeder Gruppe wird <b>genau eine Zeile</b>. Ein einzelner Titel passt nicht hinein, denn eine Gruppe kann viele Titel haben.`, b:() => [vzTab("Ergebnis", ["Genre","COUNT(*)","MAX(Preis)"], erg, {zelle:(r,x) => x === "Genre" ? vzGk(r.Genre) : "", zahl:1})]}
+    ];
+  },
+  merke:"Eine Gruppe wird zu einer Ergebniszeile. Im SELECT stehen nur Gruppierungsattribute und Aggregatfunktionen."},
+
+ /* ---------- Stufe 4 ---------- */
+ having:{g:"4", t:"Erst WHERE, dann HAVING",
+  sql:() => ["SELECT Genre, AVG(Preis)","FROM Buch","WHERE Preis > 12","GROUP BY Genre","HAVING COUNT(*) >= 2"],
+  schritte(){
+    const R = vzQ("SELECT ISBN AS _k, Titel, Genre, Preis FROM Buch ORDER BY ISBN"), ok = r => r.Preis > 12, T = R.filter(ok), G = vzGruppen(T), c = ["Titel","Genre","Preis"];
+    const bleibt = g => g.rows.length >= 2, H = G.filter(bleibt), avg = g => g.rows.reduce((s,r) => s + r.Preis, 0) / g.rows.length;
+    const zg = (r,x) => x === "Genre" ? vzGk(r.Genre) : "", raus = R.filter(r => !ok(r));
+    const opfer = raus.find(r => G.some(g => g.g === r.Genre && !bleibt(g)));
+    return [
+     {z:[1], t:`<code>FROM</code> holt alle ${R.length} Bücher.`, f:"Welche Bedingung wird zuerst geprüft, die in WHERE oder die in HAVING?", b:() => [vzTab("Buch", c, R, {zelle:zg, zahl:1})]},
+     {z:[2], t:`<code>WHERE</code> prüft <b>einzelne Zeilen</b>, bevor es Gruppen gibt. ${raus.length} Bücher fallen weg: ${raus.map(r => `„${r.Titel}“`).join(" und ")}.`, b:() => [vzTab("Buch", c, R, {zelle:zg, urteil:ok, urteilKopf:"Preis > 12?", cls:r => ok(r) ? "" : "weg"})]},
+     {z:[3], t:`<code>GROUP BY</code> gruppiert nur noch die übrigen ${T.length} Bücher.`, f:"Welche Gruppen haben mindestens 2 Bücher?", b:() => [vzGruppenBild(G)]},
+     {z:[4], t:`<code>HAVING</code> prüft jetzt <b>ganze Gruppen</b>. ${opfer ? `${opfer.Genre} fällt weg, weil WHERE vorher schon „${opfer.Titel}“ entfernt hat.` : ""} ${G.filter(g => !bleibt(g) && !(opfer && g.g === opfer.Genre)).map(g => `${vzGName(g.g)} hat ohnehin nur ein Buch.`).join(" ")}`, b:() => [vzGruppenBild(G, {fuss:g => [["COUNT(*)", g.rows.length]], urteil:bleibt})]},
+     {z:[0], t:"Erst jetzt berechnet <code>SELECT</code> den Durchschnitt für jede Gruppe, die übrig ist.", b:() => [vzGruppenBild(H, {fuss:g => [["AVG(Preis)", avg(g)]]})]},
+     {z:[0], t:`Das Ergebnis hat ${H.length} Zeilen, eine pro Gruppe.`, b:() => [vzTab("Ergebnis", ["Genre","AVG(Preis)"], H.map(g => ({_k:"g"+g.g, Genre:g.g, "AVG(Preis)":avg(g)})), {zelle:zg, zahl:1})]}
+    ];
+  },
+  merke:"WHERE filtert Zeilen vor dem Gruppieren, HAVING filtert Gruppen danach."},
+
+ unter:{g:"4", t:"Unterabfrage: von innen nach außen", varianten:["ein Wert (<)","mehrere Werte (IN)"],
+  sql:v => v === 0 ? ["SELECT Titel, Preis","FROM Buch","WHERE Preis <","  (SELECT AVG(Preis) FROM Buch)"] : ["SELECT Name","FROM Verlag","WHERE VerlagID IN","  (SELECT VerlagID FROM Buch WHERE Genre = 'Krimi')"],
+  schritte(v){
+    if (v === 0) {
+      const R = vzQ("SELECT ISBN AS _k, Titel, Preis FROM Buch ORDER BY ISBN"), m = R.reduce((s,r) => s + r.Preis, 0) / R.length, max = Math.max(...R.map(r => r.Preis)), ok = r => r.Preis < m, T = R.filter(ok);
+      const balken = (strich, farbe) => ({" ":r => el("div",{class:"vz-bar"}, el("i",{class:farbe && ok(r) ? "ja" : "", style:`width:${100*r.Preis/max}%`}), strich ? el("s",{style:`left:${100*m/max}%`}) : null)});
+      const mit = R.map(r => ({...r, " ":""}));
+      return [
+       {z:[3], t:"Die Datenbank beginnt <b>innen</b>, mit der Abfrage in der Klammer. Sie braucht dafür die Preise aller Bücher.", f:"Was liefert die Klammer: eine Zahl oder eine Tabelle mit vielen Zeilen?", b:() => [vzTab("Buch (innere Abfrage)", ["Titel","Preis"," "], mit, {zeig:balken(false)})]},
+       {z:[3], ers:{3:"  "+fmt(m)}, t:`Die innere Abfrage liefert genau <b>einen Wert</b>: den Durchschnitt ${vzEuro(m)}. Man kann ihn sich anstelle der Klammer denken.`, b:() => [vzTab("Buch (innere Abfrage)", ["Titel","Preis"," "], mit, {zeig:balken(true)}), vzPfeil(), el("div",{class:"vz-wert"}, "AVG(Preis) = ", el("b",{}, fmt(m)))]},
+       {z:[1,2], ers:{3:"  "+fmt(m)}, t:`Jetzt läuft die <b>äußere</b> Abfrage. Sie vergleicht jedes Buch mit ${fmt(m)}. Die Linie zeigt den Durchschnitt.`, b:() => [vzTab("Buch (äußere Abfrage)", ["Titel","Preis"," "], mit, {zeig:balken(true, true), urteil:ok, urteilKopf:`Preis < ${fmt(m)}?`, cls:r => ok(r) ? "" : "weg"})]},
+       {z:[0], ers:{3:"  "+fmt(m)}, t:`${T.length} Bücher sind billiger als der Durchschnitt.`, b:() => [vzTab("Ergebnis", ["Titel","Preis"], T, {zahl:1})]}
+      ];
+    }
+    const K = vzQ("SELECT ISBN AS _k, Titel, Genre, VerlagID FROM Buch ORDER BY ISBN"), kr = r => r.Genre === "Krimi", I = K.filter(kr), ids = [...new Set(I.map(r => r.VerlagID))].sort((a,b) => a-b), liste = "("+ids.join(", ")+")";
+    const V = vzQ("SELECT 'v'||VerlagID AS _k, VerlagID, Name FROM Verlag ORDER BY VerlagID"), ok = r => ids.includes(r.VerlagID), fv = (r,c) => c === "VerlagID" ? vzVk(r.VerlagID) : "";
+    const chips = () => el("div",{class:"vz-wert"}, "Werte: ", ids.map(i => el("b",{class:"vz-id "+vzVk(i), "data-k":"id"+i}, String(i))));
+    return [
+     {z:[3], t:"Gesucht sind Verlage, die mindestens einen Krimi haben. Die Datenbank beginnt <b>innen</b>: Welche Bücher sind Krimis?", f:"Welche VerlagIDs liefert die Klammer?", b:() => [vzTab("Buch (innere Abfrage)", ["Titel","Genre","VerlagID"], K, {fk:["VerlagID"], zelle:fv, cls:r => kr(r) ? "an" : "blass"})]},
+     {z:[3], ers:{3:"  "+liste}, t:`Die innere Abfrage liefert <b>mehrere Werte</b>: ${ids.join(" und ")}. Deshalb steht davor <code>IN</code> und nicht <code>=</code>.`, b:() => [vzTab("Buch (innere Abfrage)", ["Titel","Genre","VerlagID"], I, {fk:["VerlagID"], zelle:fv}), vzPfeil(), chips()]},
+     {z:[1,2], ers:{3:"  "+liste}, t:"Jetzt läuft die <b>äußere</b> Abfrage. Sie prüft bei jedem Verlag: Kommt seine VerlagID in der Liste vor?", b:() => [chips(), vzTab("Verlag (äußere Abfrage)", ["VerlagID","Name"], V, {key:["VerlagID"], zelle:fv, urteil:ok, urteilKopf:`in ${liste}?`, cls:r => ok(r) ? "" : "weg"})]},
+     {z:[0], ers:{3:"  "+liste}, t:"Übrig bleiben die Verlage mit mindestens einem Krimi.", b:() => [vzTab("Ergebnis", ["Name"], V.filter(ok), {zahl:1})]}
+    ];
+  },
+  merke:"Die Unterabfrage wird zuerst ausgewertet, ihr Ergebnis wird eingesetzt. Ein Wert: Vergleich mit =, < oder >. Mehrere Werte: IN oder NOT IN."},
+
+ /* ---------- Normalisierung ----------
+    Eigenes Beispiel (Lesungen), damit die Lösungen unter „Zerlegen“ nicht verraten werden. */
+ zerlegen:{g:"nf", t:"Eine Tabelle zerlegen bis zur 3. NF",
+  schritte(){
+    const cols = ["KundenNr","Vorname","LesungNr","Titel","Datum","Raum","Plaetze","Karten"];
+    const R = [[1,"Lina",51,"Momo","2027-03-04","Café",20,2],[1,"Lina",52,"Tschick","2027-03-11","Saal",80,1],[2,"Tom",51,"Momo","2027-03-04","Café",20,1],
+               [3,"Aylin",52,"Tschick","2027-03-11","Saal",80,4],[3,"Aylin",53,"Der Hobbit","2027-03-18","Saal",80,2],[5,"Mia",51,"Momo","2027-03-04","Café",20,3]]
+      .map((z,i) => ({_k:"z"+i, ...Object.fromEntries(cols.map((c,j) => [c, z[j]]))}));
+    const teil = (cs, key) => { const seen = new Set(), out = []; R.forEach(r => { const id = key.map(k => r[k]).join("|"); if (seen.has(id)) return; seen.add(id);
+      out.push({_k:cs.join()+id, ...Object.fromEntries(cs.map(c => [c, r[c]])), _z:Object.fromEntries(cs.map(c => [c, `${r._k}.${c}`]))}); }); return out.sort((a,b) => a[key[0]] > b[key[0]] ? 1 : a[key[0]] < b[key[0]] ? -1 : 0); };
+    const F2 = {KundenNr:"vk1", Vorname:"vk1", LesungNr:"vk2", Titel:"vk2", Datum:"vk2", Raum:"vk2", Plaetze:"vk2", Karten:"vk3"}, F3 = {...F2, Raum:"vk4", Plaetze:"vk4"};
+    const T = (name, cs, key, fk, F) => vzTab(name, cs, teil(cs, key), {key, fk, kopf:F, zelle:(r,c) => F[c]});
+    const doppelt = (r,c) => ["Vorname","Titel","Datum","Raum","Plaetze"].includes(c) && R.some(x => x !== r && R.indexOf(x) < R.indexOf(r) && (c === "Vorname" ? x.KundenNr === r.KundenNr : c === "Plaetze" ? x.Raum === r.Raum : x.LesungNr === r.LesungNr));
+    const nD = R.reduce((s,r) => s + cols.filter(c => doppelt(r,c)).length, 0), alt = o => vzTab("Kartenverkauf", cols, R, {key:["KundenNr","LesungNr"], ...o});
+    return [
+     {t:"Die Buchhandlung verkauft Karten für Lesungen und schreibt alles in eine Tabelle. Der Schlüssel besteht aus KundenNr <b>und</b> LesungNr. Alle Werte sind atomar, die 1. NF ist erfüllt.", f:"Welche Informationen stehen mehrfach da?", b:() => [alt({})]},
+     {t:`Die markierten Zellen wiederholen nur, was weiter oben schon steht: ${nD} überflüssige Werte. Das ist <b>Redundanz</b>. Ändert sich zum Beispiel das Datum einer Lesung, muss man es in mehreren Zeilen ändern.`, f:"Wovon hängt jede Spalte ab: von KundenNr, von LesungNr oder von beiden?", b:() => [alt({zelle:(r,c) => doppelt(r,c) ? "doppelt" : ""})]},
+     {t:"<b>Prüfung auf 2. NF.</b> Blau hängt nur von KundenNr ab, Orange nur von LesungNr. Das ist jeweils nur ein <b>Teil des Schlüssels</b>, also ist die 2. NF verletzt. Nur Karten (grün) braucht beide.", b:() => [alt({kopf:F2, zelle:(r,c) => F2[c]})]},
+     {t:"<b>2. NF:</b> Jeder Schlüsselteil bekommt mit seinen Attributen eine eigene Relation. Doppelte Zeilen verschwinden. In Karte bleiben die beiden Schlüssel als Fremdschlüssel stehen.", f:"In der Relation Lesung gibt es noch Wiederholungen. Welche?",
+      b:() => [T("Kunde", ["KundenNr","Vorname"], ["KundenNr"], [], F2), T("Karte", ["KundenNr","LesungNr","Karten"], ["KundenNr","LesungNr"], ["KundenNr","LesungNr"], {...F2}), T("Lesung", ["LesungNr","Titel","Datum","Raum","Plaetze"], ["LesungNr"], [], F2)]},
+     {t:"<b>Prüfung auf 3. NF.</b> Die Zahl der Plätze (lila) hängt vom Raum ab, nicht direkt von der Lesung. Ein Nichtschlüsselattribut hängt also von einem anderen ab. Die 3. NF ist verletzt.",
+      b:() => [T("Kunde", ["KundenNr","Vorname"], ["KundenNr"], [], F2), T("Karte", ["KundenNr","LesungNr","Karten"], ["KundenNr","LesungNr"], ["KundenNr","LesungNr"], F2), T("Lesung", ["LesungNr","Titel","Datum","Raum","Plaetze"], ["LesungNr"], [], F3)]},
+     {t:"<b>3. NF:</b> Raum und Plaetze werden eine eigene Relation. In Lesung bleibt ↑Raum als Fremdschlüssel. Jede Information steht jetzt nur noch einmal da. Mit Joins setzt man die Tabellen wieder zusammen.",
+      b:() => [T("Kunde", ["KundenNr","Vorname"], ["KundenNr"], [], F2), T("Karte", ["KundenNr","LesungNr","Karten"], ["KundenNr","LesungNr"], ["KundenNr","LesungNr"], F2), T("Lesung", ["LesungNr","Titel","Datum","Raum"], ["LesungNr"], ["Raum"], F3), T("Raum", ["Raum","Plaetze"], ["Raum"], [], F3)]}
+    ];
+  },
+  merke:"Zerlegen heißt: Was nur von einem Schlüsselteil (2. NF) oder von einem Nichtschlüsselattribut (3. NF) abhängt, kommt in eine eigene Relation. Der Schlüssel bleibt als Fremdschlüssel zurück.",
+  hinweis:"Lesungen, Räume und Karten sind für dieses Beispiel erfunden. Sie gehören nicht zur Datenbank der Buchhandlung."}
+};
+
+/* ---------- Anzeige ---------- */
+const vzState = {offen:{}, wahl:{}, v:{}, s:{}};
+const vzGruppe = g => Object.keys(VIS).filter(k => VIS[k].g === g);
+function vzLinien(stage, links){
+  stage.querySelectorAll("svg.vz-svg").forEach(x => x.remove());
+  if (!links || !links.length || !stage.clientWidth) return;
+  const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), o = stage.getBoundingClientRect();
+  s.setAttribute("class","vz-svg"); s.setAttribute("aria-hidden","true"); s.setAttribute("width", stage.scrollWidth); s.setAttribute("height", stage.scrollHeight);
+  links.forEach(([a,b,cls]) => {
+    const A = stage.querySelector(`tr[data-r="${a}"]`), B = stage.querySelector(`tr[data-r="${b}"]`); if (!A || !B) return;
+    const ra = A.getBoundingClientRect(), rb = B.getBoundingClientRect();
+    const x1 = ra.right - o.left, y1 = ra.top + ra.height/2 - o.top, x2 = rb.left - o.left, y2 = rb.top + rb.height/2 - o.top, m = (x1+x2)/2;
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", `M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`); p.setAttribute("class","vz-l "+cls); s.append(p);
+  });
+  stage.append(s);
+}
+const vzOrte = stage => { const o = stage.getBoundingClientRect(), M = new Map(); stage.querySelectorAll("[data-k]").forEach(e => { const r = e.getBoundingClientRect(); if (!M.has(e.dataset.k)) M.set(e.dataset.k, [r.left-o.left, r.top-o.top]); }); return M; };
+function vzBewegen(stage, vorher){
+  if (!vorher.size || !stage.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const jetzt = vzOrte(stage);
+  stage.querySelectorAll("[data-k]").forEach(e => {
+    const a = vorher.get(e.dataset.k), b = jetzt.get(e.dataset.k);
+    if (!a) e.animate([{opacity:0},{opacity:1}], {duration:500, easing:"ease-out"});
+    else if (Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]) > 2) e.animate([{transform:`translate(${a[0]-b[0]}px,${a[1]-b[1]}px)`},{transform:"none"}], {duration:700, easing:"ease-in-out"});
+  });
+}
+function vzKasten(g){
+  const keys = vzGruppe(g); if (!keys.length) return null;
+  const box = el("details",{class:"vz", id:"vz-"+g}); box.open = !!vzState.offen[g];
+  box.addEventListener("toggle", () => { vzState.offen[g] = box.open; if (box.open && !gebaut) { gebaut = true; zeige(false); } });
+  let gebaut = false, links = null;
+  const wahl = el("div",{class:"subnav vz-wahl"}), vari = el("div",{class:"vz-vari"}), sql = el("pre",{class:"sql vz-sql"}), txt = el("div",{class:"vz-txt", "aria-live":"polite"}), stage = el("div",{class:"vz-stage"});
+  const weiter = el("button",{class:"b primary", onclick:()=>geh(1)},"Weiter →"), zur = el("button",{class:"b", onclick:()=>geh(-1)},"← Zurück"), stand = el("span",{class:"small muted"});
+  const cur = () => { const k = keys.includes(vzState.wahl[g]) ? vzState.wahl[g] : keys[0]; return {k, V:VIS[k], v:vzState.v[k] || 0, s:vzState.s[k] || 0}; };
+  const geh = d => { const c = cur(), n = c.V.schritte(c.v).length; vzState.s[c.k] = c.s === n-1 && d > 0 ? 0 : Math.max(0, Math.min(n-1, c.s+d)); zeige(true); };
+  function zeige(bewegt){
+    const {k, V, v, s} = cur(), S = V.schritte(v), P = S[s], ende = s === S.length-1;
+    wahl.innerHTML = ""; if (keys.length > 1) wahl.append(...keys.map(x => el("button",{class:"b small"+(x===k?" primary":""), "aria-pressed":String(x===k), onclick:()=>{ vzState.wahl[g] = x; zeige(false); }}, VIS[x].t)));
+    vari.innerHTML = ""; if (V.varianten) vari.append(el("span",{class:"small muted"},"Umschalten: "), ...V.varianten.map((n,i) => el("button",{class:"chip"+(i===v?" an":""), "aria-pressed":String(i===v), onclick:()=>{ vzState.v[k] = i; zeige(true); }}, n)));
+    sql.innerHTML = ""; sql.hidden = !V.sql;
+    if (V.sql) V.sql(v).forEach((z,i) => sql.append(el("span",{class:"vz-z"+((P.z||[]).includes(i)?" an":"")+(P.ers && P.ers[i] ? " ers" : "")}, (P.ers && P.ers[i]) || z)));
+    txt.innerHTML = ""; txt.append(el("div",{html:P.t}));
+    if (P.f) txt.append(el("div",{class:"vz-frage"}, el("b",{},"Überlege zuerst: "), P.f));
+    if (ende) txt.append(el("div",{class:"merke"}, el("b",{},"Merke: "), V.merke));
+    stand.textContent = `Schritt ${s+1} von ${S.length}`; zur.disabled = s === 0; weiter.textContent = ende ? "↺ Von vorn" : "Weiter →";
+    const vorher = bewegt ? vzOrte(stage) : new Map();
+    stage.innerHTML = ""; stage.append(...P.b().filter(Boolean)); links = P.links; vzLinien(stage, links); vzBewegen(stage, vorher);
+    fuss.innerHTML = ""; if (V.hinweis) fuss.append(V.hinweis, " ");
+    if (V.sql) fuss.append(el("button",{class:"toggle", onclick:()=>{ $("#free-sql").value = V.sql(v).join("\n"); showTab("frei"); window.scrollTo(0,0); $("#free-run").click(); }},V.auszug ? "Abfrage im Freien SQL ausführen (dort mit allen Büchern)" : "Abfrage im Freien SQL ausführen"));
+  }
+  const fuss = el("div",{class:"small muted"});
+  if (window.ResizeObserver) new ResizeObserver(() => vzLinien(stage, links)).observe(stage);
+  box.append(el("summary",{}, "🔍 Schritt für Schritt: " + (keys.length > 1 ? `${keys.length} Bilder zum Durchklicken` : VIS[keys[0]].t)),
+    wahl, vari, el("div",{class:"vz-kopf"}, sql, el("div",{}, txt, el("div",{class:"btns vz-btns"}, zur, weiter, stand))), el("div",{class:"vz-scroll"}, stage), fuss);
+  if (box.open) { gebaut = true; zeige(false); }
+  return box;
+}
+/* Sprungziel "bild/kreuz": richtigen Bereich zeigen, Kasten öffnen */
+function vzZeige(k){
+  const g = VIS[k].g; vzState.offen[g] = true; vzState.wahl[g] = k; vzState.s[k] = 0;
+  if (g === "nf") { if (!/^nf-/.test(areaState.entwurf.sub)) areaState.entwurf.sub = "nf-anom"; renderArea("entwurf"); showTab("entwurf"); }
+  else { setStufe(+g); sqlRender(); showTab("sql"); }
+  $("#vz-"+g).scrollIntoView({block:"start"});
+}
+const vzLink = k => el("button",{class:"b small", onclick:()=>vzZeige(k)}, `🔍 Im Bild ansehen: ${VIS[k].t}`);
 
 
 /* ---------- Freies SQL ---------- */

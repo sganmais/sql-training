@@ -14,6 +14,7 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 
 - **1 Grundlagen:** Tabelle, Datensatz, Attribut, Primär- und Fremdschlüssel.
 - **2 SQL-Abfragen:** eine Stufenleiter von einfachen Abfragen über Joins und Gruppieren bis zu HAVING und Unterabfragen. In jeder Stufe: Abfragen bauen, Ergebnis vorhersagen, Fehler finden.
+- **Schritt für Schritt:** Bilder zum Durchklicken zeigen, wie die Datenbank eine Abfrage abarbeitet (Joins, Gruppieren, Unterabfragen) und wie man eine Tabelle zerlegt. Du findest sie im blauen Kasten in den Bereichen 2 und 3.
 - **3 Datenbank entwerfen:** ER-Modell, Normalisierung und vom Entwurf zu CREATE TABLE.
 - **4 SQL in Java:** DatabaseConnector und QueryResult.
 - **InstaHub:** Aufträge in vier Stufen, von einer Tabelle bis zu HAVING und Unterabfragen. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis auf der Seite ein. Dafür brauchst du Internet und deinen Hub.
