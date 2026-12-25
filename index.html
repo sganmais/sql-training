@@ -255,8 +255,6 @@ button.b.small{padding:5px 10px;font-size:.85rem}
 .chunks.code .chunk{white-space:pre;display:block}
 .jvor-in{font-family:var(--mono);font-size:.95rem;padding:7px 10px;border:1px solid var(--line);border-radius:6px;min-width:240px}
 .ih-zeile{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
-.ih-feld{display:flex;flex-direction:column;gap:2px}
-.ih-feld .jvor-in{min-width:0;width:190px;max-width:100%}
 .ih-tipps{margin:0;padding-left:20px}
 a.ih-link{display:inline-block;border:1px solid var(--accent);border-radius:6px;padding:8px 14px;font-size:.92rem;background:var(--accent);color:#fff;text-decoration:none}
 a.ih-link:hover{background:#174d88}
@@ -315,7 +313,7 @@ body.gk .nur-lk{display:none!important}
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
-        <li><b style="color:#b4500f">InstaHub:</b> Aufträge zu Joins an einer großen Datenbank. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
+        <li><b style="color:#b4500f">InstaHub:</b> Aufträge an einer großen Datenbank, in denselben vier Stufen wie die SQL-Abfragen. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline (nur für die InstaHub-Aufträge brauchst du Internet).</p>
@@ -2329,7 +2327,7 @@ function sqlHeadRender(){
     el("p",{class:"small muted", style:"margin:8px 0 4px"},"Die Stufen bauen aufeinander auf. Was du in Stufe 1 gelernt hast, brauchst du in allen weiteren Stufen."),
     leiter,
     el("div",{class:"stufe-info"}, el("b",{}, sqlState.stufe===5 ? "Gemischte Runde: " : `Stufe ${S.n} – ${S.t.replace(/^\+ /,"")}: `), S.k, el("br"), el("span",{class:"muted"}, "Du brauchst: " + S.need + "."),
-      sqlState.stufe===2 ? el("div",{style:"margin-top:4px"}, "Danach geht es weiter mit den ", el("button",{class:"chip", style:"--ac:#b4500f;--bg:#fdf1e8", onclick:()=>{ showTab("instahub"); window.scrollTo(0,0); }}, "InstaHub-Aufträgen zu Joins")) : null),
+      sqlState.stufe<=4 ? el("div",{style:"margin-top:4px"}, "Danach geht es weiter mit den ", el("button",{class:"chip", style:"--ac:#b4500f;--bg:#fdf1e8", onclick:()=>ihZuStufe(sqlState.stufe)}, `InstaHub-Aufträgen · Stufe ${sqlState.stufe}`)) : null),
     tabs, typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), daten)));
 }
 function sqlRender(){
@@ -3601,28 +3599,35 @@ function blOffen(card, P, st, done){
 
 /* =====================================================================
    INSTAHUB: Aufträge, die im eigenen Hub gelöst und hier geprüft werden
-   Ablauf: Hub-Check (einmal) → Auftrag lesen → Abfrage in InstaHub →
+   Ablauf: Hubname speichern (einmal) → Auftrag lesen → Abfrage in InstaHub →
    Ergebnis eintragen → eigene Abfrage prüfen → Musterabfrage und Merksatz.
    Lösungswerte stammen aus den Startdaten von InstaHub
    (https://github.com/wi-wissen/instahub, database/seeders).
    Generation 2024 und 2026 enthalten dieselben Nutzer, Fotos und Likes,
-   deshalb gibt es nur zwei Datensätze. Keine Aufträge zu birthday oder
+   deshalb gibt es nur zwei Datensätze. Voreinstellung ist g2024 (Kurs von
+   Andreas: Generation 3); umstellbar unter „Hub ändern“. Keine Aufträge zu birthday oder
    created_at: Diese Werte hängen davon ab, wann der Hub angelegt wurde.
-   Neue Aufträge hinten anhängen, sonst verrutscht der Fortschritt.
+   Aufbau nach der Stufenleiter aus Bereich 2, Reihenfolge in IH_STUFEN.
+   Neue Aufträge hinten an IH_AUFTRAEGE anhängen, sonst verrutscht der Fortschritt.
    ===================================================================== */
 const IH_SETS = {
-  g2017:{name:"Niclas Schweizer", photos:1524, likes:4950,
+  g2017:{label:"Generation 2017", name:"Niclas Schweizer", photos:1524, likes:4950,
     foto:150, ownerId:35, owner:"liam395", ownerName:"Liam Walter", falschUser:"maria422", falschName:"Maria Baumgartner",
-    stadt:"Halle", u3:"jonas439", u3Id:8, u4:"rafael54", u4Id:2},
-  g2024:{name:"Noah Schneider", photos:1479, likes:25614,
+    stadt:"Halle", u3:"jonas439", u3Id:8, u4:"rafael54", u4Id:2,
+    nach:"Egger", st1:"Leipzig", st2:"Hamburg", wort:"strand"},
+  g2024:{label:"Generation 2024 oder 2026", name:"Noah Schneider", photos:1479, likes:25614,
     foto:150, ownerId:35, owner:"politikgaertner", ownerName:"Mattis Schwarz", falschUser:"literaturkorb", falschName:"Florian Hesse",
-    stadt:"Dresden", u3:"sprachenmara", u3Id:180, u4:"schwimmspasspia", u4Id:192}
+    stadt:"Dresden", u3:"sprachenmara", u3Id:180, u4:"schwimmspasspia", u4Id:192,
+    nach:"Rosenberg", st1:"Wien", st2:"Bern", wort:"tennis"}
 };
-const IH_CHECK_SQL = "SELECT name,\n  (SELECT COUNT(*) FROM photos) AS fotos,\n  (SELECT COUNT(*) FROM likes) AS likes\nFROM users\nWHERE id = 1";
+const IH_STANDARD = "g2024";
 
 /* wert: richtiger Wert je Datensatz; falsch: typische falsche Werte je Datensatz mit Ursache.
-   art "text": ein Wert wird abgelesen; art "zeilen": Zahl der Ergebniszeilen. */
+   art "text": ein Wert wird abgelesen; art "zeilen": Zahl der Ergebniszeilen;
+   art "erste": Wert aus der obersten Ergebniszeile (Ranglisten).
+   daten: eigene Testdaten des Auftrags (v = 0 oder 1), sonst die Standarddaten in ihTestDb. */
 const IH_AUFTRAEGE = [
+ /* ----- Stufe 2: Joins (zuerst entstanden, deshalb vorn) ----- */
  {topic:"Zwei Tabellen verknüpfen", art:"text", eingabe:"username",
   task:p=>`Das Foto mit der id ${p.foto} wurde gemeldet. Die Moderation fragt: Welches Mitglied hat es hochgeladen? Finde den username mit einer einzigen Abfrage.`,
   tabellen:["users","photos"],
@@ -3679,7 +3684,7 @@ const IH_AUFTRAEGE = [
   why:"Der Weg führt vom Mitglied über seine Fotos zu den Likes. Die Tabelle photos ist die Brücke.",
   merke:"Drei Tabellen brauchen zwei Verknüpfungsbedingungen. Überlege bei jedem Fremdschlüssel, was er bedeutet: photos.user_id ist die Person, der das Foto gehört, likes.user_id ist die Person, die geliked hat."},
 
- {topic:"LEFT JOIN: Was fehlt?", art:"zeilen", eingabe:"Anzahl der Ergebnisse", spaeter:"Dieser Auftrag braucht LEFT JOIN.",
+ {topic:"LEFT JOIN: Was fehlt?", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
   task:p=>`Das Mitglied ${p.u4} hat die id ${p.u4Id} und möchte wissen: Welche meiner Fotos hat noch niemand geliked? Jedes dieser Fotos soll eine Ergebniszeile sein. Wie viele Ergebnisse meldet InstaHub?`,
   tabellen:["photos","likes"],
   tipps:p=>["Ein normaler JOIN lässt Fotos ohne Like weg. Genau diese Fotos suchst du aber.",
@@ -3699,25 +3704,192 @@ const IH_AUFTRAEGE = [
   },
   sol:p=>[`SELECT photos.id, photos.description\nFROM photos LEFT JOIN likes ON photos.id = likes.photo_id\nWHERE photos.user_id = ${p.u4Id}\n  AND likes.id IS NULL`],
   why:"LEFT JOIN behält auch Fotos ohne Like und füllt die Spalten von likes mit NULL. IS NULL lässt genau diese Fotos übrig.",
-  merke:"Fragen mit „kein“, „ohne“ oder „noch nie“ löst du mit LEFT JOIN und IS NULL: erst alle behalten, dann die Zeilen ohne Partner auswählen."}
+  merke:"Fragen mit „kein“, „ohne“ oder „noch nie“ löst du mit LEFT JOIN und IS NULL: erst alle behalten, dann die Zeilen ohne Partner auswählen."},
+ /* ----- Stufe 1: eine Tabelle ----- */
+ {topic:"Nach einem Namensteil suchen", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
+  task:p=>`Lara leitet das Netzwerk und sucht ein Mitglied, von dem sie nur den Nachnamen kennt: ${p.nach}. Wie viele Mitglieder heißen mit Nachnamen genau so?`,
+  tabellen:["users"],
+  tipps:p=>["In der Spalte name stehen Vor- und Nachname zusammen, zum Beispiel „Eva Muster“.",
+    "Mit LIKE suchst du nach einem Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen.",
+    "Der Nachname steht am Ende. Danach darf nichts mehr kommen."],
+  wert:p=>({g2017:[2], g2024:[3]})[p.key],
+  falsch:p=>[[[({g2017:3, g2024:4})[p.key]], `Hier ist jemand zu viel dabei: ein Mitglied, dessen Nachname nur mit ${p.nach} beginnt. Hinter dem Nachnamen darf kein % stehen.`],
+    [[0], `In name steht auch der Vorname. Deshalb findet name = '${p.nach}' niemanden, und LIKE '${p.nach}%' auch nicht. Vor dem Nachnamen dürfen beliebig viele Zeichen stehen.`]],
+  sol:p=>[`SELECT name, username\nFROM users\nWHERE name LIKE '% ${p.nach}'`],
+  why:"Das % steht für den Vornamen. Weil nach dem Nachnamen kein % folgt, muss der Text dort enden.",
+  merke:"Die Stelle des % entscheidet: '%x' heißt „endet mit x“, 'x%' heißt „beginnt mit x“, '%x%' heißt „enthält x“.",
+  daten:(h,p,v)=>{ [`Eva ${p.nach}`, `Tom ${p.nach}`, `Ida ${p.nach}er`, `${p.nach} Meier`, `Mia ${p.nach}${v?"er":""}`, "Ben Muster"].forEach((n,i) => h.user(10+i, "test"+i, "Testdorf", {name:n})); }},
+
+ {topic:"Bedingungen mit AND und OR", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
+  task:p=>`Ein Modegeschäft für große Größen hat Läden in ${p.st1} und ${p.st2}. Es möchte Mitglieder aus diesen beiden Städten einladen, die mindestens 180 cm groß sind. Wie viele Mitglieder sind das?`,
+  tabellen:["users"],
+  tipps:p=>["Die Größe steht in der Spalte centimeters, die Stadt in city.",
+    "Ein Mitglied wohnt nur in einer Stadt. Verknüpfst du die beiden Städte mit AND oder mit OR?",
+    "AND wird vor OR ausgewertet. Setze Klammern um den Teil mit den Städten."],
+  wert:p=>({g2017:[10], g2024:[6]})[p.key],
+  falsch:p=>{
+    const v = {g2017:{ohne:[38,16], stadt:44, gross:45, genau:null}, g2024:{ohne:[11,9], stadt:14, gross:73, genau:4}}[p.key];
+    return [[v.ohne, "Hier fehlen die Klammern. AND wird vor OR ausgewertet, deshalb gilt die Größe nur für eine der beiden Städte."],
+      [[v.stadt], "So viele Mitglieder wohnen in den beiden Städten. Es fehlt die Bedingung für die Größe."],
+      [[v.gross], "So viele Mitglieder sind insgesamt mindestens 180 cm groß. Es fehlt die Bedingung für die Städte."],
+      [[0], "Ein Mitglied kann nicht in zwei Städten zugleich wohnen. Zwischen den Städten brauchst du OR."],
+      ...(v.genau ? [[[v.genau], "Du hast nur Mitglieder gezählt, die größer als 180 cm sind. „Mindestens 180“ schließt 180 mit ein."]] : [])];
+  },
+  sol:p=>[`SELECT username, city, centimeters\nFROM users\nWHERE (city = '${p.st1}' OR city = '${p.st2}')\n  AND centimeters >= 180`],
+  why:"Die Klammer prüft zuerst, ob die Stadt passt. Danach muss auch die Größe stimmen.",
+  merke:"Mischst du AND und OR, setze Klammern. Ohne Klammern wird AND zuerst ausgewertet.",
+  daten:(h,p,v)=>{ (v ? [[p.st1,190],[p.st1,170],[p.st2,180],[p.st2,181],[p.st2,160],["Testdorf",185],[p.st1,null]] : [[p.st1,180],[p.st1,170],[p.st1,165],[p.st1,150],[p.st2,200],[p.st2,179],["Testdorf",195],["Testdorf",185],["Testdorf",150]]).forEach(([c,g],i) => h.user(10+i, "test"+i, c, {cm:g})); }},
+
+ /* ----- Stufe 2: Join mit LIKE ----- */
+ {topic:"Join, LIKE und DISTINCT", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
+  task:p=>`Eine Reporterin sucht Mitglieder, die ein Foto zum Thema „${p.wort}“ hochgeladen haben. Das Wort soll in der Beschreibung vorkommen. Liste die Namen auf, jedes Mitglied nur einmal. Wie viele Ergebnisse meldet InstaHub?`,
+  tabellen:["users","photos"],
+  tipps:p=>["Die Namen stehen in users, die Beschreibungen in photos (Spalte description). Verknüpfe zuerst.",
+    `Das Wort kann irgendwo in der Beschreibung stehen, auch in einem Hashtag. Du brauchst also vor und nach ${p.wort} ein %.`,
+    "Manche Mitglieder haben mehrere passende Fotos. Wie wirst du doppelte Zeilen los?"],
+  wert:p=>({g2017:[41], g2024:[22]})[p.key],
+  falsch:p=>{
+    const v = {g2017:{alle:52, pid:3, users:[206,207], kreuz:[10712,10764], rand:[17]}, g2024:{alle:68, pid:10, users:[320,321], kreuz:[21760,21828], rand:[]}}[p.key];
+    return [[[v.alle], "So viele passende Fotos gibt es. Mitglieder mit mehreren passenden Fotos stehen mehrfach in der Liste. DISTINCT entfernt die doppelten Zeilen. Wähle dann nur den Namen aus, nicht die Foto-id."],
+      [v.users, "Das sind alle Mitglieder. Die Verknüpfungsbedingung fehlt: Jedes Mitglied wird mit jedem passenden Foto kombiniert (Kreuzprodukt)."],
+      [v.kreuz, "So viele Zeilen entstehen, wenn die Verknüpfungsbedingung fehlt: Jedes Mitglied wird mit jedem passenden Foto kombiniert (Kreuzprodukt)."],
+      [[v.pid], "Wahrscheinlich hast du users.id = photos.id verknüpft. Der Fremdschlüssel in photos heißt user_id."],
+      [[0], `Kein Foto hat nur das Wort „${p.wort}“ als Beschreibung oder beginnt damit. Suche mit LIKE und setze vor und nach dem Wort ein %.`],
+      ...(v.rand.length ? [[v.rand, `Du findest nur Beschreibungen, die mit „${p.wort}“ enden. Setze auch hinter das Wort ein %.`]] : [])];
+  },
+  sol:p=>[`SELECT DISTINCT users.name\nFROM users JOIN photos ON users.id = photos.user_id\nWHERE photos.description LIKE '%${p.wort}%'`,
+          `SELECT DISTINCT users.name\nFROM users, photos\nWHERE users.id = photos.user_id\n  AND photos.description LIKE '%${p.wort}%'`],
+  why:"Der Join ordnet jedem Foto seinen Namen zu, LIKE wählt die passenden Fotos aus, DISTINCT zeigt jeden Namen nur einmal.",
+  merke:"Nach einem Join steht ein Mitglied für jedes passende Foto einmal in der Tabelle. Willst du wissen, wer es war, und nicht, wie oft, nimm DISTINCT.",
+  daten:(h,p,v)=>{ [1,2,3,4].forEach(i => h.user(i, "test"+i, "Testdorf")); const w = p.wort, W = w[0].toUpperCase()+w.slice(1);
+    (v ? [[1,`mein ${w}`],[1,`#${W}tag heute`],[1,"Test"],[2,"Test"],[3,`Am ${W} ist es schön`]] : [[1,`Heute ${w} und mehr`],[1,`#${W}`],[2,`${W}wetter`],[2,`viel ${w}!`],[3,`ein ${w}`],[4,"Test"]]).forEach(([u,t]) => h.photo(u, null, t)); }},
+
+ /* ----- Stufe 3: Zählen und Gruppieren ----- */
+ {topic:"Gruppen zählen", art:"erste", eingabe:"Stadt",
+  task:()=>"Die Werbeabteilung plant ein Treffen vor Ort. Aus welcher Stadt kommen die meisten Mitglieder? Lass die Datenbank für jede Stadt zählen und die größte Zahl oben anzeigen.",
+  tabellen:["users"],
+  tipps:()=>["Du brauchst eine Gruppe für jede Stadt.",
+    "COUNT(*) zählt die Zeilen einer Gruppe. Gib neben der Stadt auch diese Anzahl aus.",
+    "Sortiere nach der Anzahl, die größte zuerst. Mit LIMIT 1 am Ende zeigst du nur die erste Zeile.",
+    "Gerüst: SELECT city, COUNT(*) FROM users GROUP BY … ORDER BY … DESC LIMIT 1"],
+  wert:p=>({g2017:["Leipzig"], g2024:["München"]})[p.key],
+  falsch:p=>({g2017:[[["Wremen"],"Das ist die Stadt des ersten Mitglieds. Wahrscheinlich fehlt GROUP BY city."],[["36"],"Das ist die richtige Anzahl. Gefragt ist die Stadt."]],
+    g2024:[[["Stuttgart"],"Aus Stuttgart kommen die meisten Fotos. Gefragt sind die Mitglieder, dafür reicht die Tabelle users."],[["Schwerin"],"Das ist die Stadt des ersten Mitglieds. Wahrscheinlich fehlt GROUP BY city."],[["25"],"Das ist die richtige Anzahl. Gefragt ist die Stadt."]]})[p.key],
+  sol:()=>["SELECT city, COUNT(*) AS anzahl\nFROM users\nGROUP BY city\nORDER BY anzahl DESC\nLIMIT 1"],
+  why:"GROUP BY fasst alle Mitglieder einer Stadt zusammen, COUNT zählt sie, und die Sortierung bringt die größte Gruppe nach oben.",
+  merke:"Für „die meisten“ brauchst du drei Schritte: gruppieren, zählen, absteigend sortieren. LIMIT 1 zeigt nur die erste Zeile.",
+  daten:(h,p,v)=>{ Object.entries(v ? {Adorf:2, Cdorf:4, Bdorf:3, Ddorf:1} : {Ddorf:3, Bdorf:5, Adorf:1, Cdorf:2}).forEach(([c,n],k) => { for (let i=0;i<n;i++) h.user(10*(k+1)+i, `test${k}_${i}`, c); }); }},
+
+ {topic:"Das beliebteste Foto", art:"erste", eingabe:"id des Fotos",
+  task:p=>"Auf der Startseite soll das Foto mit den meisten Likes erscheinen. Gib id und Beschreibung dieses Fotos und die Zahl seiner Likes aus. Welche id hat das Foto?" + (p.key === "g2017" ? " (Zwei Fotos liegen gleichauf. Trage eines davon ein.)" : ""),
+  tabellen:["likes"],
+  tipps:()=>["Die Beschreibung steht in photos, die Likes stehen in likes. Verknüpfe beide wie in Stufe 2.",
+    "Nach dem Join gibt es für jeden Like eine Zeile. Gruppiere so, dass alle Likes eines Fotos zusammenkommen.",
+    "Zählen, absteigend sortieren und LIMIT 1 kennst du aus dem vorigen Auftrag.",
+    "Gerüst: SELECT photos.id, photos.description, COUNT(*) FROM photos JOIN likes ON … GROUP BY … ORDER BY COUNT(*) DESC LIMIT 1"],
+  wert:p=>({g2017:["103","428"], g2024:["1128"]})[p.key],
+  falsch:p=>({g2017:[[["908"],"Das ist das Foto mit den meisten Kommentaren. Gefragt sind die Likes."],[["11"],"So viele Likes hat das Foto. Gefragt ist seine id."]],
+    g2024:[[["1131"],"Das ist das Foto mit den meisten Kommentaren. Gefragt sind die Likes."],[["250"],"So viele Likes hat das Foto. Gefragt ist seine id."]]})[p.key],
+  sol:()=>["SELECT photos.id, photos.description, COUNT(*) AS anzahl\nFROM photos JOIN likes ON photos.id = likes.photo_id\nGROUP BY photos.id, photos.description\nORDER BY anzahl DESC\nLIMIT 1",
+           "SELECT photos.id, photos.description, COUNT(*) AS anzahl\nFROM photos, likes\nWHERE photos.id = likes.photo_id\nGROUP BY photos.id, photos.description\nORDER BY anzahl DESC\nLIMIT 1"],
+  why:"Der Join liefert für jeden Like eine Zeile. Die Gruppen nach Foto machen daraus eine Zeile pro Foto mit der Zahl seiner Likes.",
+  merke:"Erst verknüpfen, dann gruppieren: GROUP BY arbeitet mit den Zeilen, die nach dem Join da sind.",
+  daten:(h,p,v)=>{ for (let i=1;i<=6;i++) h.user(i, "test"+i, "Testdorf"); (v ? [2,5,3,0] : [1,3,4,2]).forEach((n,k) => { h.photo(1, 1001+k); for (let i=0;i<n;i++) h.like(1001+k, 1+i); }); for (let i=0;i<6;i++) h.comment(1001, 2); }},
+
+ {topic:"Drei Tabellen und eine Rangliste", art:"erste", eingabe:"username",
+  task:()=>"InstaHub möchte das beliebteste Mitglied auszeichnen. Welches Mitglied hat für alle seine Fotos zusammen die meisten Likes bekommen? Trage den username ein.",
+  tabellen:["users","photos","likes"],
+  tipps:()=>["Den Weg kennst du aus Stufe 2: vom Mitglied über seine Fotos zu den Likes.",
+    "Beachte: likes.user_id ist die Person, die geliked hat, nicht die, der das Foto gehört.",
+    "Bilde für jedes Mitglied eine Gruppe. Nimm dafür die id des Mitglieds, denn sie ist eindeutig.",
+    "Gerüst: SELECT users.username, COUNT(*) FROM users JOIN photos ON … JOIN likes ON … GROUP BY users.id, users.username ORDER BY … DESC LIMIT 1"],
+  wert:p=>({g2017:["max143","Max Schröder"], g2024:["ameliezauber","Amelie Kornblume"]})[p.key],
+  falsch:p=>({g2017:[[["mika247","Mika Kaufmann"],"Dieses Mitglied hat die meisten Likes vergeben. Gesucht ist, wer die meisten bekommen hat. Der Weg zu users führt über photos.user_id."],
+      [["jamila238","Jamila Ritter"],"Dieses Mitglied hat besonders viele Fotos, aber nicht die meisten Likes. Es fehlt die Tabelle likes."],
+      [["sophia151","Sophia Vogler","oliver39","Oliver Adler"],"Diesem Mitglied gehört ein Foto mit den meisten Likes. Gefragt ist die Summe über alle Fotos. Gruppiere nach dem Mitglied, nicht nach dem Foto."]],
+    g2024:[[["techfragezauber","Amira Edelstein"],"Dieses Mitglied hat die meisten Likes vergeben. Gesucht ist, wer die meisten bekommen hat. Der Weg zu users führt über photos.user_id."],
+      [["fragefoto_mery","Meryem Landers","modelunatica","Luna Eberhardt","kunstjaro","Jaro Weinberger"],"Dieses Mitglied hat besonders viele Fotos, aber nicht die meisten Likes. Es fehlt die Tabelle likes."],
+      [["zorncode_lui","Luise Staudinger"],"Diesem Mitglied gehört das Foto mit den meisten Likes. Gefragt ist die Summe über alle Fotos. Gruppiere nach dem Mitglied, nicht nach dem Foto."]]})[p.key],
+  sol:()=>["SELECT users.username, COUNT(*) AS anzahl\nFROM users JOIN photos ON users.id = photos.user_id\n  JOIN likes ON photos.id = likes.photo_id\nGROUP BY users.id, users.username\nORDER BY anzahl DESC\nLIMIT 1",
+           "SELECT users.username, COUNT(*) AS anzahl\nFROM users, photos, likes\nWHERE users.id = photos.user_id\n  AND photos.id = likes.photo_id\nGROUP BY users.id, users.username\nORDER BY anzahl DESC\nLIMIT 1"],
+  why:"Nach den beiden Joins gibt es für jeden bekommenen Like eine Zeile. Gruppiert nach dem Mitglied ergibt das seine Gesamtzahl.",
+  merke:"Wonach du gruppierst, bestimmt, was eine Ergebniszeile ist: nach photos.id eine Zeile pro Foto, nach users.id eine Zeile pro Mitglied.",
+  daten:(h,p,v)=>{ for (let i=1;i<=6;i++) h.user(i, "test"+i, "Testdorf"); const L = v ? {1:[5],2:[1,1,1],3:[4,3],4:[0,0,0,0]} : {1:[2],2:[4,4],3:[5,1],4:[1,1,1]}; for (const [u,a] of Object.entries(L)) a.forEach(n => { const f = h.photo(+u); for (let i=0;i<n;i++) h.like(f, 6-i); }); }},
+
+ /* ----- Stufe 4: HAVING und Unterabfragen ----- */
+ {topic:"Gruppen filtern mit HAVING", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
+  task:()=>"Ein Treffen vor Ort lohnt sich nur in Städten mit mehr als 10 Mitgliedern. Liste diese Städte mit ihrer Mitgliederzahl auf. Wie viele Ergebnisse meldet InstaHub?",
+  tabellen:["users"],
+  tipps:()=>["Beginne wie in Stufe 3: eine Gruppe für jede Stadt, dazu COUNT(*).",
+    "Die Bedingung gilt für die Anzahl in der Gruppe, nicht für ein einzelnes Mitglied. WHERE kann das nicht prüfen.",
+    "HAVING steht hinter GROUP BY und filtert die fertigen Gruppen."],
+  wert:p=>({g2017:[3], g2024:[14]})[p.key],
+  falsch:p=>({g2017:[[[113,114],"Das sind alle Städte. Es fehlt die Bedingung für die Gruppen."]], g2024:[[[46,47],"Das sind alle Städte. Es fehlt die Bedingung für die Gruppen."]]})[p.key],
+  sol:()=>["SELECT city, COUNT(*) AS anzahl\nFROM users\nGROUP BY city\nHAVING COUNT(*) > 10"],
+  why:"Zuerst entstehen die Gruppen, dann wird gezählt, und HAVING behält nur die Gruppen mit mehr als 10 Mitgliedern.",
+  merke:"WHERE prüft einzelne Zeilen vor dem Gruppieren. HAVING prüft Gruppen nach dem Gruppieren.",
+  daten:(h,p,v)=>{ (v ? [11,13,12,10,2] : [12,10,11,1]).forEach((n,k) => { for (let i=0;i<n;i++) h.user(100*(k+1)+i, `test${k}_${i}`, "Stadt"+k); }); }},
+
+ {topic:"Join und HAVING", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
+  task:()=>"Besonders aktive Mitglieder sollen ein Abzeichen bekommen. Liste den username aller Mitglieder auf, die mehr als 10 Fotos hochgeladen haben. Wie viele Ergebnisse meldet InstaHub?",
+  tabellen:["photos"],
+  tipps:()=>["Der username steht in users, die Fotos stehen in photos. Du brauchst also wieder einen Join.",
+    "Bilde für jedes Mitglied eine Gruppe und zähle ihre Zeilen.",
+    "„Mehr als 10“ ist eine Bedingung für die Gruppe."],
+  wert:p=>({g2017:[37], g2024:[6]})[p.key],
+  falsch:p=>({g2017:[[[55],"Du hast auch Mitglieder mit genau 10 Fotos dabei. „Mehr als 10“ heißt > 10."],[[197],"Das sind alle Mitglieder mit mindestens einem Foto. Es fehlt die Bedingung für die Gruppen."]],
+    g2024:[[[15],"Du hast auch Mitglieder mit genau 10 Fotos dabei. „Mehr als 10“ heißt > 10."],[[320],"Das sind alle Mitglieder mit mindestens einem Foto. Es fehlt die Bedingung für die Gruppen."]]})[p.key],
+  sol:()=>["SELECT users.username, COUNT(*) AS anzahl\nFROM users JOIN photos ON users.id = photos.user_id\nGROUP BY users.id, users.username\nHAVING COUNT(*) > 10",
+           "SELECT users.username, COUNT(*) AS anzahl\nFROM users, photos\nWHERE users.id = photos.user_id\nGROUP BY users.id, users.username\nHAVING COUNT(*) > 10"],
+  why:"Der Join liefert eine Zeile pro Foto, GROUP BY macht daraus eine Zeile pro Mitglied, und HAVING behält die mit mehr als 10 Fotos.",
+  merke:"Die Reihenfolge bleibt immer gleich: verknüpfen, gruppieren, Gruppen filtern. Gruppiere nach der id, denn zwei Mitglieder können denselben Namen haben.",
+  testHinweis:"In den Testdaten heißen zwei Mitglieder gleich. Gruppiere nach der id.",
+  daten:(h,p,v)=>{ (v ? [11,10,6,6] : [12,3,11,10]).forEach((n,k) => { h.user(k+1, "test"+k, "Testdorf", v && k > 1 ? {name:"Eva Muster"} : {}); for (let i=0;i<n;i++) h.photo(k+1); }); }},
+
+ {topic:"Mit dem Durchschnitt vergleichen", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
+  task:()=>"Wie viele Mitglieder sind größer als der Durchschnitt aller Mitglieder? Löse das mit einer einzigen Abfrage, ohne den Durchschnitt von Hand einzutippen. Jedes dieser Mitglieder soll eine Ergebniszeile sein.",
+  tabellen:["users"],
+  tipps:()=>["Wie würdest du nur den Durchschnitt der Spalte centimeters abfragen? Schreibe zuerst diese kleine Abfrage.",
+    "Setze die kleine Abfrage in Klammern an die Stelle, an der sonst eine Zahl stehen würde.",
+    "AVG darf nicht direkt in WHERE stehen, in einer Unterabfrage aber schon."],
+  wert:p=>({g2017:[100,101], g2024:[150,151]})[p.key],
+  falsch:p=>({g2017:[[[106,107],"So viele Mitglieder sind kleiner als der Durchschnitt. Drehe das Vergleichszeichen um."],[[206,207],"Das sind alle Mitglieder. Es fehlt der Vergleich mit dem Durchschnitt."],[[1],"Das ist nur die Zeile mit dem Durchschnitt. Vergleiche damit jetzt alle Mitglieder: Die Abfrage kommt in Klammern hinter WHERE centimeters >."]],
+    g2024:[[[170,171],"So viele Mitglieder sind kleiner als der Durchschnitt. Drehe das Vergleichszeichen um."],[[320,321],"Das sind alle Mitglieder. Es fehlt der Vergleich mit dem Durchschnitt."],[[1],"Das ist nur die Zeile mit dem Durchschnitt. Vergleiche damit jetzt alle Mitglieder: Die Abfrage kommt in Klammern hinter WHERE centimeters >."]]})[p.key],
+  sol:()=>["SELECT username, centimeters\nFROM users\nWHERE centimeters > (SELECT AVG(centimeters) FROM users)"],
+  why:"Die Unterabfrage berechnet zuerst den Durchschnitt. Danach vergleicht die äußere Abfrage jedes Mitglied mit diesem Wert.",
+  merke:"Eine Unterabfrage in Klammern liefert den Vergleichswert. So bleibt die Abfrage richtig, auch wenn sich die Daten ändern.",
+  testHinweis:"Hast du den Durchschnitt als Zahl eingetippt? In anderen Daten ist er ein anderer.",
+  daten:(h,p,v)=>{ (v ? [200,199,198,175,160,null] : [150,152,151,154,190]).forEach((g,i) => h.user(10+i, "test"+i, "Testdorf", {cm:g})); }}
+];
+
+/* Reihenfolge der Aufträge je Stufe (Stellen in IH_AUFTRAEGE). Die Stufen
+   entsprechen der Stufenleiter in Bereich 2. Jeder Auftrag nutzt, was
+   vorher geübt wurde, und bringt etwas Neues dazu. */
+const IH_STUFEN = [
+  {n:1, t:"Eine Tabelle", k:"Du lernst die Tabelle users kennen und wiederholst LIKE, AND und OR.", auf:[4,5]},
+  {n:2, t:"Joins", k:"Du verknüpfst erst zwei, dann drei Tabellen. Zum Schluss suchst du mit LEFT JOIN, was fehlt.", auf:[0,1,6,2,3]},
+  {n:3, t:"Zählen und Gruppieren", k:"Du erstellst Ranglisten: erst mit einer Tabelle, dann mit den Joins aus Stufe 2.", auf:[7,8,9]},
+  {n:4, t:"HAVING und Unterabfragen", k:"Du filterst Gruppen und vergleichst mit einem Durchschnitt.", auf:[10,11,12]}
 ];
 
 /* ---------- Testdatenbanken ----------
    Zwei kleine, erfundene Datenbanken mit den InstaHub-Tabellen. Die eigene
    Abfrage muss in beiden dasselbe liefern wie die Musterabfrage. So fällt
    auf, wenn der Wert im Hub nur zufällig stimmt. */
-function ihTestDb(p, v){
-  const d = new SQL.Database(), T = "TEXT COLLATE NOCASE";
-  d.run(`CREATE TABLE users (id INTEGER PRIMARY KEY, name ${T}, username ${T}, email ${T}, email_verified_at TEXT, password TEXT, bio ${T}, gender ${T}, birthday TEXT, city ${T}, country ${T}, centimeters INTEGER, avatar TEXT, role ${T}, is_active INTEGER, remember_token TEXT, created_at TEXT, updated_at TEXT);
-    CREATE TABLE photos (id INTEGER PRIMARY KEY, user_id INTEGER, description ${T}, url TEXT, created_at TEXT, updated_at TEXT);
+function ihTestDb(T, p, v){
+  const d = new SQL.Database(), X = "TEXT COLLATE NOCASE";
+  d.run(`CREATE TABLE users (id INTEGER PRIMARY KEY, name ${X}, username ${X}, email ${X}, email_verified_at TEXT, password TEXT, bio ${X}, gender ${X}, birthday TEXT, city ${X}, country ${X}, centimeters INTEGER, avatar TEXT, role ${X}, is_active INTEGER, remember_token TEXT, created_at TEXT, updated_at TEXT);
+    CREATE TABLE photos (id INTEGER PRIMARY KEY, user_id INTEGER, description ${X}, url TEXT, created_at TEXT, updated_at TEXT);
     CREATE TABLE likes (id INTEGER PRIMARY KEY, photo_id INTEGER, user_id INTEGER, created_at TEXT, updated_at TEXT);
-    CREATE TABLE comments (id INTEGER PRIMARY KEY, user_id INTEGER, photo_id INTEGER, body ${T}, created_at TEXT, updated_at TEXT);
-    CREATE TABLE tags (id INTEGER PRIMARY KEY, photo_id INTEGER, name ${T}, created_at TEXT, updated_at TEXT);
+    CREATE TABLE comments (id INTEGER PRIMARY KEY, user_id INTEGER, photo_id INTEGER, body ${X}, created_at TEXT, updated_at TEXT);
+    CREATE TABLE tags (id INTEGER PRIMARY KEY, photo_id INTEGER, name ${X}, created_at TEXT, updated_at TEXT);
     CREATE TABLE follows (id INTEGER PRIMARY KEY, following_id INTEGER, follower_id INTEGER, created_at TEXT, updated_at TEXT);`);
-  const user = (id, username, city) => d.run("INSERT INTO users (id, name, username, email, city, country, role, is_active) VALUES (?,?,?,?,?,'Deutschland','user',1)", [id, "Test " + username, username, username + "@example.org", city]);
+  const user = (id, username, city, x={}) => d.run("INSERT INTO users (id, name, username, email, city, centimeters, country, role, is_active) VALUES (?,?,?,?,?,?,'Deutschland','user',1)", [id, x.name || "Test " + username, username, username + "@example.org", city, x.cm ?? null]);
   let pid = 1000;
-  const photo = (uid, id) => { id = id || ++pid; d.run("INSERT INTO photos (id, user_id, description, url) VALUES (?,?,'Testfoto','test.webp')", [id, uid]); return id; };
+  const photo = (uid, id, text) => { id = id || ++pid; d.run("INSERT INTO photos (id, user_id, description, url) VALUES (?,?,?,'test.webp')", [id, uid, text || "Testfoto"]); return id; };
   const like = (photoId, uid) => d.run("INSERT INTO likes (photo_id, user_id) VALUES (?,?)", [photoId, uid]);
+  const comment = (photoId, uid) => d.run("INSERT INTO comments (photo_id, user_id, body) VALUES (?,?,'Test')", [photoId, uid]);
+  if (T.daten) { T.daten({user, photo, like, comment}, p, v); return d; }
   user(1, "test_eins", "Testdorf"); user(p.ownerId, p.owner, "Testdorf"); user(p.foto, p.falschUser, "Testdorf");
   user(p.u3Id, p.u3, "Testhausen"); user(p.u4Id, p.u4, "Testhausen");
   const V = v ? {stadt:[1,1,0,4], u3:[1,3], geg:6, u4:[0,1,3,1]} : {stadt:[3,1,0], u3:[3,0,2], geg:2, u4:[2,0,2,0,0]};
@@ -3735,21 +3907,26 @@ function ihPruefeAbfrage(T, p, sql){
   if (!s) return {ok:false, msg:"Füge zuerst deine Abfrage aus InstaHub ein."};
   if (!/^\(?\s*select\b/i.test(s)) return {ok:false, msg:"Eine Abfrage beginnt mit SELECT."};
   const fehlt = T.tabellen.filter(t => !new RegExp("\\b" + t + "\\b", "i").test(s));
-  if (fehlt.length) return {ok:false, msg:`In deiner Abfrage kommt die Tabelle ${fehlt.join(" und ")} nicht vor. Löse den Auftrag mit einer einzigen Abfrage, die die Tabellen verknüpft.`};
+  if (fehlt.length) return {ok:false, msg:`In deiner Abfrage kommt die Tabelle ${fehlt.join(" und ")} nicht vor. Löse den Auftrag mit einer einzigen Abfrage${T.tabellen.length > 1 ? ", die die Tabellen verknüpft" : ""}.`};
   for (const v of [0, 1]) {
-    const d = ihTestDb(p, v), exp = run(T.sol(p)[0], d), got = run(s, d); d.close();
+    const d = ihTestDb(T, p, v), exp = run(T.sol(p)[0], d), got = run(s, d); d.close();
     if (got.error) return {ok:false, msg:"Die Testdatenbank meldet: " + got.error};
     let ok;
     if (T.art === "text") {
       const soll = norm(exp.rows[0][0]);
       ok = got.rows.length === 1 && got.rows[0].some(x => norm(x) === soll || norm(x) === "test " + soll);
+    } else if (T.art === "erste") {
+      const soll = norm(exp.rows[0][0]);
+      ok = got.rows.length > 0 && got.rows[0].some(x => norm(x) === soll || norm(x) === "test " + soll);
     } else {
       const n = exp.rows.length;
       ok = got.rows.length === n || (got.rows.length === 1 && got.cols.length === 1 && got.rows[0][0] === n);
     }
-    if (!ok) return {ok:false, msg:T.art === "text"
+    if (!ok) return {ok:false, msg:(T.art === "erste"
+      ? "In einer Testdatenbank mit anderen Daten steht bei dir nicht das Richtige in der obersten Zeile. Prüfe Verknüpfung, Gruppen und Sortierung (die größte Zahl zuerst)."
+      : T.art === "text"
       ? "In einer Testdatenbank mit anderen Daten findet deine Abfrage nicht das richtige Mitglied. Prüfe die Verknüpfung und die Bedingung."
-      : `In einer Testdatenbank mit anderen Daten liefert deine Abfrage ${got.rows.length} ${got.rows.length === 1 ? "Zeile" : "Zeilen"}, die Musterabfrage aber ${exp.rows.length}. Prüfe die Verknüpfungen und die Bedingungen.`};
+      : `In einer Testdatenbank mit anderen Daten liefert deine Abfrage ${got.rows.length} ${got.rows.length === 1 ? "Zeile" : "Zeilen"}, die Musterabfrage aber ${exp.rows.length}. Prüfe ${T.tabellen.length > 1 ? "die Verknüpfungen und " : ""}die Bedingungen.`) + (T.testHinweis ? " " + T.testHinweis : "")};
   }
   return {ok:true};
 }
@@ -3758,20 +3935,24 @@ function ihPruefeAbfrage(T, p, sql){
 const IH_STORE = "sqltraining-instahub";
 let ihHub = {};
 try { ihHub = JSON.parse(localStorage.getItem(IH_STORE)) || {}; } catch(e) { ihHub = {}; }
+if (!IH_SETS[ihHub.set]) ihHub.set = IH_STANDARD;
 const ihSave = () => { try { localStorage.setItem(IH_STORE, JSON.stringify(ihHub)); } catch(e){} };
 /* nimmt „rosarot87“, „rosarot87.instahub.org“ und die ganze Adresse an */
 function ihHost(text){
   const m = String(text).trim().toLowerCase().replace(/^https?:\/\//, "").match(/^([a-z0-9]+)(?:\.(instahub\.(?:org|app)))?(?:[\/?#].*)?$/);
   return m ? `${m[1]}.${m[2] || "instahub.org"}` : null;
 }
-const ihUrl = () => ihHost(ihHub.host) ? "https://" + ihHost(ihHub.host) : null;
+const ihUrl = () => ihHub.host && ihHost(ihHub.host) ? "https://" + ihHost(ihHub.host) : null;
 const ihLink = (cls="b primary") => el("a",{class:cls+" ih-link", href:ihUrl(), target:"_blank", rel:"noopener noreferrer"}, "In InstaHub öffnen ↗");
 const ihZahl = t => { const m = String(t).trim().replace(/(\d)[.\s](?=\d{3}\b)/g, "$1").match(/^\D*(\d+)\D*$/); return m ? Number(m[1]) : null; };
 
-let ihIdx = 0, ihEdit = false; const ihState = {}, ihForm = {};
+let ihIdx = IH_STUFEN[0].auf[0], ihEdit = false; const ihState = {}, ihForm = {};
+const ihStufe = () => IH_STUFEN.find(s => s.auf.includes(ihIdx));
+const ihStufeStand = s => `${s.auf.filter(i => isDone("instahub", i)).length}/${s.auf.length}`;
+function ihZuStufe(n){ ihIdx = IH_STUFEN[n-1].auf[0]; instahubRender(); showTab("instahub"); window.scrollTo(0,0); }
 function ihSchema(){
   return el("details",{class:"daten"}, el("summary",{},"Die InstaHub-Tabellen für diese Aufträge"),
-    el("div",{class:"schema", html:"users(<u>id</u>, username, name, city, …)<br>photos(<u>id</u>, ↑user_id, description, url, …)<br>likes(<u>id</u>, ↑photo_id, ↑user_id, …)"}),
+    el("div",{class:"schema", html:"users(<u>id</u>, username, name, city, centimeters, …)<br>photos(<u>id</u>, ↑user_id, description, url, …)<br>likes(<u>id</u>, ↑photo_id, ↑user_id, …)"}),
     el("ul",{class:"tight small"},
       el("li",{},"photos.user_id: das Mitglied, dem das Foto gehört"),
       el("li",{},"likes.photo_id: das Foto, das geliked wurde"),
@@ -3787,46 +3968,25 @@ function ihSetup(){
   const speichern = () => {
     const h = ihHost(inp.value);
     if (!h) { fb1.className = "fb bad show"; fb1.textContent = "Das ist kein gültiger Hubname. Er besteht nur aus Buchstaben und Ziffern, zum Beispiel rosarot87."; return; }
-    if (h !== ihHub.host) ihHub = {host:h};
-    delete ihForm.host; ihSave(); instahubRender();
+    ihHub.host = h; delete ihForm.host; ihEdit = false; ihSave(); instahubRender();
   };
   inp.addEventListener("keydown", e => { if (e.key === "Enter") speichern(); });
-  card.append(el("h3",{},"Schritt 1: Name deines Hubs"), el("div",{class:"ih-zeile"}, inp, el("button",{class:"b primary", onclick:speichern},"Speichern")), fb1);
-  if (!ihUrl()) return card;
-  fb1.className = "fb info show"; fb1.textContent = "Gespeichert: " + ihHost(ihHub.host);
-
-  const fb2 = el("div",{class:"fb"});
-  const feld = (key, label) => { const f = el("input",{class:"jvor-in", type:"text", autocomplete:"off", spellcheck:"false"}); f.value = ihForm[key] || ""; f.addEventListener("input", () => { ihForm[key] = f.value; }); return el("label",{class:"ih-feld"}, el("span",{class:"small"}, label), f); };
-  const pruefen = () => {
-    const key = Object.keys(IH_SETS).find(k => norm(IH_SETS[k].name) === norm(ihForm.name || "")), fo = ihZahl(ihForm.fotos || ""), li = ihZahl(ihForm.likes || "");
-    const bad = t => { fb2.className = "fb bad show"; fb2.textContent = t; };
-    if (!(ihForm.name || "").trim() || fo === null || li === null) return bad("Trage alle drei Werte ein.");
-    if (!key) return bad("Diesen Namen kennt die Übung nicht. Vergleiche die Schreibweise. Steht er wirklich so in InstaHub, dann wurde das Mitglied geändert. Sag deiner Lehrkraft Bescheid.");
-    if (!fo || !li) return bad("Mindestens eine Tabelle ist noch leer. Bitte deine Lehrkraft, die Tabellen photos und likes in deinem Hub zu befüllen.");
-    const S = IH_SETS[key];
-    if (key !== ihHub.set) Object.keys(ihState).forEach(k => delete ihState[k]);
-    ihHub.set = key; ihHub.anders = fo !== S.photos || li !== S.likes; ihEdit = false; ihSave(); instahubRender();
-  };
-  card.append(el("h3",{},"Schritt 2: Hub-Check"),
-    el("p",{class:"small"},"Kopiere diese Abfrage, führe sie in InstaHub aus und trage die drei Werte ein. Daran erkennt die Übung, mit welchen Daten dein Hub arbeitet. Die Abfrage musst du noch nicht verstehen."),
-    el("pre",{class:"sql"}, IH_CHECK_SQL),
-    el("div",{class:"btns"},
-      el("button",{class:"b", onclick:async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(IH_CHECK_SQL); b.textContent = "Kopiert ✓"; } catch(x) { b.textContent = "Bitte von Hand markieren und kopieren"; } }},"Abfrage kopieren"),
-      ihLink()),
-    el("p",{class:"small muted"},"In InstaHub: mit deinem admin-Konto anmelden, oben auf das Datenbank-Symbol klicken und „SQL“ wählen."),
-    el("div",{class:"ih-zeile"}, feld("name","name"), feld("fotos","fotos"), feld("likes","likes")),
-    el("div",{class:"btns"}, el("button",{class:"b primary", onclick:pruefen},"Hub prüfen")), fb2,
-    el("p",{class:"small muted"},"Meldet InstaHub, dass eine Tabelle nicht existiert? Dann fehlen in deinem Hub noch Tabellen. Deine Lehrkraft kann sie anlegen und befüllen."));
+  card.append(el("div",{class:"ih-zeile"}, inp, el("button",{class:"b primary", onclick:speichern},"Speichern")), fb1);
+  card.append(el("p",{class:"small muted"},"In InstaHub: mit deinem admin-Konto anmelden, oben auf das Datenbank-Symbol klicken und „SQL“ wählen. Meldet InstaHub, dass eine Tabelle nicht existiert, sag deiner Lehrkraft Bescheid. Sie kann die Tabellen anlegen und befüllen."));
+  const wahl = el("select",{class:"jvor-in", "aria-label":"Datensatz", onchange:e => { ihHub.set = e.target.value; Object.keys(ihState).forEach(k => delete ihState[k]); ihSave(); }},
+    Object.entries(IH_SETS).map(([k,S]) => el("option",{value:k, ...(k===ihHub.set?{selected:""}:{})}, `${S.label} (id 1: ${S.name})`)));
+  card.append(el("details",{class:"small"}, el("summary",{},"Anderer Datensatz?"),
+    el("p",{},"Normalerweise musst du hier nichts ändern. Nur wenn es ein Mitglied aus einem Auftrag in deinem Hub nicht gibt: Schau nach, wie das Mitglied mit der id 1 heißt, und wähle den passenden Datensatz."), wahl));
   return card;
 }
 function ihAuftrag(){
   const T = IH_AUFTRAEGE[ihIdx], p = {...IH_SETS[ihHub.set], key:ihHub.set}, st = ihState[ihIdx] ||= {tipps:0, wert:"", sql:""};
   const card = el("div",{class:"card"});
-  const geh = i => { ihIdx = i; instahubRender(); };
-  const fertig = () => { if (st.sqlOk && (st.wertOk || ihHub.anders)) { if (!isDone("instahub", ihIdx)) markDone("instahub", ihIdx); return true; } return false; };
-  card.append(pills("instahub", IH_AUFTRAEGE, ihIdx, geh), el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Auftrag ${ihIdx+1}: `), T.task(p)));
-  if (T.spaeter) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"}, T.spaeter));
+  const S = ihStufe(), pos = S.auf.indexOf(ihIdx), folge = IH_STUFEN.flatMap(s => s.auf), geh = i => { ihIdx = i; instahubRender(); };
+  /* Weicht nur der Wert ab, zählt die geprüfte Abfrage: Die Daten im Hub können verändert sein. */
+  const fertig = () => { if (st.sqlOk && (st.wertOk || st.wertMsg)) { if (!isDone("instahub", ihIdx)) markDone("instahub", ihIdx); return true; } return false; };
+  card.append(el("div",{class:"pills"}, S.auf.map((i,k) => el("button",{class:"pill"+(i===ihIdx?" current":"")+(isDone("instahub",i)?" done":""), title:IH_AUFTRAEGE[i].topic, onclick:()=>geh(i)}, String(k+1)))), el("div",{class:"topic"}, T.topic),
+    el("div",{class:"task"}, el("b",{},`Auftrag ${pos+1}: `), T.task(p)));
 
   /* 1 Abfragen */
   const tipps = T.tipps(p), tippBox = el("div",{class:"hint"+(st.tipps?" show":"")}, el("ol",{class:"ih-tipps"}, tipps.slice(0, st.tipps).map(t => el("li",{}, t))));
@@ -3838,16 +3998,15 @@ function ihAuftrag(){
   const inp = el("input",{class:"jvor-in", type:"text", autocapitalize:"none", autocomplete:"off", spellcheck:"false", placeholder:T.eingabe, "aria-label":T.eingabe}); inp.value = st.wert;
   inp.addEventListener("input", () => { st.wert = inp.value; });
   const pruefWert = () => {
-    st.wertOk = false; const soll = T.wert(p);
-    if (!st.wert.trim()) st.wertMsg = "Trage zuerst dein Ergebnis ein.";
+    st.wertOk = false; st.wertLeer = false; const soll = T.wert(p);
+    if (!st.wert.trim()) { st.wertMsg = ""; st.wertLeer = true; }
     else {
-      const gleich = T.art === "text" ? x => norm(x) === norm(st.wert.trim().replace(/^@/, "")) : x => x === ihZahl(st.wert);
+      const gleich = T.art !== "zeilen" ? x => norm(x) === norm(st.wert.trim().replace(/^@/, "")) : x => x === ihZahl(st.wert);
       if (soll.some(gleich)) { st.wertOk = true; st.wertMsg = ""; }
       else {
         const f = T.falsch(p).find(([w]) => w.some(gleich));
-        st.wertMsg = f ? f[1] : T.art === "text" ? "Das stimmt noch nicht. Prüfe die Verknüpfung und die Bedingung, oder hol dir einen Tipp."
-          : ihZahl(st.wert) === null ? "Hier wird eine Zahl erwartet." : "Diese Zahl stimmt noch nicht. Prüfe die Verknüpfungen und die Bedingungen, oder hol dir einen Tipp.";
-        if (ihHub.anders) st.wertMsg += " Beachte: Die Daten in deinem Hub wurden verändert, deshalb kann auch ein richtiges Ergebnis abweichen. Entscheidend ist dann Schritt 3.";
+        st.wertMsg = f ? f[1] : T.art !== "zeilen" ? "Das stimmt noch nicht. Prüfe deine Abfrage Schritt für Schritt, oder hol dir einen Tipp."
+          : ihZahl(st.wert) === null ? "Hier wird eine Zahl erwartet." : "Diese Zahl stimmt noch nicht. Prüfe deine Abfrage Schritt für Schritt, oder hol dir einen Tipp.";
       }
     }
     fertig(); instahubRender();
@@ -3855,7 +4014,9 @@ function ihAuftrag(){
   inp.addEventListener("keydown", e => { if (e.key === "Enter") pruefWert(); });
   const fbW = el("div",{class:"fb"});
   if (st.wertOk) { fbW.className = "fb ok show"; fbW.append(el("b",{},"Der Wert stimmt. "), st.sqlOk ? "" : "Zeig jetzt in Schritt 3, dass auch deine Abfrage allgemein richtig ist."); }
+  else if (st.wertMsg && st.sqlOk) { fbW.className = "fb info show"; fbW.textContent = `Dein Wert weicht vom erwarteten Wert (${T.wert(p)[0]}) ab, aber deine Abfrage ist richtig. Vielleicht hast du dich vertippt oder nach dem Eintragen die Abfrage verbessert. Es kann auch sein, dass Daten in deinem Hub verändert wurden.`; }
   else if (st.wertMsg) { fbW.className = "fb bad show"; fbW.textContent = st.wertMsg; }
+  else if (st.wertLeer) { fbW.className = "fb bad show"; fbW.textContent = "Trage zuerst dein Ergebnis ein."; }
   card.append(el("h3",{},"Schritt 2: Ergebnis eintragen"),
     T.art === "zeilen" ? el("div",{class:"small muted", style:"margin-bottom:6px"},"InstaHub zeigt die Zahl nach dem Ausführen an: „Anfrage ausgeführt. … Ergebnisse gefunden.“") : "",
     el("div",{class:"ih-zeile"}, inp, el("button",{class:"b primary", onclick:pruefWert},"Prüfen")), fbW);
@@ -3877,20 +4038,21 @@ function ihAuftrag(){
     card.append(el("h3",{},"Musterabfrage"), el("div",{class: sol.length > 1 ? "cols" : ""}, sol.map((s,i) => el("div",{}, sol.length > 1 ? el("div",{class:"zone-label"}, i ? "mit FROM … WHERE" : "mit JOIN … ON") : null, el("pre",{class:"sql"}, s)))));
   }
   if (geschafft) { const f = el("div",{}); okFb(f, "Auftrag erledigt!", T.why, T.merke); card.append(f); }
-  card.append(el("div",{class:"btns"}, ...navBtns(ihIdx, IH_AUFTRAEGE.length, geh)));
+  card.append(el("div",{class:"btns"}, ...navBtns(folge.indexOf(ihIdx), folge.length, k => geh(folge[k]))));
   return card;
 }
 function instahubRender(){
   const root = $("#tab-instahub"); root.innerHTML = "";
-  const bereit = ihUrl() && IH_SETS[ihHub.set];
+  const bereit = ihUrl(), S = ihStufe();
   root.append(el("div",{class:"card area-head", style:"--ac:#b4500f;--bg:#fdf1e8"},
-    el("h2",{},"InstaHub-Aufträge: Joins"),
-    el("div",{class:"zus-line"}, el("b",{},"Zusammenhang: "), "Hier wendest du ", el("button",{class:"chip", style:`--ac:${AREA.sql.c};--bg:${AREA.sql.bg}`, onclick:()=>{ go("sql/2"); window.scrollTo(0,0); }}, "2 SQL-Abfragen · Stufe 2"), " auf eine große Datenbank an."),
+    el("h2",{},"InstaHub-Aufträge"),
+    el("div",{class:"zus-line"}, el("b",{},"Zusammenhang: "), "Hier wendest du ", el("button",{class:"chip", style:`--ac:${AREA.sql.c};--bg:${AREA.sql.bg}`, onclick:()=>{ go("sql/" + S.n); window.scrollTo(0,0); }}, `2 SQL-Abfragen · Stufe ${S.n}`), " auf eine große Datenbank an."),
     el("p",{class:"small", style:"margin:8px 0"},"So geht es: Auftrag lesen, Abfrage in deinem eigenen Hub schreiben, Ergebnis hier eintragen und prüfen."),
-    bereit ? el("div",{class:"stufe-info"}, el("b",{},"Dein Hub: "), ihHost(ihHub.host), " ", el("button",{class:"b small", onclick:()=>{ ihEdit = !ihEdit; instahubRender(); }}, ihEdit ? "Zurück zu den Aufträgen" : "Hub ändern oder neu prüfen")) : null,
-    bereit && ihHub.anders ? el("div",{class:"lk-hinweis"}, el("b",{},"Hinweis: "), "In deinem Hub wurden Fotos oder Likes verändert. Deine Ergebnisse können deshalb von den Lösungswerten abweichen. Dann zählt Schritt 3. Deine Lehrkraft kann die Tabellen neu befüllen.") : null,
+    el("div",{class:"subnav", style:"margin:10px 0"}, IH_STUFEN.map(s => el("button",{class:"b"+(s===S?" primary":""), onclick:()=>{ ihIdx = s.auf[0]; instahubRender(); }}, `Stufe ${s.n}: ${s.t} `, el("span",{class:"count"}, ihStufeStand(s))))),
+    el("div",{class:"small", style:"margin:0 0 8px"}, S.k),
+    bereit ? el("div",{class:"stufe-info"}, el("b",{},"Dein Hub: "), ihHost(ihHub.host), " ", el("button",{class:"b small", onclick:()=>{ ihEdit = !ihEdit; instahubRender(); }}, ihEdit ? "Zurück zu den Aufträgen" : "Hub ändern")) : null,
     el("div",{class:"small muted"}, el("b",{},"Tipp für große Tabellen: "), "Schreibe die Verknüpfungsbedingung immer zuerst und nenne hinter SELECT nur die Spalten, die du brauchst. Ohne Verknüpfung entstehen schnell viele tausend Zeilen, und die Seite reagiert nicht mehr."),
-    merkeKasten(MERKEKASTEN.sql[2]), ihSchema()));
+    merkeKasten(MERKEKASTEN.sql[S.n]), ihSchema()));
   root.append(bereit && !ihEdit ? ihAuftrag() : ihSetup());
 }
 
