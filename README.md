@@ -17,7 +17,7 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 - **Schritt für Schritt:** Bilder zum Durchklicken zeigen, wie die Datenbank eine Abfrage abarbeitet (Joins, Gruppieren, Unterabfragen) und wie man eine Tabelle zerlegt. Du findest sie im blauen Kasten in den Bereichen 2 und 3.
 - **3 Datenbank entwerfen:** ER-Modell, Normalisierung und vom Entwurf zu CREATE TABLE.
 - **4 SQL in Java:** DatabaseConnector und QueryResult.
-- **InstaHub:** Aufträge in vier Stufen, von einer Tabelle bis zu HAVING und Unterabfragen. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis auf der Seite ein. Dafür brauchst du Internet und deinen Hub.
+- **InstaHub:** Du setzt SQL in einem sozialen Netzwerk ein: Tabellen verknüpfen, Ranglisten erstellen, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis auf der Seite ein. Dafür brauchst du Internet und deinen Hub.
 - **Freies SQL:** Probiere eigene Abfragen aus. Du arbeitest mit einer eigenen Kopie der Datenbank und kannst nichts kaputt machen. Mit „Buchhandlung neu laden“ startest du neu.
 
 Dein Fortschritt wird nur in deinem Browser gespeichert. Auf einem anderen Gerät beginnst du von vorne.
