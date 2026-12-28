@@ -610,9 +610,46 @@ const SCHEMA = [
   {t:"Bestellposten", a:[{n:"BestellNr",pk:1,fk:1},{n:"ISBN",pk:1,fk:1},{n:"Anzahl"}]}
 ];
 
+/* ---------- Veränderte Testdaten ----------
+   Jede eigene Abfrage wird zusätzlich mit diesen Daten geprüft (pruefe in template.html).
+   Sie sollen auffallen lassen, was mit den Daten der Buchhandlung nur zufällig stimmt:
+   gleiche Vor- und Nachnamen, anderer Durchschnitts- und Höchstpreis, ein bestelltes Buch ohne
+   Genre, Preise genau auf der Grenze (15, 19 und der Durchschnitt 16,50), ein Verlag mit nie bestelltem Buch und einer ohne Bücher. Es gibt weiterhin nur eine Lina. */
+const PRUEF_SQL = `
+-- andere Preise
+UPDATE Buch SET Preis = 34 WHERE Titel = 'Momo';
+UPDATE Buch SET Preis = 19.5 WHERE Titel = 'Der Herr der Ringe';
+UPDATE Buch SET Preis = 11 WHERE Titel = 'Harry Potter und der Stein der Weisen';
+UPDATE Buch SET Preis = 15 WHERE Titel = 'Die unendliche Geschichte';
+-- ein Verlag ohne Bücher, neue Bücher (eins davon bei Buchfink)
+INSERT INTO Verlag VALUES (5, 'Federkiel', 'Leipzig');
+INSERT INTO Buch VALUES
+  ('978-3-0000-0021-8', 'Emil und die Detektive', 'Erich Kästner', 17, 2022, 'Kinderbuch', 4),
+  ('978-3-0000-0022-5', 'Der Vorleser', 'Bernhard Schlink', 19, 2024, 'Roman', 1),
+  ('978-3-0000-0023-2', 'Der Name der Rose', 'Umberto Eco', 14.5, 2022, 'Krimi', 2),
+  ('978-3-0000-0026-3', 'Das Foucaultsche Pendel', 'Umberto Eco', 21, 2020, 'Krimi', 2),
+  ('978-3-0000-0024-9', 'Faust', 'Johann Wolfgang von Goethe', 6, 2016, NULL, 2),
+  ('978-3-0000-0025-6', 'Beowulf', NULL, 16.5, 2023, NULL, 1);
+-- gleiche Vor- und Nachnamen
+INSERT INTO Kunde VALUES
+  (7, 'Tom', 'Becker', 'Hagen'),
+  (8, 'Lea', 'Schulz', 'Bonn'),
+  (9, 'Mia', 'Wolf', 'Köln'),
+  (10, 'Tom', 'Kaya', NULL);
+-- neue Bestellungen, auch ein Buch ohne Genre
+INSERT INTO Bestellung VALUES
+  (109, '2026-12-03', 7), (110, '2026-12-05', 8), (111, '2026-12-10', 6), (112, '2027-01-08', 8);
+INSERT INTO Bestellposten VALUES
+  (109, '978-3-0000-0004-1', 1), (109, '978-3-0000-0010-2', 1),
+  (110, '978-3-0000-0003-4', 2), (111, '978-3-0000-0001-0', 1),
+  (112, '978-3-0000-0010-2', 2);
+`;
+const OHNE_NULL = "Die Zeile ohne Angabe (NULL) hast du weggelassen. Das ist hier auch richtig.";
+
 /* ---------- Aufgaben: Abfragen bauen ----------
    tiles: Bausteine der Musterlösung (werden gemischt), extra: Ablenker.
-   Geprüft wird über das ERGEBNIS: andere korrekte Formulierungen zählen auch. */
+   Geprüft wird über das ERGEBNIS: andere korrekte Formulierungen zählen auch.
+   alt: [{sol, h}] weitere richtige Lesart der Frage, h = Hinweis dazu. */
 const BAU = [
  {topic:"SELECT · WHERE",
   task:"Gib Titel und Preis aller Bücher aus, die weniger als 14 € kosten.",
@@ -631,6 +668,7 @@ const BAU = [
   tiles:["SELECT","DISTINCT","Wohnort","FROM","Kunde"],
   extra:["UNIQUE","COUNT(Wohnort)","Verlag"],
   sol:"SELECT DISTINCT Wohnort FROM Kunde",
+  alt:[{sol:"SELECT DISTINCT Wohnort FROM Kunde WHERE Wohnort IS NOT NULL", h:OHNE_NULL}],
   hint:"Doppelte Zeilen entfernt man mit DISTINCT direkt hinter SELECT. Schau dir an, wie der fehlende Wohnort (NULL) im Ergebnis erscheint."},
  {topic:"Join (2 Tabellen)",
   task:"Gib zu jedem Buch den Titel und den Namen seines Verlags aus.",
@@ -655,6 +693,7 @@ const BAU = [
   tiles:["SELECT","Genre, COUNT(*)","FROM","Buch","GROUP BY","Genre"],
   extra:["HAVING","Titel","WHERE"],
   sol:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre",
+  alt:[{sol:"SELECT Genre, COUNT(*) FROM Buch WHERE Genre IS NOT NULL GROUP BY Genre", h:OHNE_NULL}],
   hint:"„Für jedes …“ deutet auf GROUP BY hin. Gruppiert wird nach der Spalte, die im SELECT neben der Aggregatfunktion steht."},
  {topic:"GROUP BY · HAVING · Join",
   task:"Gib Vor- und Nachnamen der Kunden aus, die mindestens zwei Bestellungen aufgegeben haben, jeweils mit der Anzahl ihrer Bestellungen.",
@@ -708,11 +747,13 @@ const FEHLER = [
  {topic:"GROUP BY", task:"Gesucht: jedes Genre mit der Anzahl seiner Bücher.",
   chunks:[["SELECT Genre,"],["Titel,",1],["COUNT(*)"],["FROM Buch"],["GROUP BY Genre"]],
   why:"Nach GROUP BY dürfen im SELECT nur Gruppierungsspalten und Aggregatfunktionen stehen. Eine Gruppe enthält mehrere Titel – welcher sollte angezeigt werden? Achtung: SQLite führt die Abfrage trotzdem aus und zeigt irgendeinen Titel. In Standard-SQL und im Abitur ist das ein Fehler.",
-  sol:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre"},
+  sol:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre",
+  alt:[{sol:"SELECT Genre, COUNT(*) FROM Buch WHERE Genre IS NOT NULL GROUP BY Genre", h:OHNE_NULL}]},
  {topic:"WHERE vs. HAVING", task:"Gesucht: alle Wohnorte mit mehr als einem Kunden und die jeweilige Anzahl.",
   chunks:[["SELECT Wohnort, COUNT(*)"],["FROM Kunde"],["WHERE COUNT(*) > 1",1],["GROUP BY Wohnort"]],
   why:"WHERE filtert einzelne Zeilen vor der Gruppierung, dort sind Aggregatfunktionen nicht erlaubt. Bedingungen an Gruppen gehören in HAVING nach GROUP BY.",
-  sol:"SELECT Wohnort, COUNT(*) FROM Kunde GROUP BY Wohnort HAVING COUNT(*) > 1"},
+  sol:"SELECT Wohnort, COUNT(*) FROM Kunde GROUP BY Wohnort HAVING COUNT(*) > 1",
+  alt:[{sol:"SELECT Wohnort, COUNT(*) FROM Kunde WHERE Wohnort IS NOT NULL GROUP BY Wohnort HAVING COUNT(*) > 1", h:OHNE_NULL}]},
  {topic:"Join", task:"Gesucht: jeder Buchtitel mit dem Namen seines Verlags.",
   chunks:[["SELECT Titel, Name"],["FROM Buch, Verlag",1]],
   why:"Die Verknüpfungsbedingung fehlt. Ohne WHERE Buch.VerlagID = Verlag.VerlagID entsteht das kartesische Produkt: jedes Buch wird mit jedem Verlag kombiniert (12 · 4 = 48 Zeilen).",
@@ -988,6 +1029,7 @@ FEHLER.push(
   chunks:[["SELECT Genre, COUNT(*)"],["FROM Buch"],["GROUP BY"],["Titel",1]],
   why:"Gruppiert werden muss nach dem Attribut, für das man je eine Zeile möchte, hier Genre. Gruppiert man nach Titel, bildet jedes Buch eine eigene Gruppe und COUNT(*) ist überall 1.",
   sol:"SELECT Genre, COUNT(*) FROM Buch GROUP BY Genre",
+  alt:[{sol:"SELECT Genre, COUNT(*) FROM Buch WHERE Genre IS NOT NULL GROUP BY Genre", h:OHNE_NULL}],
   merke:"Das Attribut hinter GROUP BY bestimmt, wofür es je eine Ergebniszeile gibt („je Genre“ → GROUP BY Genre)."},
  {stufe:3, topic:"COUNT und NULL", task:"Gesucht: die Anzahl aller Bücher im Sortiment.",
   chunks:[["SELECT"],["COUNT(Genre)",1],["FROM Buch"]],
@@ -1078,6 +1120,7 @@ BAU.push(
   tiles:["SELECT","Wohnort","FROM","Kunde","UNION","SELECT","Ort","FROM","Verlag"],
   extra:["AND","DISTINCT","JOIN"],
   sol:"SELECT Wohnort FROM Kunde UNION SELECT Ort FROM Verlag",
+  alt:[{sol:"SELECT Wohnort FROM Kunde WHERE Wohnort IS NOT NULL UNION SELECT Ort FROM Verlag", h:OHNE_NULL}],
   hint:"Zwei Abfragen, deren Ergebnisse zu einer Liste zusammengeführt werden.",
   merke:"UNION hängt die Ergebnisse zweier Abfragen untereinander und entfernt doppelte Zeilen. Beide Abfragen müssen gleich viele Spalten liefern."},
  {stufe:2, topic:"Alias · Tabelle in zwei Rollen",
@@ -1146,7 +1189,7 @@ const CM_NODES = [
   {id:"ent",  a:"er", x:300, y:80,  ueb:"entwurf/er-eab", t:"Entitätstyp",
    e:"Eine Art von Dingen der realen Welt, über die man Daten speichern will. Im Chen-Diagramm ein Rechteck.", b:"Buch, Kunde, Verlag"},
   {id:"bez",  a:"er", x:110, y:80,  ueb:"entwurf/er-eab", t:"Beziehungstyp",
-   e:"Verbindet Entitätstypen miteinander. Im Chen-Diagramm eine Raute, beschriftet mit einem Verb.", b:"Verlag – gibtAuf – Buch"},
+   e:"Verbindet Entitätstypen miteinander. Im Chen-Diagramm eine Raute, beschriftet mit einem Verb.", b:"Verlag – verlegt – Buch"},
   {id:"eatt", a:"er", x:300, y:160, ueb:"entwurf/er-eab", t:"Attribut (ER)",
    e:"Eine Eigenschaft eines Entitätstyps. Im Chen-Diagramm eine Ellipse; Schlüsselattribute werden unterstrichen.", b:"Titel, Preis, ISBN (unterstrichen)"},
   {id:"kard", a:"er", x:110, y:160, ueb:"entwurf/er-kard", t:"Kardinalität",
@@ -1299,7 +1342,7 @@ const CM_EDGES = [
    Aufgabentypen:
      mc     – eine Antwort wählen: frage, opts (HTML erlaubt), ok (Index), why, merke
      liste  – mehrere Zeilen je einer Kategorie zuordnen: frage, options, rows[{t, ok, why}], merke
-     create – CREATE TABLE schreiben, geprüft über das entstandene Schema
+     create – CREATE TABLE schreiben, geprüft über das entstandene Schema (typ: ganz | text)
      insert – INSERT schreiben, geprüft über das eingefügte Tupel (eigene DB-Kopie)
    Kontext: er:true (ER-Diagramm der Buchhandlung), sqlNF / sqlDB (Tabelle zeigen), html (Text)
    ===================================================================== */
@@ -1402,14 +1445,14 @@ const ENTWURF = [
   {type:"mc", sqlNF:"SELECT * FROM Bestellzettel", frage:"In welcher Normalform ist die Relation Bestellzettel?",
    opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:0,
    why:"Das Attribut Buecher enthält eine Liste mehrerer Bücher mit Anzahl und Preis. Die Werte sind nicht atomar.",
-   merke:"1. NF: Jeder Attributwert ist atomar, also nicht weiter zerlegbar (keine Listen, keine zusammengesetzten Werte)."},
+   merke:"1. NF: Jeder Attributwert ist atomar. In jeder Zelle steht nur ein Wert, keine Liste."},
   {type:"mc", html:"Bestelluebersicht(<u>BestellNr</u>, Datum, KundenNr, Kunde, Wohnort, <u>ISBN</u>, Titel, Autor, Preis, Verlag, Verlagsort, Anzahl)",
-   frage:"In welcher Normalform ist diese Relation? Alle Werte sind atomar.",
+   frage:"In welcher Normalform ist diese Relation? Nimm an, dass alle Werte atomar sind: Jedes Buch hat nur einen Autor, und den Namen eines Kunden braucht man nie getrennt nach Vor- und Nachname.",
    opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:1,
    why:"Der Schlüssel ist zusammengesetzt. Titel hängt aber nur von ISBN ab, Datum nur von BestellNr. Das sind Abhängigkeiten von einem Teil des Schlüssels.",
    merke:"2. NF: 1. NF und jedes Nicht-Schlüsselattribut hängt vom ganzen Schlüssel ab, nicht nur von einem Teil."},
   {type:"mc", html:"Buch(<u>ISBN</u>, Titel, Preis, VerlagID, Verlagsname, Verlagsort)",
-   frage:"In welcher Normalform ist diese Relation?",
+   frage:"In welcher Normalform ist diese Relation? Alle Werte sind atomar.",
    opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:2,
    why:"Der Schlüssel besteht nur aus ISBN, also ist die 2. NF erfüllt. Verlagsname und Verlagsort hängen aber von VerlagID ab, nicht direkt von ISBN (transitive Abhängigkeit).",
    merke:"3. NF: 2. NF und kein Nicht-Schlüsselattribut hängt von einem anderen Nicht-Schlüsselattribut ab."},
@@ -1421,8 +1464,8 @@ const ENTWURF = [
   {type:"mc", sqlDB:"SELECT * FROM Bestellposten", html:"Bestellposten(<u>↑BestellNr</u>, <u>↑ISBN</u>, Anzahl)",
    frage:"In welcher Normalform ist die Relation Bestellposten unserer Buchhandlung?",
    opts:["Nicht in der 1. NF","1. NF, aber nicht 2. NF","2. NF, aber nicht 3. NF","3. NF"], ok:3,
-   why:"Anzahl hängt vom ganzen Schlüssel ab: Erst Bestellung und Buch zusammen bestimmen, wie viele Exemplare bestellt wurden. Weitere Nicht-Schlüsselattribute gibt es nicht.",
-   merke:"Unsere Buchhandlung ist in der 3. NF. Genau deshalb braucht man Joins, um die Daten wieder zusammenzusetzen."}
+   why:"Anzahl hängt vom ganzen Schlüssel ab: Erst Bestellung und Buch zusammen bestimmen, wie viele Exemplare bestellt wurden. Weitere Nicht-Schlüsselattribute gibt es nicht. Für die ganze Buchhandlung gilt das nicht: Bei „Ein gutes Omen“ steht in Buch der Autor „Terry Pratchett, Neil Gaiman“. Das sind zwei Werte in einer Zelle, also ist dort schon die 1. NF verletzt. Deshalb findet WHERE Autor = 'Neil Gaiman' nichts. Version 2 der Buchhandlung löst das mit den Relationen Autor und verfasst.",
+   merke:"Die Normalform gilt immer für eine einzelne Relation. Eine Datenbank ist erst dann in der 3. NF, wenn alle ihre Relationen es sind."}
  ]},
  {key:"nf-zerlegen", gruppe:"nf", label:"Zerlegen", items:[
   {type:"mc", sqlNF:"SELECT * FROM Bestellzettel WHERE BestellNr = 101",
@@ -1445,21 +1488,21 @@ const ENTWURF = [
          "Datum in eine eigene Relation auslagern",
          "Titel und Autor in eine eigene Relation auslagern"], ok:0,
    why:"Kunde und Wohnort hängen von KundenNr ab, Verlagsort hängt vom Verlag ab. Diese transitiven Abhängigkeiten werden ausgelagert.",
-   merke:"Zur 3. NF: Attribute, die von einem Nicht-Schlüsselattribut abhängen, mit diesem in eine eigene Relation auslagern. Das Ergebnis ist unser Schema der Buchhandlung."}
+   merke:"Zur 3. NF: Attribute, die von einem Nicht-Schlüsselattribut abhängen, mit diesem in eine eigene Relation auslagern. Das Ergebnis ähnelt unserer Buchhandlung. Dort hat Verlag aber den eigenen Schlüssel VerlagID, und Buch hat zusätzlich Jahr und Genre."}
  ]},
  {key:"create", gruppe:"ddl", label:"CREATE TABLE und INSERT", lk:true,
   lkText:"Ein Relationenschema als Datenbank implementieren (CREATE TABLE) gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren.", items:[
   {type:"create",
    frage:"Lege die Relation Autor(<u>AutorID</u>, Vorname, Nachname, Geburtsjahr) aus Version 2 mit CREATE TABLE an. AutorID und Geburtsjahr sind ganze Zahlen.",
    start:"CREATE TABLE Autor (\n  \n);",
-   tables:{Autor:{cols:["AutorID","Vorname","Nachname","Geburtsjahr"], pk:["AutorID"], fk:{}}},
+   tables:{Autor:{cols:["AutorID","Vorname","Nachname","Geburtsjahr"], pk:["AutorID"], fk:{}, typ:{AutorID:"ganz", Vorname:"text", Nachname:"text", Geburtsjahr:"ganz"}}},
    sol:"CREATE TABLE Autor (\n  AutorID INTEGER PRIMARY KEY,\n  Vorname TEXT,\n  Nachname TEXT,\n  Geburtsjahr INTEGER\n);",
    merke:"Aus jedem Entitätstyp wird eine Tabelle. Das Schlüsselattribut wird PRIMARY KEY."},
   {type:"create",
    frage:"Lege die Relation verfasst(<u>↑ISBN</u>, <u>↑AutorID</u>) an. Beide Attribute bilden zusammen den Primärschlüssel und verweisen auf Buch bzw. Autor. Die Tabellen Buch und Autor gibt es schon.",
    start:"CREATE TABLE verfasst (\n  \n);",
    pre:"CREATE TABLE Autor (AutorID INTEGER PRIMARY KEY, Vorname TEXT, Nachname TEXT, Geburtsjahr INTEGER);",
-   tables:{verfasst:{cols:["ISBN","AutorID"], pk:["ISBN","AutorID"], fk:{ISBN:"Buch", AutorID:"Autor"}}},
+   tables:{verfasst:{cols:["ISBN","AutorID"], pk:["ISBN","AutorID"], fk:{ISBN:"Buch", AutorID:"Autor"}, typ:{ISBN:"text", AutorID:"ganz"}}},
    sol:"CREATE TABLE verfasst (\n  ISBN TEXT REFERENCES Buch(ISBN),\n  AutorID INTEGER REFERENCES Autor(AutorID),\n  PRIMARY KEY (ISBN, AutorID)\n);",
    merke:"Ein zusammengesetzter Primärschlüssel steht am Ende: PRIMARY KEY (A, B). Fremdschlüssel: REFERENCES Tabelle(Attribut) oder FOREIGN KEY (A) REFERENCES Tabelle(A)."},
   {type:"insert",
@@ -1852,6 +1895,9 @@ function fsPruefeSchema(R, F, ziel){
   }));
   if (M.length) return {M, N};
   R.forEach((r,i) => R.slice(i+1).forEach(s => { if (pk(r).slice().sort().join() === pk(s).slice().sort().join()) N.push(`${fsQ(nam(r))} und ${fsQ(nam(s))} haben denselben Primärschlüssel. Das ist richtig, du könntest sie aber zu einer Relation zusammenlegen.`); }));
+  /* 1:1 in einer Relation: Ein zweiter Schlüsselkandidat ist kein Nichtschlüsselattribut */
+  if (ziel === 3) R.forEach(r => { const k = fsSchluessel(at(r), F.fds).find(k => k.slice().sort().join() !== pk(r).slice().sort().join()), rest = k && at(r).filter(a => !k.includes(a) && !pk(r).includes(a) && F.fds.some(([x,y]) => x.slice().sort().join() === k.slice().sort().join() && y.includes(a)));
+    if (k && rest.length) N.push(`Zu ${fsQ(nam(r))}: ${fsUnd(rest.map(fsQ))} ${rest.length > 1 ? "hängen" : "hängt"} von ${fsQ(k.join(", "))} ab. Das verletzt die 3. NF nicht, denn ${fsQ(k.join(", "))} ist hier ebenfalls eindeutig und könnte selbst Primärschlüssel sein. So ein Attribut heißt Schlüsselkandidat.`); });
   return {M, N};
 }
 
@@ -2081,7 +2127,7 @@ ENTWURF.push(
 /* =====================================================================
    Bereich 4: SQL in Java (DatabaseConnector, QueryResult) + Sicherheit
    Typen:
-     ordnen  – Codezeilen in die richtige Reihenfolge bringen: lines (Lösung), extra (Ablenker)
+     ordnen  – Codezeilen in die richtige Reihenfolge bringen: lines (Lösung), alt (weitere richtige Reihenfolgen), extra (Ablenker)
      jvor    – Ausgabe vorhersagen: sql, expr (Java-Ausdruck), f (berechnet die Antwort aus qr)
      jfehler – Fehlerstelle im Java-Code anklicken: chunks [Text, 1 = Fehler]
      mc      – wie im Bereich Datenbank entwerfen
@@ -2100,6 +2146,14 @@ const JAVA = [
           '    System.out.println(qr.getData()[i][0]);',
           '}',
           'dbc.close();'],
+   /* close() direkt nach getCurrentQueryResult(): Das QueryResult enthält die Daten schon. */
+   alt:[['DatabaseConnector dbc = new DatabaseConnector("", 0, "buchhandlung.db", "", "");',
+          'dbc.executeStatement("SELECT Titel FROM Buch WHERE Genre = \'Fantasy\'");',
+          'QueryResult qr = dbc.getCurrentQueryResult();',
+          'dbc.close();',
+          'for (int i = 0; i < qr.getRowCount(); i++) {',
+          '    System.out.println(qr.getData()[i][0]);',
+          '}']],
    extra:['QueryResult qr = dbc.executeStatement("SELECT Titel FROM Buch");',
           'for (int i = 1; i <= qr.getRowCount(); i++) {',
           '    System.out.println(qr.getData()[0][i]);'],
@@ -2231,7 +2285,7 @@ const ERKUNDEN = [
    {t:"ORDER BY ändert nur die Reihenfolge, nicht, welche Zeilen im Ergebnis stehen.", ok:"stimmt", why:"Mit und ohne DESC stehen dieselben Bücher im Ergebnis, nur andersherum sortiert."}
   ],
   transfer:"Gib Titel und Jahr aller Bücher aus, die 2022 oder später erschienen sind, die neuesten zuerst.",
-  sol:"SELECT Titel, Jahr FROM Buch WHERE Jahr >= 2022 ORDER BY Jahr DESC", ord:1,
+  sol:"SELECT Titel, Jahr FROM Buch WHERE Jahr >= 2022 ORDER BY Jahr DESC",
   merke:"WHERE wählt Zeilen aus (Selektion), SELECT wählt Spalten aus (Projektion), ORDER BY legt nur die Reihenfolge fest."},
 
  {stufe:1, topic:"Fehlende Werte (NULL)",
@@ -2301,6 +2355,7 @@ const ERKUNDEN = [
   ],
   transfer:"Gib für jeden Wohnort die Anzahl der Kunden aus.",
   sol:"SELECT Wohnort, COUNT(*) FROM Kunde GROUP BY Wohnort",
+  alt:[{sol:"SELECT Wohnort, COUNT(*) FROM Kunde WHERE Wohnort IS NOT NULL GROUP BY Wohnort", h:OHNE_NULL}],
   merke:"GROUP BY bildet je Wert eine Gruppe, auch für NULL. Aggregatfunktionen rechnen dann je Gruppe. Im SELECT stehen nur Gruppierungsattribute und Aggregatfunktionen."},
 
  {stufe:4, topic:"WHERE oder HAVING?", bild:"having",
@@ -2412,9 +2467,9 @@ const MERKEKASTEN = {
       "1:1: Fremdschlüssel auf einer der beiden Seiten."]},
   nf:{t:"Normalisierung",
    p:["<b>Redundanz</b> (dieselbe Information mehrfach) führt zu <b>Anomalien</b>: Einfügen geht nicht ohne fremde Daten, Ändern muss an vielen Stellen passieren, Löschen nimmt fremde Daten mit.",
-      "<b>1. NF</b>: Jeder Attributwert ist atomar (keine Listen, keine zusammengesetzten Werte in einer Zelle).",
-      "<b>2. NF</b>: 1. NF, und jedes Nichtschlüsselattribut hängt vom <b>ganzen</b> Primärschlüssel ab. Das kann nur bei zusammengesetzten Schlüsseln verletzt sein.",
-      "<b>3. NF</b>: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (z. B. Verlagsort hängt vom Verlag ab, nicht vom Buch).",
+      "<b>1. NF</b>: Jeder Attributwert ist atomar. In einer Zelle steht nur ein Wert, keine Liste. Braucht man Teile eines Wertes einzeln, z. B. Vorname und Nachname, bekommt jeder Teil ein eigenes Attribut.",
+      "<b>2. NF</b>: 1. NF, und jedes Nichtschlüsselattribut hängt vom <b>ganzen</b> Schlüssel ab. Das kann nur bei zusammengesetzten Schlüsseln verletzt sein.",
+      "<b>3. NF</b>: 2. NF, und kein Nichtschlüsselattribut hängt von einem anderen Nichtschlüsselattribut ab (z. B. Verlagsort hängt vom Verlag ab, nicht direkt vom Buch). <span class='nur-lk'>Könnte in einer Relation auch ein anderes Attribut Primärschlüssel sein, heißt es <b>Schlüsselkandidat</b> und zählt nicht als Nichtschlüsselattribut.</span>",
       "Zerlegen: Die abhängigen Attribute kommen in eine eigene Relation. In der alten Relation bleibt ihr Schlüssel als Fremdschlüssel stehen."]},
   ddl:{t:"Tabellen anlegen und füllen",
    p:["<code>CREATE TABLE</code> legt eine Relation an: Attribute mit Datentyp, Primärschlüssel und Fremdschlüssel.",
@@ -2821,31 +2876,62 @@ const save = () => { try { localStorage.setItem(STORE, JSON.stringify(prog)); } 
 const isDone = (sec,i) => !!(prog[sec] && prog[sec][i]);
 const markDone = (sec,i) => { (prog[sec] ||= {})[i] = 1; save(); updateCounts(); };
 
-/* ---------- SQL ausführen ---------- */
-function run(sql, database=db){
+/* ---------- SQL ausführen ----------
+   run(sql) nutzt die gemeinsame Datenbank db. Sie ist schreibgeschützt (query_only).
+   Eingaben der Lernenden laufen immer auf einer frischen Kopie: runKopie oder pruefe. */
+function runAlle(sql, database){
+  const alle = [];
   try {
-    const r = database.exec(sql);
-    if (!r.length) return {cols:[], rows:[]};
-    const last = r[r.length-1];
-    return {cols:last.columns, rows:last.values};
-  } catch(e) { return {error: translateError(e.message)}; }
+    for (const stmt of database.iterateStatements(sql)) {
+      const cols = stmt.getColumnNames(), rows = [];
+      while (stmt.step()) rows.push(stmt.get());
+      if (cols.length) alle.push({cols, rows});   // auch bei 0 Zeilen, sonst fehlen die Spalten
+    }
+    return {alle};
+  } catch(e) { return {alle, error: translateError(e.message, sql)}; }
 }
-function translateError(m){
-  let x;
-  if ((x = m.match(/no such column: (.+)/))) return `Die Spalte „${x[1]}“ gibt es nicht. (Fehlen Anführungszeichen um einen Text, oder ist der Name falsch geschrieben?)`;
+function run(sql, database=db){
+  const r = runAlle(sql, database);
+  if (r.error) return {error: r.error};
+  return r.alle.length ? r.alle[r.alle.length-1] : {cols:[], rows:[]};
+}
+function runKopie(sql){ const d = freshDb(), r = run(sql, d); d.close(); return r; }
+/* SQL ohne Kommentare und ohne Inhalt der Zeichenketten: für Prüfungen am Text */
+const sqlKern = (sql, dq=true) => String(sql).replace(/'(?:[^']|'')*'|"[^"]*"|--[^\n]*|\/\*[\s\S]*?\*\//g, t => t[0] === "'" ? "''" : t[0] === '"' ? (dq ? '""' : t) : " ").trim();
+function translateError(m, sql=""){
+  let x; const kern = sqlKern(sql);
+  if (/[‘’‚‛“”„‟´`]/.test(kern)) return "In deiner Eingabe stehen typografische Anführungszeichen (‘ ’ oder „ “). SQL kennt nur das gerade Zeichen ' (auf der deutschen Tastatur: Umschalt und #).";
+  if ((x = m.match(/unrecognized token: "([\s\S]*)"$/))) return /^['"]/.test(x[1]) ? "Ein Anführungszeichen wurde nicht geschlossen. Jeder Text braucht am Anfang und am Ende ein '." : `Das Zeichen „${x[1]}“ versteht SQL an dieser Stelle nicht.`;
+  if (/syntax error|values for \d+ columns|values were supplied/.test(m) && (x = kern.match(/(?:[<>=]\s*|\bBETWEEN\s+|\bAND\s+)(\d+),(\d+)/i) || (/\bVALUES\b/i.test(kern) && kern.match(/(\d+),(\d+)/)))) return `Kommazahlen schreibt man in SQL mit Punkt: ${x[1]}.${x[2]} statt ${x[1]},${x[2]}.`;
+  if (/no such column/.test(m) && /^select\b/i.test(kern) && !/\bfrom\b/i.test(kern)) return "Es fehlt FROM mit dem Namen einer Tabelle.";
+  if ((x = m.match(/no such column: "?([^"]+?)"?(?: - should this.*)?$/))) return `Die Spalte „${x[1]}“ gibt es nicht. (Fehlen Anführungszeichen um einen Text, oder ist der Name falsch geschrieben?)`;
   if ((x = m.match(/no such table: (.+)/))) return `Die Tabelle „${x[1]}“ gibt es nicht.`;
+  if ((x = m.match(/no such function: (.+)/))) return `Die Funktion „${x[1]}“ gibt es nicht. Ist der Name richtig geschrieben?`;
+  if ((x = m.match(/wrong number of arguments to function (\w+)/))) return `In den Klammern von ${x[1]} steht nicht die richtige Zahl von Angaben. ${x[1]} braucht genau eine Spalte${/count/i.test(x[1]) ? " oder *" : ""}.`;
   if ((x = m.match(/ambiguous column name: (.+)/))) return `Der Spaltenname „${x[1]}“ ist mehrdeutig. Er kommt in mehreren Tabellen vor; schreibe Tabelle.Spalte.`;
   if ((x = m.match(/near "(.+?)": syntax error/))) return `Syntaxfehler in der Nähe von „${x[1]}“.`;
   if ((x = m.match(/table (.+) already exists/))) return `Die Tabelle „${x[1]}“ gibt es schon. Starte mit „Leere Datenbank“, um sie selbst anzulegen.`;
   if ((x = m.match(/UNIQUE constraint failed: (.+)/))) return `Primärschlüssel verletzt: Der Wert für ${x[1]} kommt schon vor. Ein Primärschlüssel muss eindeutig sein.`;
   if ((x = m.match(/NOT NULL constraint failed: (.+)/))) return `${x[1]} darf nicht leer (NULL) sein.`;
+  if (/FOREIGN KEY constraint failed/.test(m)) return "Fremdschlüssel verletzt: Entweder verweist ein neuer Wert auf eine Zeile, die es nicht gibt, oder auf die Zeile, die du ändern oder löschen willst, wird noch verwiesen.";
+  if (/foreign key mismatch/.test(m)) return "Ein Fremdschlüssel verweist auf ein Attribut, das dort kein Primärschlüssel ist.";
+  if ((x = m.match(/unknown column "(.+?)" in foreign key definition/))) return `Der Fremdschlüssel nennt das Attribut „${x[1]}“, das es in dieser Tabelle nicht gibt.`;
+  if (/do not have the same number of result columns/.test(m)) return "Die beiden Abfragen bei UNION liefern unterschiedlich viele Spalten. Beide müssen gleich viele haben.";
+  if (/clause should come after UNION/.test(m)) return "Bei UNION darf ORDER BY nur einmal ganz am Ende stehen, hinter der zweiten Abfrage.";
+  if (/no tables specified/.test(m)) return "Es fehlt FROM mit dem Namen einer Tabelle.";
+  if ((x = m.match(/duplicate column name: (.+)/))) return `Das Attribut „${x[1]}“ kommt zweimal vor.`;
+  if (/more than one primary key/.test(m)) return "Es gibt zwei Angaben zum Primärschlüssel. Besteht er aus mehreren Attributen, schreibt man einmal am Ende PRIMARY KEY (A, B).";
+  if ((x = m.match(/table (.+) has no column named (.+)/))) return `Die Tabelle „${x[1]}“ hat kein Attribut „${x[2]}“.`;
   if ((x = m.match(/table (.+) has (\d+) columns but (\d+) values were supplied/))) return `Die Tabelle „${x[1]}“ hat ${x[2]} Spalten, es wurden aber ${x[3]} Werte angegeben.`;
+  if ((x = m.match(/(\d+) values for (\d+) columns/))) return `Du nennst ${x[2]} Attribute, gibst aber ${x[1]} Werte an.`;
+  if (/datatype mismatch/.test(m)) return "Ein Wert passt nicht zum Datentyp des Attributs, z. B. ein Text statt einer ganzen Zahl.";
   if (/incomplete input/.test(m)) return "Die Abfrage ist unvollständig.";
   if (/misuse of aggregate/.test(m)) return "Eine Aggregatfunktion steht an einer unzulässigen Stelle (z. B. in WHERE).";
-  if (/a GROUP BY clause is required before HAVING/.test(m)) return "HAVING ist nur zusammen mit GROUP BY erlaubt.";
+  if (/a GROUP BY clause is required before HAVING|HAVING clause on a non-aggregate query/.test(m)) return "HAVING ist nur zusammen mit GROUP BY erlaubt.";
   if (/aggregate functions are not allowed in the GROUP BY/.test(m)) return "Aggregatfunktionen sind in GROUP BY nicht erlaubt.";
   if (/sub-select returns \d+ columns/.test(m)) return "Die Unterabfrage liefert zu viele Spalten.";
-  return "Fehler: " + m;
+  if (/readonly database/.test(m)) return "Diese Datenbank darf hier nicht verändert werden.";
+  return "Die Datenbank meldet einen Fehler, für den es hier keine Übersetzung gibt: " + m;
 }
 function resultTable(res, maxRows=200){
   if (res.error) return el("div",{class:"fb bad show"}, res.error);
@@ -2854,7 +2940,7 @@ function resultTable(res, maxRows=200){
   t.append(el("tr",{}, res.cols.map(c => el("th",{},c))));
   res.rows.slice(0,maxRows).forEach(r => t.append(el("tr",{}, r.map(v => v===null ? el("td",{class:"null"},"NULL") : el("td",{},fmt(v))))));
   const wrap = el("div",{class:"res-wrap"}, t);
-  wrap.append(el("div",{class:"small muted"}, `${res.rows.length} Zeile${res.rows.length===1?"":"n"}`));
+  wrap.append(el("div",{class:"small muted"}, res.rows.length ? `${res.rows.length} Zeile${res.rows.length===1?"":"n"}` : "0 Zeilen: Das Ergebnis ist leer. Keine Zeile erfüllt die Bedingungen."));
   return wrap;
 }
 function okFb(fb, head, text, merke){
@@ -2873,17 +2959,86 @@ function norm(v){
   return s;
 }
 const rowKey = r => r.map(norm).join("\u0001");
-const isOrdered = sql => /order\s+by/i.test(sql);
-
-function compare(exp, got, ordered){
-  if (got.error) return {ok:false, msg:"Deine Abfrage ist fehlerhaft: " + got.error};
-  if (got.cols.length !== exp.cols.length) return {ok:false, msg:`Die Ergebnistabelle hat ${got.cols.length} Spalte(n), erwartet sind ${exp.cols.length}.`};
-  if (got.rows.length !== exp.rows.length) return {ok:false, msg:`Deine Abfrage liefert ${got.rows.length} Zeile(n), erwartet sind ${exp.rows.length}.`};
-  const a = exp.rows.map(rowKey), b = got.rows.map(rowKey);
-  const sa = [...a].sort(), sb = [...b].sort();
-  if (sa.join("\n") !== sb.join("\n")) return {ok:false, msg:"Zeilenzahl stimmt, aber die Werte sind nicht richtig (falsche Spalten, falsche Bedingung oder falsche Reihenfolge der Spalten?)."};
-  if (ordered && a.join("\n") !== b.join("\n")) return {ok:false, msg:"Die richtigen Zeilen, aber in der falschen Reihenfolge."};
+/* Sortierung: null = beliebig, Zahl = Spalte im Ergebnis, nach der sortiert wird, -1 = nicht in der Ausgabe.
+   Zeilen mit gleichem Sortierwert dürfen in beliebiger Reihenfolge stehen. */
+function sortSpalte(sql){
+  const o = sql.match(/order\s+by\s+([^;]+?)(?:\s+(?:asc|desc))?\s*;?\s*$/i); if (!o) return null;
+  const s = sql.match(/^\s*select\s+(?:distinct\s+)?([\s\S]+?)\s+from\s/i);
+  return s ? s[1].split(",").findIndex(x => x.trim().toLowerCase() === o[1].trim().toLowerCase()) : -1;
+}
+const folge = (rows, ord) => rows.map(r => ord < 0 ? rowKey(r) : norm(r[ord])).join("\n");
+const leerText = sql => /=\s*null\b/i.test(sqlKern(sql)) ? "Deine Abfrage läuft, findet aber keine Zeile. Ein Vergleich mit = NULL ist nie wahr, nimm IS NULL."
+  : "Deine Abfrage läuft, findet aber keine Zeile. " + (/\bwhere\b|\bon\b|\bhaving\b/i.test(sqlKern(sql)) ? "Prüfe die Bedingungen, auch die Groß- und Kleinschreibung in Texten." : "Prüfe die Tabellen und ihre Verknüpfung.");
+function spaltenText(exp, got, sql){
+  const m = `Die Ergebnistabelle hat ${got.cols.length} Spalte${got.cols.length===1?"":"n"}, erwartet ${exp.cols.length===1?"ist":"sind"} ${exp.cols.length}.`;
+  const attr = SCHEMA.flatMap(r => r.a.map(x => x.n.toLowerCase()));
+  if (got.cols.length < exp.cols.length) for (const c of got.cols) {
+    if (!attr.includes(c.toLowerCase())) continue;
+    const x = sqlKern(sql).match(new RegExp(`([\\w.]+|\\))\\s+${c}\\s*(?=,|\\bfrom\\b)`, "i"));
+    if (x && !/^(as|select|distinct|all)$/i.test(x[1])) return `${m} Fehlt vor ${c} ein Komma? Ohne Komma hält SQL ${c} für einen neuen Namen der Spalte davor.`;
+  }
+  return m;
+}
+/* art: fehler | leer | spalten | zeilen | tausch | werte | reihenfolge */
+function compare(exp, got, ord=null, sql=""){
+  const nein = (art, msg) => ({ok:false, art, msg});
+  if (got.error) return nein("fehler", "Deine Abfrage ist fehlerhaft: " + got.error);
+  if (got.cols.length !== exp.cols.length) return nein("spalten", spaltenText(exp, got, sql));
+  if (!got.rows.length && exp.rows.length) return nein("leer", leerText(sql));
+  if (got.rows.length !== exp.rows.length) return nein("zeilen", `Deine Abfrage liefert ${got.rows.length} Zeile${got.rows.length===1?"":"n"}, erwartet ${exp.rows.length===1?"ist":"sind"} ${exp.rows.length}.`);
+  const sortiert = rows => rows.map(rowKey).sort().join("\n"), soll = sortiert(exp.rows);
+  if (soll !== sortiert(got.rows)) {
+    const n = exp.cols.length, perm = k => k.length ? k.flatMap(x => perm(k.filter(y => y !== x)).map(p => [x, ...p])) : [[]];
+    if (n > 1 && n < 5 && perm([...Array(n).keys()]).some(p => sortiert(got.rows.map(r => p.map(k => r[k]))) === soll)) return nein("tausch", "Die Werte stimmen, aber die Spalten stehen in einer anderen Reihenfolge als in der Aufgabe. Ändere die Reihenfolge hinter SELECT.");
+    return nein("werte", "Die Zeilenzahl stimmt, aber die Werte sind nicht richtig. Prüfe die Spalten hinter SELECT und die Bedingungen.");
+  }
+  if (ord !== null && folge(exp.rows, ord) !== folge(got.rows, ord)) return nein("reihenfolge", "Die richtigen Zeilen, aber in der falschen Reihenfolge.");
   return {ok:true};
+}
+
+/* ---------- Eigene Abfragen prüfen ----------
+   Jede Abfrage läuft auf frischen Kopien: erst mit den Daten der Buchhandlung, dann mit
+   veränderten Testdaten (PRUEF_SQL in data.js). So fällt auf, wenn das Ergebnis nur zufällig stimmt.
+   T.sol = Musterlösung, T.alt = [{sol, h}] = weitere richtige Lesarten mit Hinweis,
+   T.flex = nur die erste Spalte zählt (Blüten), extra = zusätzliche Datensätze der Aufgabe.
+   Im zweiten Durchgang zählen doppelte Zeilen nur einmal: Ob jemand DISTINCT ergänzt, soll dort nicht stören. */
+function sqlHinweis(sql){
+  const attr = new Set(SCHEMA.flatMap(r => [r.t, ...r.a.map(x => x.n)]).map(x => x.toLowerCase()));
+  const roh = sqlKern(sql, false), re = /"([^"]*)"/g; let m;
+  while ((m = re.exec(roh))) if (!attr.has(m[1].toLowerCase()) && !/\bas\s*$/i.test(roh.slice(0, m.index)))
+    return `Achtung: Texte gehören in einfache Anführungszeichen, also '${m[1]}' statt "${m[1]}". Unsere Datenbank verzeiht das, viele andere nicht, und in der Klausur ist es ein Fehler.`;
+  return "";
+}
+function pruefe(T, sql, extra=""){
+  const kern = sqlKern(sql).replace(/[;\s]+$/, ""), nein = msg => ({ok:false, msg, got:null});
+  if (!kern) return nein("Das Feld ist noch leer. Schreibe zuerst eine Abfrage.");
+  const w = (/^\W*(\w+)/.exec(kern) || ["",""])[1].toUpperCase();
+  if (/^(UPDATE|DELETE|INSERT|DROP|CREATE|ALTER|REPLACE)$/.test(w)) return nein(`Hier ist eine Abfrage gefragt, sie beginnt mit SELECT. ${w} verändert die Datenbank. Das kannst du im Freien SQL ausprobieren.`);
+  if (kern.includes(";")) return nein("Schreibe nur eine einzige Abfrage. Hinter dem Semikolon steht noch etwas.");
+  const auf = (zusatz, x) => { const d = freshDb(); if (zusatz) d.run(zusatz); const r = run(x, d); d.close(); return r; };
+  const got = auf(extra, sql), vergl = (exp, g, x) => T.flex ? flexCompare(exp, g, sql) : compare(exp, g, sortSpalte(x), sql);
+  if (!got.error && !/^(SELECT|WITH|VALUES)$/.test(w)) return nein("Eine Abfrage beginnt mit SELECT.");
+  const wege = [{sol:T.sol}, ...(T.alt || [])];
+  const erg = wege.map(W => vergl(auf(extra, W.sol), got, W.sol)), passt = wege.map((_,i) => i).filter(i => erg[i].ok);
+  if (!passt.length) return {...erg[0], got};
+  const einmal = r => { const da = new Set(); return {...r, rows:r.rows.filter(z => !da.has(rowKey(z)) && da.add(rowKey(z)))}; };
+  const got2 = einmal(auf(PRUEF_SQL, sql)), test = i => { const exp2 = einmal(auf(PRUEF_SQL, wege[i].sol)); return {exp2, c2:vergl(exp2, got2, wege[i].sol)}; };
+  const k = passt.find(i => test(i).c2.ok) ?? passt[0], {exp2, c2} = test(k);
+  if (!c2.ok) {
+    let bsp = "";
+    if (c2.art === "reihenfolge") bsp = " Dort stimmt die Reihenfolge nicht.";
+    else if (!T.flex && !got2.error) {
+      const g = new Set(got2.rows.map(rowKey)), e = new Set(exp2.rows.map(rowKey)), txt = r => "„" + r.map(v => v === null ? "NULL" : fmt(v)).join(" | ") + "“";
+      const fehlt = exp2.rows.find(r => !g.has(rowKey(r))), zuviel = got2.rows.find(r => !e.has(rowKey(r)));
+      bsp = fehlt ? ` Dort fehlt bei dir zum Beispiel die Zeile ${txt(fehlt)}.` : zuviel ? ` Dort steht bei dir zum Beispiel die Zeile ${txt(zuviel)} zu viel.` : "";
+    }
+    return {ok:false, art:"zufall", msg:"Mit den Daten der Buchhandlung stimmt das Ergebnis, aber nur zufällig. Mit anderen Daten liefert deine Abfrage nicht das Gesuchte." + bsp + " Eine Abfrage ist erst richtig, wenn sie für alle denkbaren Daten stimmt.", got};
+  }
+  return {ok:true, got, dup:erg[k].dup, hinweis:[wege[k].h, sqlHinweis(sql)].filter(Boolean).join(" ")};
+}
+function badFb(fb, c){
+  fb.className = "fb bad show"; fb.textContent = c.msg;
+  if (c.art === "zufall") fb.append(el("details",{class:"small", style:"margin-top:6px"}, el("summary",{},"Was ist in den Testdaten anders?"), el("pre",{class:"sql"}, PRUEF_SQL.trim())));
 }
 
 /* ---------- Navigation: vier Bereiche ---------- */
@@ -3126,15 +3281,19 @@ function itemListe(card, item, st, done, i, rerender){
   card.append(tbl);
   if (item.rows.every((r,k)=>st[k]===r.ok)) { const f = el("div",{}); okFb(f, "Alles richtig.", "", item.merke); card.append(f); done(); }
 }
+const CREATE_TYPEN = {
+  ganz:[/^(INTEGER|INT|BIGINT|SMALLINT|MEDIUMINT|TINYINT)(\s*\(\s*\d+\s*\))?(\s+UNSIGNED)?$/i, "INTEGER (ganze Zahl)"],
+  text:[/^(TEXT|N?VARCHAR2?|N?CHAR|CHARACTER|CHARACTER VARYING|VARYING CHARACTER|CLOB)(\s*\(\s*\d+\s*\))?$/i, "TEXT"]
+};
 function itemCreate(card, item, st, done, i){
   card.append(el("div",{class:"task", html:`<b>Aufgabe ${i+1}: </b>` + item.frage}));
-  card.append(el("div",{class:"small muted"},"Datentypen: INTEGER (ganze Zahl), REAL (Kommazahl), TEXT. Geprüft wird, ob die Tabelle mit den richtigen Attributen und Schlüsseln entsteht."));
+  card.append(el("div",{class:"small muted"},"Datentypen: INTEGER (ganze Zahl), REAL (Kommazahl), TEXT. Auch INT und VARCHAR(50) sind möglich. Geprüft werden Attribute, Datentypen und Schlüssel."));
   const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ??= item.start;
   ta.addEventListener("input", () => { st.text = ta.value; });
   const fb = el("div",{class:"fb"});
   const check = () => {
     const d = freshDb(); let msg = null;
-    try { if (item.pre) d.run(item.pre); d.run(st.text); } catch(e) { msg = "Die Anweisung ist fehlerhaft: " + translateError(e.message); }
+    try { if (item.pre) d.run(item.pre); d.run(st.text); } catch(e) { msg = "Die Anweisung ist fehlerhaft: " + translateError(e.message, st.text); }
     if (!msg) for (const [name, spec] of Object.entries(item.tables)) {
       const info = run(`PRAGMA table_info(${name})`, d);
       if (!info.rows || !info.rows.length) { msg = `Die Tabelle ${name} wurde nicht angelegt. Stimmt der Name?`; break; }
@@ -3143,15 +3302,23 @@ function itemCreate(card, item, st, done, i){
       if (fehlt.length) { msg = `Es fehlt das Attribut ${fehlt.join(", ")}.`; break; }
       if (zuviel.length) { msg = `Das Attribut ${zuviel.join(", ")} gehört nicht in diese Tabelle.`; break; }
       if (pk.join() !== spec.pk.map(x=>x.toLowerCase()).sort().join()) { msg = spec.pk.length > 1 ? `Der Primärschlüssel muss aus ${spec.pk.join(" und ")} zusammen bestehen: PRIMARY KEY (${spec.pk.join(", ")}).` : `Der Primärschlüssel muss ${spec.pk[0]} sein.`; break; }
+      for (const [col, typ] of Object.entries(spec.typ)) {
+        const ist = String(info.rows.find(r => String(r[1]).toLowerCase() === col.toLowerCase())[2]).trim(), [ok, soll] = CREATE_TYPEN[typ];
+        if (!ist) { msg = `Bei ${col} fehlt der Datentyp. Hier passt ${soll}.`; break; }
+        if (!ok.test(ist)) { msg = `Der Datentyp ${ist} passt nicht zu ${col}. Hier passt ${soll}.`; break; }
+      }
+      if (msg) break;
       const fks = run(`PRAGMA foreign_key_list(${name})`, d).rows || [];
       for (const [col, ref] of Object.entries(spec.fk)) {
-        if (!fks.some(r => String(r[3]).toLowerCase() === col.toLowerCase() && String(r[2]).toLowerCase() === ref.toLowerCase())) { msg = `${col} soll ein Fremdschlüssel auf ${ref} sein: ${col} … REFERENCES ${ref}(${col}).`; break; }
+        const fk = fks.find(r => String(r[3]).toLowerCase() === col.toLowerCase() && String(r[2]).toLowerCase() === ref.toLowerCase());
+        if (fk && fk[4] !== null && String(fk[4]).toLowerCase() !== col.toLowerCase()) { msg = `${col} verweist auf ${ref}(${fk[4]}). Ein Fremdschlüssel verweist auf den Primärschlüssel der anderen Relation, hier ${ref}(${col}).`; break; }
+        if (!fk) { msg = `${col} soll ein Fremdschlüssel auf ${ref} sein: ${col} … REFERENCES ${ref}(${col}).`; break; }
       }
       if (msg) break;
     }
     d.close();
     if (msg) { fb.className = "fb bad show"; fb.textContent = msg; }
-    else { okFb(fb, "Richtig!", "Die Tabelle hat die richtigen Attribute und Schlüssel.", item.merke); done(); }
+    else { okFb(fb, "Richtig!", "Die Tabelle hat die richtigen Attribute, Datentypen und Schlüssel.", item.merke); done(); }
   };
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:check},"Prüfen"),
@@ -3167,7 +3334,7 @@ function itemInsert(card, item, st, done, i){
   const check = () => {
     const d = freshDb(); let msg = null; out.innerHTML = "";
     const vorher = run(`SELECT COUNT(*) FROM ${item.table}`, d).rows[0][0];
-    try { d.run(st.text); } catch(e) { msg = "Die Anweisung ist fehlerhaft: " + translateError(e.message); }
+    try { d.run(st.text); } catch(e) { msg = "Die Anweisung ist fehlerhaft: " + translateError(e.message, st.text); }
     if (!msg) {
       const r = run(`SELECT * FROM ${item.table} WHERE ${item.key} = '${String(item.row[item.key]).replace(/'/g,"''")}'`, d);
       const nachher = run(`SELECT COUNT(*) FROM ${item.table}`, d).rows[0][0];
@@ -3206,7 +3373,8 @@ function itemOrdnen(card, item, st, done, i, rerender){
       el("button",{class:"b", onclick:()=>{ st.ans=[]; st.res=null; rerender(); }},"Leeren"),
       el("button",{class:"b", onclick:()=>{ st.res = "show"; rerender(); }},"Lösung zeigen")), fb);
   if (st.res === "check") {
-    const got = st.ans.map(x=>x.t), k = item.lines.findIndex((l,j)=>got[j]!==l);
+    const got = st.ans.map(x=>x.t), bis = L => { const k = L.findIndex((l,j)=>got[j]!==l); return k < 0 ? L.length : k; };
+    const best = [item.lines, ...(item.alt || [])].sort((a,b) => bis(b) - bis(a))[0], k = best.findIndex((l,j)=>got[j]!==l);
     if (k === -1 && got.length === item.lines.length) { okFb(fb, "Richtig!", "", item.merke); done(); }
     else { fb.className = "fb bad show"; fb.textContent = got.length < item.lines.length && k >= got.length ? `Bis hierhin richtig. Es fehlen noch ${item.lines.length-got.length} Zeile(n).` : `Zeile ${k+1} stimmt noch nicht.`; }
   }
@@ -3237,9 +3405,11 @@ function itemJfehler(card, item, st, done, i, rerender){
     if (st.found) return; if (c[1]) st.found = true; else if (!st.misses.includes(k)) st.misses.push(k); rerender(); }}, c[0])));
   const fb = el("div",{class:"fb"});
   card.append(box, fb);
-  if (st.found) { okFb(fb, "Richtig erkannt.", item.why, item.merke); done(); }
+  if (st.found && st.auf) { okFb(fb, "Aufgelöst.", item.why + " Als gelöst zählt die Aufgabe erst, wenn du die Stelle selbst findest.", item.merke); fb.className = "fb info show"; }
+  else if (st.found) { okFb(fb, "Richtig erkannt.", item.why, item.merke); done(); }
   else if (st.misses.length) { fb.className = "fb bad show"; fb.textContent = "Diese Zeile ist in Ordnung. Suche weiter."; }
-  if (!st.found) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=true; rerender(); }},"Auflösen")));
+  if (!st.found) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=true; st.auf=true; rerender(); }},"Auflösen")));
+  else if (st.auf) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=false; st.auf=false; st.misses=[]; rerender(); }},"Noch einmal selbst versuchen")));
 }
 function renderAll(){
   $("#area-head-grundlagen").innerHTML = ""; $("#area-head-grundlagen").append(areaHead("grundlagen", datenDetails()));
@@ -3354,7 +3524,7 @@ function cmTip(n, ev){
   const tip = $("#cm-tip"); if (!tip) return;
   if (!n || (ev && ev.pointerType === "touch")) { tip.style.display = "none"; return; }
   tip.innerHTML = "";
-  tip.append(el("b",{}, n.t, (n.lk && GK()) ? lkTag() : null), n.e, n.b ? el("div",{class:"bsp"}, "z. B. " + n.b) : null);
+  tip.append(...[el("b",{}, n.t, (n.lk && GK()) ? lkTag() : null), n.e, n.b ? el("div",{class:"bsp"}, "z. B. " + n.b) : null].filter(Boolean));
   tip.style.display = "block";
   const w = tip.offsetWidth, h = tip.offsetHeight;
   let x = ev.clientX + 14, y = ev.clientY + 16;
@@ -3383,7 +3553,7 @@ function cmSelect(id){
     const a = N[e.f].t, b = N[e.t].t, l = e.label || "→";
     return el("li",{}, el("b",{},a), " ", el("i",{},l), " ", el("b",{},b));
   });
-  info.append(
+  info.append(...[   // natives append würde null als Text „null“ ausgeben
     el("span",{class:"topic", style:`background:${ar.bg};color:${ar.c}`}, ar.t),
     el("h3",{}, n.t, (n.lk && GK()) ? lkTag() : null),
     (n.lk && GK()) ? lkHinweis("Nur im Leistungskurs verpflichtend.") : null,
@@ -3392,7 +3562,7 @@ function cmSelect(id){
     links.length ? el("div",{class:"small"}, el("b",{},"Verbindungen:"), el("ul",{}, links)) : null,
     n.ueb ? el("button",{class:"b small", onclick:()=>{ go(n.ueb); window.scrollTo(0,0); }}, `Üben: ${routeLabel(n.ueb)} →`) : null,
     n.bild ? el("span",{}, " ", vzLink(n.bild)) : null
-  );
+  ].filter(Boolean));
 }
 
 /* ---------- Abfragen bauen ---------- */
@@ -3447,16 +3617,15 @@ function bauRender(){
     const sql = currentSql().trim();
     out.innerHTML = "";
     if (!sql) { fb.className="fb bad show"; fb.textContent="Die Abfrage ist noch leer."; return; }
-    const exp = run(T.sol), got = run(sql);
-    const c = compare(exp, got, isOrdered(T.sol));
-    if (c.ok) { okFb(fb, "Richtig!", "Deine Abfrage liefert das gesuchte Ergebnis.", T.merke); markDone("bau", bauIdx); }
-    else { fb.className="fb bad show"; fb.textContent=c.msg; }
-    if (!got.error) out.append(el("div",{class:"zone-label"},"Ergebnis deiner Abfrage"), resultTable(got));
+    const c = pruefe(T, sql), got = c.got;
+    if (c.ok) { okFb(fb, "Richtig!", "Deine Abfrage liefert das gesuchte Ergebnis. " + c.hinweis, T.merke); markDone("bau", bauIdx); }
+    else badFb(fb, c);
+    if (got && !got.error) out.append(el("div",{class:"zone-label"},"Ergebnis deiner Abfrage"), resultTable(got));
     bauRenderPills();
   };
   card.append(el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:check},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ const r=run(currentSql()); out.innerHTML=""; fb.className="fb"; out.append(el("div",{class:"zone-label"},"Ergebnis"), resultTable(r)); }},"Nur ausführen"),
+    el("button",{class:"b", onclick:()=>{ const r=runKopie(currentSql()); out.innerHTML=""; fb.className="fb"; out.append(el("div",{class:"zone-label"},"Ergebnis"), resultTable(r)); if (!r.error && !r.cols.length && sqlKern(currentSql())) out.append(el("div",{class:"small muted"},"Das lief nur auf einer Kopie. Die Daten der Aufgaben bleiben unverändert.")); }},"Nur ausführen"),
     st.free ? null : el("button",{class:"b", onclick:()=>{st.answer=[]; st.caret=0; bauRender();}},"Leeren"),
     el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; bauRender(); }}, st.free ? "Mit Bausteinen arbeiten" : "Selbst schreiben"),
     el("button",{class:"b", onclick:()=>hint.classList.toggle("show")},"Tipp"),
@@ -3506,7 +3675,7 @@ function vorRender(){
   card.append(cols);
 
   const fb = el("div",{class:"fb"});
-  const ordered = isOrdered(T.sql);
+  const ord = sortSpalte(T.sql), ordered = ord !== null;
   const check = () => {
     const rows = st.rows.filter(r => r.some(v => String(v).trim() !== ""));
     const expKeys = exp.rows.map(rowKey);
@@ -3528,13 +3697,14 @@ function vorRender(){
       });
     }
     const got = {cols:exp.cols, rows};
-    const c = compare(exp, got, ordered);
+    const c = compare(exp, got, ord);
+    if (c.ok && ordered) st.rows.forEach((r,ri) => [...trs[ri].children].forEach(td => { td.className = rows.includes(r) ? "ok" : ""; }));
     if (c.ok) { okFb(fb, "Richtig vorhergesagt!", "", T.merke); markDone("vor", vorIdx); }
     else {
       fb.className="fb bad show";
       fb.textContent = rows.length !== exp.rows.length
         ? "Noch nicht richtig: Die Anzahl der Zeilen stimmt nicht."
-        : (c.msg.includes("Reihenfolge") ? "Die Zeilen stimmen, aber die Reihenfolge nicht. Achte auf ORDER BY." : "Noch nicht richtig. Rot markierte Zeilen bzw. Zellen stimmen nicht.");
+        : (c.art === "reihenfolge" ? "Die Zeilen stimmen, aber die Reihenfolge nicht. Achte auf ORDER BY." : "Noch nicht richtig. Rot markierte Zeilen bzw. Zellen stimmen nicht.");
     }
     card.querySelector(".pills").replaceWith(pillsS("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
   };
@@ -3551,13 +3721,14 @@ const fState = {};
 function fehlerRender(){
   const T = FEHLER[fIdx], root = $("#sql-body"); root.innerHTML = "";
   const wrongSql = T.chunks.map(c=>c[0]).join(" ");
-  let st = fState[fIdx] ||= {found:false, misses:[], text:wrongSql};
+  let st = fState[fIdx] ||= {found:false, misses:[], text:wrongSql, auf1:false, auf2:false};
   const card = el("div",{class:"card"});
   card.append(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
   card.append(el("div",{class:"topic"}, T.topic),
     el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(FEHLER,fIdx)}: `), T.task),
     el("div",{class:"small muted"},"Schritt 1: Klicke auf die Stelle, an der der Fehler liegt."));
 
+  const aufgeloest = () => st.auf1 || st.auf2;
   const fb1 = el("div",{class:"fb"});
   const box = el("div",{class:"chunks"+(st.found?" locked":"")});
   T.chunks.forEach((c,k) => {
@@ -3571,12 +3742,13 @@ function fehlerRender(){
     }}, c[0]), " ");
   });
   card.append(box);
-  if (st.found) { fb1.className="fb ok show"; fb1.append(el("b",{},"Richtig erkannt. "), T.erkl ? "Hier liegt der Fehler." : T.why); }
+  if (st.found) { fb1.className="fb show "+(st.auf1?"info":"ok"); fb1.append(el("b",{}, st.auf1 ? "Aufgelöst. " : "Richtig erkannt. "), T.erkl ? (st.auf1 ? "An der markierten Stelle liegt der Fehler." : "Hier liegt der Fehler.") : T.why); }
   else if (st.misses.length) { fb1.className="fb bad show"; fb1.textContent="Dieser Teil ist in Ordnung. Suche weiter."; }
   card.append(fb1);
   card.append(el("div",{class:"btns"},
     el("button",{class:"b", onclick:()=>{ outF.innerHTML=""; outF.append(el("div",{class:"zone-label"},"Was die fehlerhafte Abfrage in SQLite liefert"), resultTable(run(wrongSql))); }},"Fehlerhafte Abfrage ausführen"),
-    st.found && st.erklOk ? null : el("button",{class:"b", onclick:()=>{ st.found=true; if (T.erkl) st.erklPick = T.erkl.findIndex(e=>e.ok); st.erklOk=true; fehlerRender(); }},"Auflösen")));
+    aufgeloest() ? el("button",{class:"b", onclick:()=>{ fState[fIdx] = null; fehlerRender(); }},"Noch einmal selbst versuchen") : null,
+    st.found && st.erklOk ? null : el("button",{class:"b", onclick:()=>{ if (!st.found) st.auf1 = true; st.found = true; if (T.erkl && !st.erklOk) { st.auf2 = true; st.erklPick = T.erkl.findIndex(e=>e.ok); } st.erklOk = true; fehlerRender(); }},"Auflösen")));
   const outF = el("div",{});
   card.append(outF);
 
@@ -3590,23 +3762,22 @@ function fehlerRender(){
       card.append(el("div",{class:"mc"}, st.erklOrder.map(k => el("button",{class:"mc-opt"+(st.erklPick===k?(T.erkl[k].ok?" right":" wrong"):""), onclick:()=>{ st.erklPick=k; if (T.erkl[k].ok) st.erklOk=true; fehlerRender(); }}, T.erkl[k].t))), fbE);
       if (st.erklPick !== undefined) {
         const E = T.erkl[st.erklPick];
-        if (E.ok) { fbE.className="fb ok show"; fbE.append(el("b",{},"Richtig erläutert. "), T.why); }
+        if (E.ok) { fbE.className="fb show "+(st.auf2?"info":"ok"); fbE.append(el("b",{}, st.auf2 ? "Aufgelöst. " : "Richtig erläutert. "), T.why); }
         else { fbE.className="fb bad show"; fbE.append(el("b",{},"Diese Erklärung trifft es nicht. "), E.w); }
       }
     }
   }
-  const fertig = () => st.found && (!T.erkl || st.erklOk);
+  const fertig = () => st.found && (!T.erkl || st.erklOk) && !aufgeloest();   // aufgelöste Schritte zählen nicht als gelöst
   card.append(el("h3",{}, T.erkl ? "Schritt 3: Korrigiere die Abfrage" : "Schritt 2: Korrigiere die Abfrage"));
   const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text;
   ta.addEventListener("input",()=>{ st.text = ta.value; });
   const fb2 = el("div",{class:"fb"}), out2 = el("div",{});
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:()=>{
-      const exp = run(T.sol), got = run(st.text); out2.innerHTML="";
-      const c = compare(exp, got, isOrdered(T.sol));
-      if (c.ok) { okFb(fb2, "Richtig korrigiert!", fertig() ? "" : (st.found ? "Wähle in Schritt 2 noch die passende Erklärung." : "Markiere in Schritt 1 noch die Fehlerstelle."), T.merke); if (fertig()) markDone("fehler", fIdx); }
-      else { fb2.className="fb bad show"; fb2.textContent=c.msg; }
-      if (!got.error) out2.append(resultTable(got));
+      const c = pruefe(T, st.text), got = c.got; out2.innerHTML="";
+      if (c.ok) { okFb(fb2, "Richtig korrigiert!", (c.hinweis ? c.hinweis + " " : "") + (fertig() ? "" : aufgeloest() ? "Weil du vorher aufgelöst hast, zählt die Aufgabe noch nicht als gelöst. Klicke oben auf „Noch einmal selbst versuchen“." : st.found ? "Wähle in Schritt 2 noch die passende Erklärung." : "Markiere in Schritt 1 noch die Fehlerstelle."), T.merke); if (fertig()) markDone("fehler", fIdx); }
+      else badFb(fb2, c);
+      if (got && !got.error) out2.append(resultTable(got));
       card.querySelector(".pills").replaceWith(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
     }},"Korrektur prüfen"),
     el("button",{class:"b", onclick:()=>{ st.text=wrongSql; ta.value=wrongSql; }},"Zurücksetzen"),
@@ -3620,7 +3791,7 @@ function merkeKasten(M, open){
   if (!M) return null;
   const d = el("details",{class:"merkekasten"}); if (open) d.open = true;
   d.append(el("summary",{}, "📌 Merke-Kasten: " + M.t),
-    el("ul",{}, M.p.map(x => el("li",{html:x}))), M.bsp ? el("pre",{class:"sql"}, M.bsp) : null);
+    el("ul",{}, M.p.map(x => el("li",{html:x}))), M.bsp ? el("pre",{class:"sql"}, M.bsp) : "");
   return d;
 }
 function typKlasse(typ){
@@ -3673,12 +3844,10 @@ function erkundenCore(card, T, st, done, rerender, kasten){
     const fb3 = el("div",{class:"fb"}), out3 = el("div",{});
     transferOk = false;
     if (st.t3checked) {
-      const exp = runX(T.sol), got = runX(st.t3);
-      let c = compare(exp, got, false);
-      if (c.ok && T.ord !== undefined && exp.rows.map(r=>norm(r[T.ord])).join("|") !== got.rows.map(r=>norm(r[T.ord])).join("|")) c = {ok:false, msg:"Die richtigen Zeilen, aber in der falschen Reihenfolge."};
-      if (c.ok) { transferOk = true; fb3.className = "fb ok show"; fb3.append(el("b",{},"Richtig! "), "Deine Abfrage liefert das gesuchte Ergebnis."); }
-      else { fb3.className = "fb bad show"; fb3.textContent = c.msg; }
-      if (!got.error) out3.append(resultTable(got));
+      const c = pruefe(T, st.t3), got = c.got;
+      if (c.ok) { transferOk = true; fb3.className = "fb ok show"; fb3.append(el("b",{},"Richtig! "), "Deine Abfrage liefert das gesuchte Ergebnis. " + c.hinweis); }
+      else badFb(fb3, c);
+      if (got && !got.error) out3.append(resultTable(got));
     }
     card.append(ta3, el("div",{class:"btns"},
       el("button",{class:"b primary", onclick:()=>{ st.t3checked = true; rerender(); }},"Prüfen"),
@@ -3758,11 +3927,10 @@ function beurtRender(){
     const fb = el("div",{class:"fb"}), out3 = el("div",{});
     card.append(ta, el("div",{class:"btns"},
       el("button",{class:"b primary", onclick:()=>{
-        const exp = runMod(T.sol), got = runMod(st.text); out3.innerHTML = "";
-        const c = compare(exp, got, isOrdered(T.sol));
-        if (c.ok) { okFb(fb, "Richtig verbessert!", listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen.", T.merke); if (listeOk() && !isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".pills").replaceWith(pillsS("beurteilen", BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();})); } }
-        else { fb.className="fb bad show"; fb.textContent=c.msg; }
-        if (!got.error) out3.append(el("div",{class:"zone-label"},"Ergebnis mit den zusätzlichen Datensätzen"), resultTable(got));
+        const c = pruefe(T, st.text, T.extraSql), got = c.got; out3.innerHTML = "";
+        if (c.ok) { okFb(fb, "Richtig verbessert!", (c.hinweis ? c.hinweis + " " : "") + (listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen."), T.merke); if (listeOk() && !isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".pills").replaceWith(pillsS("beurteilen", BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();})); } }
+        else badFb(fb, c);
+        if (got && !got.error) out3.append(el("div",{class:"zone-label"},"Ergebnis mit den zusätzlichen Datensätzen"), resultTable(got));
       }},"Verbesserung prüfen"),
       el("button",{class:"b", onclick:()=>{ st.text=T.sql; ta.value=T.sql; }},"Zurücksetzen"),
       el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen")), fb, out3);
@@ -3951,7 +4119,8 @@ function zuRender(root){
              sql = Abfrage, die gezeigt wird (nach dem Lösen wird sie ausgeführt)
      sql   – Abfrage schreiben, geprüft über das Ergebnis (compare); ziel:true zeigt das gewünschte Ergebnis;
              flex:true = nur die erste Spalte der Lösung muss als Spalte im Ergebnis vorkommen;
-             verbot/verbotMsg = Regex, die nicht vorkommen darf
+             verbot/verbotMsg = Regex, die nicht vorkommen darf;
+             geprüft wird mit pruefe() auch an veränderten Testdaten
      offen – offene Aufgabe: Spielwiese (eigene DB-Kopie), Checkliste zur Selbstprüfung, Beispiellösungen (bsp)
    Kontext wie in Bereich 3: er:true, sqlNF, sqlDB, html.
    Neue Blätter hinten anhängen, sonst verrutscht der gespeicherte Fortschritt.
@@ -4206,8 +4375,9 @@ const BLUETEN = [
 ];
 const blState = {b:0, p:{}, st:{}};
 function bluetenDoneTotal(){ let d = 0, n = 0; BLUETEN.forEach(B => { n += B.petals.length; d += doneCount("bluete:"+B.key); }); return [d, n]; }
-function flexCompare(exp, got){
+function flexCompare(exp, got, sql=""){
   if (got.error) return {ok:false, msg:"Deine Abfrage ist fehlerhaft: " + got.error};
+  if (!got.rows.length && exp.rows.length) return {ok:false, art:"leer", msg:leerText(sql)};
   const want = new Set(exp.rows.map(r => norm(r[0])));
   for (let c = 0; c < got.cols.length; c++) {
     const vals = got.rows.map(r => norm(r[c])), s = new Set(vals);
@@ -4262,12 +4432,11 @@ function blSQL(card, P, st, done){
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:()=>{
       out.innerHTML = "";
-      const got = run(ta.value);
       if (P.verbot && P.verbot.test(ta.value)) { fb.className = "fb bad show"; fb.textContent = P.verbotMsg; return; }
-      const c = P.flex ? flexCompare(run(P.sol), got) : compare(run(P.sol), got, isOrdered(P.sol));
-      if (c.ok) { okFb(fb, "Richtig!", (c.dup ? "Einige Zeilen kommen doppelt vor; mit DISTINCT verschwinden sie. " : "") + P.why, P.merke); done(); }
-      else { fb.className = "fb bad show"; fb.textContent = c.msg; }
-      if (!got.error) out.append(resultTable(got));
+      const c = pruefe(P, ta.value), got = c.got;
+      if (c.ok) { okFb(fb, "Richtig!", (c.dup ? "Einige Zeilen kommen doppelt vor; mit DISTINCT verschwinden sie. " : "") + (c.hinweis ? c.hinweis + " " : "") + P.why, P.merke); done(); }
+      else badFb(fb, c);
+      if (got && !got.error) out.append(resultTable(got));
     }},"Prüfen"),
     el("button",{class:"b", onclick:()=>{ fb.className = "fb info show"; fb.innerHTML = ""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, P.sol)); }},"Lösung zeigen")), fb, out);
 }
@@ -4281,9 +4450,9 @@ function blOffen(card, P, st, done){
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:()=>{
       out.innerHTML = ""; st.db ||= freshDb();
-      let res; try { res = st.db.exec(ta.value); } catch(e) { out.append(resultTable({error: translateError(e.message)})); return; }
-      if (!res.length) out.append(el("div",{class:"fb ok show"},"Ausgeführt. (Keine Ergebnistabelle, z. B. bei CREATE TABLE.)"));
-      res.forEach(r => out.append(resultTable({cols:r.columns, rows:r.values})));
+      const {alle, error} = runAlle(ta.value, st.db); if (error) { out.append(resultTable({error})); return; }
+      if (!alle.length) out.append(el("div",{class:"fb ok show"},"Ausgeführt. (Keine Ergebnistabelle, z. B. bei CREATE TABLE.)"));
+      alle.forEach(r => out.append(resultTable(r)));
     }},"Ausführen"),
     el("button",{class:"b", onclick:()=>{ if (st.db) st.db.close(); st.db = null; out.innerHTML = ""; out.append(el("div",{class:"small muted"},"Die Buchhandlung ist wieder im Ausgangszustand.")); }},"Buchhandlung neu laden")), out);
   st.c ||= {};
@@ -4292,7 +4461,7 @@ function blOffen(card, P, st, done){
   card.append(el("div",{class:"zone-label"},"Prüfe dich selbst"),
     el("div",{class:"bl-check"}, P.check.map((t,k) => { const cb = el("input",{type:"checkbox"}); cb.checked = !!st.c[k]; cb.addEventListener("change", () => { st.c[k] = cb.checked; showFb(); }); return el("label",{}, cb, " ", t); })), fb);
   const d = el("details",{class:"daten"}, el("summary",{}, P.bsp.length > 1 ? "Beispiellösungen ansehen" : "Beispiellösung ansehen"));
-  P.bsp.forEach(x => d.append(el("p",{class:"small"}, x.t), x.sql ? el("pre",{class:"sql"}, x.sql) : null));
+  P.bsp.forEach(x => d.append(el("p",{class:"small"}, x.t), x.sql ? el("pre",{class:"sql"}, x.sql) : ""));
   card.append(d);
   showFb();
 }
@@ -4330,7 +4499,10 @@ const IH_STANDARD = "g2024";
    art "text": ein Wert wird abgelesen; art "zeilen": Zahl der Ergebniszeilen;
    art "aendern": UPDATE/DELETE, wird erst hier geprüft und dann im Hub ausgeführt;
    art "erste": Wert aus der obersten Ergebniszeile (Ranglisten).
+   inhalt: Spalten, von denen eine im Ergebnis stehen muss (bei alle:true jede), geprüft in den Testdaten;
+           fehlt inhalt, zählt nur die Zahl der Zeilen; soll: Text für die Rückmeldung;
    daten: eigene Testdaten des Auftrags (v = 0 oder 1), sonst die Standarddaten in ihTestDb. */
+const T_IH = key => IH_AUFTRAEGE.find(T => T.key === key);
 const IH_AUFTRAEGE = [
  {key:"name", braucht:1, topic:"Nach einem Namensteil suchen", art:"zeilen", eingabe:"Anzahl der Ergebnisse",
   task:p=>`Lara leitet das Netzwerk und sucht ein Mitglied, von dem sie nur den Nachnamen kennt: ${p.nach}. Wie viele Mitglieder heißen mit Nachnamen genau so?`,
@@ -4342,6 +4514,7 @@ const IH_AUFTRAEGE = [
   falsch:p=>[[[({g2017:3, g2024:4})[p.key]], `Hier ist jemand zu viel dabei: ein Mitglied, dessen Nachname nur mit ${p.nach} beginnt. Hinter dem Nachnamen darf kein % stehen.`],
     [[0], `In name steht auch der Vorname. Deshalb findet name = '${p.nach}' niemanden, und LIKE '${p.nach}%' auch nicht. Vor dem Nachnamen dürfen beliebig viele Zeichen stehen.`]],
   sol:p=>[`SELECT name, username\nFROM users\nWHERE name LIKE '% ${p.nach}'`],
+  inhalt:p=>`SELECT username, name, id FROM users WHERE name LIKE '% ${p.nach}'`, soll:"name oder username dieser Mitglieder",
   why:"Das % steht für den Vornamen. Weil nach dem Nachnamen kein % folgt, muss der Text dort enden.",
   merke:"Die Stelle des % entscheidet: '%x' heißt „endet mit x“, 'x%' heißt „beginnt mit x“, '%x%' heißt „enthält x“.",
   daten:(h,p,v)=>{ [`Eva ${p.nach}`, `Tom ${p.nach}`, `Ida ${p.nach}er`, `${p.nach} Meier`, `Mia ${p.nach}${v?"er":""}`, "Ben Muster"].forEach((n,i) => h.user(10+i, "test"+i, "Testdorf", {name:n})); }},
@@ -4402,6 +4575,7 @@ const IH_AUFTRAEGE = [
      [[v.mit], "So viele Fotos haben mindestens einen Like. Gesucht sind die übrigen."]];
   },
   sol:p=>[`SELECT photos.id, photos.description\nFROM photos LEFT JOIN likes ON photos.id = likes.photo_id\nWHERE photos.user_id = ${p.u4Id}\n  AND likes.id IS NULL`],
+  inhalt:p=>`SELECT photos.id FROM photos LEFT JOIN likes ON photos.id = likes.photo_id WHERE photos.user_id = ${p.u4Id} AND likes.id IS NULL`, soll:"photos.id",
   why:"LEFT JOIN behält auch Fotos ohne Like und füllt die Spalten von likes mit NULL. IS NULL lässt genau diese Fotos übrig.",
   merke:"Fragen mit „kein“, „ohne“ oder „noch nie“ löst du mit LEFT JOIN und IS NULL: erst alle behalten, dann die Zeilen ohne Partner auswählen."},
 
@@ -4475,6 +4649,7 @@ const IH_AUFTRAEGE = [
   },
   sol:p=>[`SELECT fan.username\nFROM users AS fan JOIN follows ON fan.id = follows.following_id\n  JOIN users AS star ON star.id = follows.follower_id\nWHERE star.username = '${p.f}'\n  AND fan.city = '${p.fStadt}'`,
           `SELECT fan.username\nFROM users AS fan, follows, users AS star\nWHERE fan.id = follows.following_id\n  AND star.id = follows.follower_id\n  AND star.username = '${p.f}'\n  AND fan.city = '${p.fStadt}'`],
+  inhalt:p=>`SELECT fan.username, fan.name, fan.id FROM users AS fan JOIN follows ON fan.id = follows.following_id JOIN users AS star ON star.id = follows.follower_id WHERE star.username = '${p.f}' AND fan.city = '${p.fStadt}'`, soll:"den username der Fans (nicht den des Mitglieds, dem sie folgen)",
   why:"fan und star sind dieselbe Tabelle in zwei Rollen. Die Tabelle follows sagt, welcher Fan zu welchem Star gehört.",
   merke:"Eine n:m-Beziehung kann auch eine Tabelle mit sich selbst verbinden. Dann kommt die Tabelle zweimal vor, und jede Rolle bekommt einen eigenen Aliasnamen.",
   daten:(h,p,v)=>{ h.user(p.fId, p.f, "Testdorf"); for (let i=1;i<=7;i++) h.user(500+i, "test"+i, i <= 5 ? p.fStadt : "Testdorf");
@@ -4499,6 +4674,7 @@ const IH_AUFTRAEGE = [
   },
   sol:p=>[`SELECT DISTINCT likes.user_id\nFROM likes JOIN tags ON likes.photo_id = tags.photo_id\nWHERE tags.name LIKE '%${p.tag}%'`,
           `SELECT DISTINCT likes.user_id\nFROM likes, tags\nWHERE likes.photo_id = tags.photo_id\n  AND tags.name LIKE '%${p.tag}%'`],
+  inhalt:p=>T_IH("werbung1").sol(p)[0], soll:"likes.user_id",
   why:"Ein Like und ein Hashtag gehören zusammen, wenn sie dasselbe Foto meinen. Allerdings trifft die Anzeige so fast alle Mitglieder. Im nächsten Auftrag grenzt du sie besser ein.",
   merke:"Zwei Tabellen lassen sich auch direkt verknüpfen, wenn beide einen Fremdschlüssel auf dieselbe dritte Tabelle haben, hier photo_id.",
   daten:(h,p,v)=>{ ihTagDaten(h, p, v ? {1:[1,1,1],2:[2],3:[3,3],4:[],5:[9]} : {1:[1,1],2:[1,2],3:[9],4:[3],5:[]}); }},
@@ -4519,6 +4695,7 @@ const IH_AUFTRAEGE = [
   },
   sol:p=>[`SELECT likes.user_id\nFROM likes JOIN tags ON likes.photo_id = tags.photo_id\nWHERE tags.name LIKE '%${p.tag}%'\nGROUP BY likes.user_id\nHAVING COUNT(*) >= 4`,
           `SELECT likes.user_id\nFROM likes, tags\nWHERE likes.photo_id = tags.photo_id\n  AND tags.name LIKE '%${p.tag}%'\nGROUP BY likes.user_id\nHAVING COUNT(*) >= 4`],
+  inhalt:p=>T_IH("werbung2").sol(p)[0], soll:"likes.user_id",
   why:"WHERE behält nur Likes zum Thema, GROUP BY sammelt sie für jedes Mitglied, und HAVING lässt nur die Mitglieder mit echtem Interesse übrig.",
   merke:"So arbeitet personalisierte Werbung: Aus vielen einzelnen Klicks wird berechnet, wofür sich jemand interessiert.",
   weiter:p=>["Probiere es in deinem Hub aus: Öffne im Menü die „Kampagnen“ und lege eine neue Anzeige für den Newsfeed an (Typ Photo, Priorität 0, damit sie vor den vorhandenen Anzeigen kommt). Füge deine Abfrage ein.",
@@ -4563,6 +4740,7 @@ const IH_AUFTRAEGE = [
       [v.stadt, "Du hast nur nach der Stadt gruppiert. Nimm auch gender und centimeters in GROUP BY auf."]];
   },
   sol:()=>["SELECT city, gender, centimeters\nFROM users\nGROUP BY city, gender, centimeters\nHAVING COUNT(*) = 1"],
+  inhalt:p=>T_IH("anonym").sol(p)[0], alle:true, soll:"city, gender und centimeters",
   why:"Jede dieser Zeilen gehört zu genau einem Mitglied. Wer jemanden kennt und die drei Angaben weiß, findet diese Person in der Liste sofort wieder. Laras Vorschlag ist also nicht anonym.",
   merke:"Daten sind nicht schon dann anonym, wenn der Name fehlt. Mehrere harmlose Angaben zusammen können eine Person eindeutig bestimmen.",
   weiter:()=>["Wie könnte Lara die Liste so vergröbern, dass kaum noch jemand eindeutig zu erkennen ist? Lass zum Beispiel eine Spalte weg und zähle noch einmal.",
@@ -4701,10 +4879,10 @@ function ihPruefeAbfrage(T, p, sql){
   const fehlt = T.tabellen.filter(t => !new RegExp("\\b" + t + "\\b", "i").test(s));
   if (fehlt.length) return {ok:false, msg:`In deiner Abfrage kommt die Tabelle ${fehlt.join(" und ")} nicht vor. Löse den Auftrag mit einer einzigen Abfrage${T.tabellen.length > 1 ? ", die die Tabellen verknüpft" : ""}.`};
   for (const v of [0, 1]) {
-    const d = ihTestDb(T, p, v), exp = run(T.sol(p)[0], d), got = run(s, d); d.close();
+    const d = ihTestDb(T, p, v), exp = run(T.sol(p)[0], d), got = run(s, d), inh = T.inhalt ? run(T.inhalt(p), d) : null; d.close();
     if (got.error) return {ok:false, msg:"Die Testdatenbank meldet: " + got.error};
     if (T.spalte && !got.cols.some(c => /^(user_id|id)$/i.test(c))) return {ok:false, msg:"InstaHub sucht im Ergebnis nach der Spalte user_id. Gib genau diese Spalte aus, sonst weiß es nicht, wem es die Anzeige zeigen soll."};
-    let ok;
+    let ok, zahl = false;
     if (T.art === "text") {
       const soll = norm(exp.rows[0][0]);
       ok = got.rows.length === 1 && got.rows[0].some(x => norm(x) === soll || norm(x) === "test " + soll);
@@ -4713,13 +4891,19 @@ function ihPruefeAbfrage(T, p, sql){
       ok = got.rows.length > 0 && got.rows[0].some(x => norm(x) === soll || norm(x) === "test " + soll);
     } else {
       const n = exp.rows.length;
-      ok = got.rows.length === n || (got.rows.length === 1 && got.cols.length === 1 && got.rows[0][0] === n);
+      zahl = got.rows.length === 1 && got.cols.length === 1 && got.rows[0][0] === n;   // SELECT COUNT(*) …
+      ok = got.rows.length === n || zahl;
     }
     if (!ok) return {ok:false, msg:(T.art === "erste"
       ? "In einer Testdatenbank mit anderen Daten steht bei dir nicht das Richtige in der obersten Zeile. Prüfe Verknüpfung, Gruppen und Sortierung (die größte Zahl zuerst)."
       : T.art === "text"
       ? "In einer Testdatenbank mit anderen Daten findet deine Abfrage nicht das Richtige. Prüfe die Verknüpfung und die Bedingung."
       : `In einer Testdatenbank mit anderen Daten liefert deine Abfrage ${got.rows.length} ${got.rows.length === 1 ? "Zeile" : "Zeilen"}, die Musterabfrage aber ${exp.rows.length}. Prüfe ${T.tabellen.length > 1 ? "die Verknüpfungen und " : ""}die Bedingungen.`) + (T.testHinweis ? " " + T.testHinweis : "")};
+    if (inh && !zahl) {
+      const spalte = (r, c) => r.rows.map(z => norm(z[c])).sort().join("\n"), ist = got.cols.map((_,c) => spalte(got, c));
+      const da = inh.cols.map((_,c) => ist.includes(spalte(inh, c)));
+      if (!(T.alle ? da.every(Boolean) : da.some(Boolean))) return {ok:false, msg:`Die Zahl der Zeilen stimmt, aber im Ergebnis steht nicht das Gesuchte. Gib ${T.soll} aus.`};
+    }
   }
   return {ok:true};
 }
@@ -5215,11 +5399,10 @@ function freeInit(){
   freeDb = freshDb(); freeStatus();
   $("#free-run").onclick = () => {
     const o=$("#free-out"); o.innerHTML="";
-    let res;
-    try { res = freeDb.exec($("#free-sql").value); }
-    catch(e){ o.append(resultTable({error: translateError(e.message)})); return; }
-    if (!res.length) { o.append(el("div",{class:"fb ok show"},"Ausgeführt. (Keine Ergebnistabelle – z. B. bei CREATE TABLE oder INSERT.)")); return; }
-    res.forEach(r => o.append(resultTable({cols:r.columns, rows:r.values})));
+    const sql = $("#free-sql").value, {alle, error} = runAlle(sql, freeDb);
+    if (error) { o.append(resultTable({error})); return; }
+    if (!alle.length) { o.append(el("div",{class:"fb ok show"}, sqlKern(sql) ? "Ausgeführt. (Keine Ergebnistabelle – z. B. bei CREATE TABLE oder INSERT.)" : "Das Feld ist noch leer.")); return; }
+    alle.forEach(r => o.append(resultTable(r)));
   };
   $("#free-reset").onclick = () => { freeDb.close(); freeDb = freshDb(); freeEmpty = false; freeStatus(); $("#free-out").innerHTML = ""; };
   $("#free-empty").onclick = () => { freeDb.close(); freeDb = new SQL.Database(); freeEmpty = true; freeStatus(); $("#free-out").innerHTML = ""; $("#free-sql").value = "CREATE TABLE Buch (\n  ISBN TEXT PRIMARY KEY,\n  Titel TEXT,\n  Autor TEXT,\n  Preis REAL\n);"; };
@@ -5230,9 +5413,9 @@ function freeInit(){
 /* ---------- Start ---------- */
 function b64ToBytes(b64){ const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
 initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
-  SQL = S; db = freshDb();
+  SQL = S; db = freshDb(); db.run("PRAGMA query_only = ON");
   $("#loading").remove();
-  nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent);
+  nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent); nfDb.run("PRAGMA query_only = ON");
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); });
   $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); fsReset(); updateCounts(); renderOverall(); renderAll(); } };
   renderStart(); renderConceptMap(); renderZusammenhang(); renderAll(); freeInit(); updateCounts();
