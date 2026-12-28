@@ -225,10 +225,6 @@ nav button.frei{margin-left:auto;color:var(--ac);font-weight:600}
 .subnav .b.primary .count{background:rgba(255,255,255,.25);color:#fff}
 .area-head .b.primary{background:var(--ac);border-color:var(--ac)}
 details.daten{margin-top:12px}
-.gruppen{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.gruppe{border-left:4px solid var(--gc);padding:2px 0 2px 10px}
-.gruppe-t{font-size:.78rem;font-weight:700;color:var(--gc);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
-.gruppe .b.primary{background:var(--gc);border-color:var(--gc)}
 .api{font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0 10px}
 .mc{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .mc-opt{text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;cursor:pointer;font-size:.95rem;font-family:inherit}
@@ -361,6 +357,29 @@ button.b.fs-plus{border-style:dashed;min-height:56px}
 table.fs-eins td.fs-fest{padding:4px 8px}
 table.fs-eins input{min-width:70px}
 textarea.sql.fs-ta{font-family:inherit;min-height:120px}
+/* ---------- Pflicht und Zusatz, Startseite ---------- */
+.aufgabenreihe{margin-bottom:14px}
+.aufgabenreihe .pills{margin-bottom:0}
+.reihe-t{font-size:.9rem;margin-bottom:6px;color:var(--muted)}
+.reihe-t b{color:var(--ink)}
+.aufgabenreihe.pflicht .reihe-t b{background:var(--ink);color:#fff;border-radius:4px;padding:1px 7px;font-size:.8rem}
+.reihe-s{margin-left:10px}
+.bereich-nav{margin:12px 0 4px}
+.bereich-nav .typen{margin-top:6px}
+.bereich-nav .wahl{margin-bottom:6px}
+.bereich-nav .b.primary .count{background:rgba(255,255,255,.25);color:#fff}
+.weg-start{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap}
+button.b.gross{font-size:1.15rem;font-weight:700;padding:13px 26px;border-radius:8px}
+.weg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:800px){.weg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.weg{grid-template-columns:1fr}}
+.weg-st{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--ac);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}
+.weg-st:hover{background:var(--bg)}
+.weg-st.dran{border-color:var(--ac);box-shadow:0 0 0 2px var(--bg)}
+.weg-st.fertig{background:var(--ok-soft)}
+.weg-b{font-size:.78rem;font-weight:600;color:var(--ac)}
+.weg-t{font-weight:700}
+.weg-s{font-size:.85rem;margin-top:auto;padding-top:4px}
 /* GK/LK-Schalter */
 .kurs{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
 .kurs-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f7f7f4}
@@ -400,13 +419,14 @@ body.gk .nur-lk{display:none!important}
   <div id="loading" class="card">Datenbank wird geladen …</div>
 
   <section id="tab-start" hidden>
+    <div class="card" id="weg"></div>
     <details class="card aufbau">
       <summary><h2>So ist die Übung aufgebaut</h2></summary>
-      <p>Die Übung hat vier Bereiche. Sie gehören zusammen: Im Mittelpunkt steht SQL.</p>
+      <p>Die Übung hat vier Bereiche. Sie gehören zusammen: Im Mittelpunkt steht SQL. In jedem Bereich gibt es wenige Pflichtaufgaben, die du der Reihe nach löst, und Zusatzaufgaben zum Vertiefen.</p>
       <div class="zus" id="zus"></div>
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel direkt an der Tabelle üben.</li>
-        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Jede Stufe beginnt mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>. Darunter zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>. Darunter zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Im Projekt Fahrschule machst du beides selbst, vom Text bis zur 3. NF. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
@@ -414,7 +434,6 @@ body.gk .nur-lk{display:none!important}
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline (nur für die InstaHub-Aufträge brauchst du Internet).</p>
-      <div id="overall"></div>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
     </details>
     <div class="card">
@@ -1515,7 +1534,6 @@ const ENTWURF = [
    merke:"INSERT INTO Tabelle (Attribute) VALUES (Werte) fügt ein Tupel ein. Texte stehen in Anführungszeichen, Kommazahlen mit Punkt. Für den Fremdschlüssel trägt man den Primärschlüsselwert des Partners ein (Seitenwind = 2)."}
  ]}
 ];
-const ENTWURF_GRUPPEN = {er:{t:"ER-Modell", c:"#7a2e9a"}, nf:{t:"Normalisierung", c:"#8a5a00"}, ddl:{t:"Brücke zu SQL", c:"#0f6e6e"}};
 
 </script>
 
@@ -2069,7 +2087,6 @@ const fsKopie = x => JSON.parse(JSON.stringify(x));
 /* =====================================================================
    Aufgaben
    ===================================================================== */
-ENTWURF_GRUPPEN.fs = {t:"Projekt Fahrschule: vom Text bis zur 3. NF", c:"#1d5fa8"};
 ENTWURF.push(
  {key:"fs-er", gruppe:"fs", merke:"er", label:"1 Vom Text zum ER-Diagramm", items:[
   {type:"fs", art:"er", teil:1, frage:"Lies den Text und zeichne das passende ER-Diagramm. Entscheide selbst, was ein Entitätstyp, ein Attribut und ein Beziehungstyp ist. Nicht jedes Wort gehört ins Diagramm.",
@@ -2860,7 +2877,7 @@ function applyKurs(){
 function setKurs(k){
   KURS = k; try { localStorage.setItem(KURS_STORE, k); } catch(e) {}
   applyKurs();
-  if (typeof SQL !== "undefined" && SQL) { renderConceptMap(); renderAll(); updateCounts(); renderOverall(); }
+  if (typeof SQL !== "undefined" && SQL) { renderConceptMap(); renderAll(); updateCounts(); renderWeg(); }
 }
 const lkTag = () => el("span",{class:"lk-tag", title:"Nur im Leistungskurs verpflichtend"},"LK");
 const lkHinweis = text => el("div",{class:"lk-hinweis"}, el("b",{},"LK-Zusatz: "), text);
@@ -2874,7 +2891,7 @@ let prog = {};
 try { prog = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { prog = {}; }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(prog)); } catch(e){} };
 const isDone = (sec,i) => !!(prog[sec] && prog[sec][i]);
-const markDone = (sec,i) => { (prog[sec] ||= {})[i] = 1; save(); updateCounts(); };
+const markDone = (sec,i) => { (prog[sec] ||= {})[i] = 1; if (!/^(bluete:|ih$)/.test(sec)) prog.zuletzt = [sec, i]; save(); updateCounts(); };
 
 /* ---------- SQL ausführen ----------
    run(sql) nutzt die gemeinsame Datenbank db. Sie ist schreibgeschützt (query_only).
@@ -3074,14 +3091,18 @@ function renderZusammenhang(){
 function showTab(name){
   TABS.forEach(t => { $("#tab-"+t).hidden = t !== name; });
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  if (name === "start") renderOverall();
+  if (name === "start") renderWeg();
 }
 /* Sprungziele, z. B. aus der Concept Map: "sql/2/bau", "entwurf/er-kard", "java/j-sicher" */
 function go(route){
   const legacy = {begriffe:"grundlagen", bau:"sql//bau", vor:"sql//vor", fehler:"sql//fehler"};
   const [area, a, b] = (legacy[route] || route).split("/");
-  if (area === "sql") { if (a) setStufe(+a); if (b && sqlTypen().includes(b)) sqlState.typ = b; sqlRender(); }
-  if ((area === "entwurf" || area === "java") && a) { areaState[area].sub = a; renderArea(area); }
+  const ziel = (sec, ids) => oeffne(sec, ids.filter(i => istPflicht(sec, i)).sort((x,y) => nr(sec,x) - nr(sec,y))[0] ?? ids[0]);   // leichteste Pflichtaufgabe zuerst
+  if (area === "sql") {
+    if (b) return ziel(b, sqlIds(b, +a || sqlState.stufe));
+    if (a) return oeffneStation(stationSql(+a));
+  }
+  if ((area === "entwurf" || area === "java") && a) return ziel(area+":"+a, subVon(area+":"+a).items.map((_,i)=>i));
   if (area === "blueten" && a) { const k = BLUETEN.findIndex(B => B.key === a); if (k >= 0) { blState.b = k; bluetenRender(); } }
   showTab(area);
 }
@@ -3096,38 +3117,13 @@ function routeLabel(route){
   return s;
 }
 const doneCount = sec => Object.keys(prog[sec]||{}).length;
-function sqlDoneTotal(stufe){
-  let d = 0, n = 0;
-  [["erkunden",ERKUNDEN],["bau",BAU],["vor",VOR],["fehler",FEHLER],["beurteilen",BEURTEIL]].forEach(([sec,arr]) => arr.forEach((x,i) => { if (stufe && x.stufe !== stufe) return; n++; if (isDone(sec,i)) d++; }));
-  if (!stufe || stufe === 2) { n += PSV.length; d += doneCount("psv"); }
-  return [d, n];
-}
-function areaDoneTotal(area){
-  const subs = area === "java" ? JAVA : ENTWURF; let d = 0, n = 0;
-  subs.forEach(s => { if (s.lk && GK()) return; n += s.items.length; d += doneCount(area+":"+s.key); });
-  return [d, n];
-}
 function updateCounts(){
   const f = ([d,n]) => `${d}/${n}`;
-  $("#c-grundlagen").textContent = `${doneCount("begriffe")}/${B_TOTAL()}`;
-  $("#c-sql").textContent = f(sqlDoneTotal());
-  $("#c-entwurf").textContent = f(areaDoneTotal("entwurf"));
-  $("#c-java").textContent = f(areaDoneTotal("java"));
+  ["grundlagen","sql","entwurf","java"].forEach(a => { const p = areaPflicht(a), c = $("#c-"+a); c.textContent = p.length ? standText(p) : ""; c.hidden = !p.length; c.title = "gelöste Pflichtaufgaben"; });
   $("#c-blueten").textContent = f(bluetenDoneTotal());
   $("#c-instahub").textContent = f(ihDoneTotal());
   if (!$("#tab-sql").hidden) sqlHeadRender();
-  if (!$("#tab-entwurf").hidden || !$("#tab-java").hidden) document.querySelectorAll(".subcount").forEach(s => { const [a,k] = s.dataset.k.split("|"); const sub=(a==="java"?JAVA:ENTWURF).find(x=>x.key===k); s.textContent = `${doneCount(a+":"+k)}/${sub.items.length}`; });
-}
-function renderOverall(){
-  const parts = [[doneCount("begriffe"), B_TOTAL()], sqlDoneTotal(), areaDoneTotal("entwurf"), GK() ? [0,0] : areaDoneTotal("java"), bluetenDoneTotal(), ihDoneTotal()];
-  const done = parts.reduce((s,p)=>s+p[0],0), total = parts.reduce((s,p)=>s+p[1],0);
-  const o = $("#overall"); o.innerHTML = "";
-  o.append(el("div",{class:"small"}, `Gelöst: ${done} von ${total} Aufgaben`),
-           el("div",{class:"progressbar"}, el("div",{style:`width:${Math.round(100*done/total)}%`})));
-}
-function pills(sec, list, cur, onPick){
-  return el("div",{class:"pills"}, list.map((_,i) =>
-    el("button",{class:"pill"+(i===cur?" current":"")+(isDone(sec,i)?" done":""), title:list[i].topic||"", onclick:()=>onPick(i)}, String(i+1))));
+  document.querySelectorAll(".bereich-nav").forEach(b => b.replaceWith(bereichNav(b.dataset.a)));
 }
 function navBtns(i, n, go){
   return [ el("button",{class:"b", onclick:()=>go(i-1), ...(i===0?{disabled:""}:{})},"← Zurück"),
@@ -3137,52 +3133,25 @@ function navBtns(i, n, go){
 /* ---------- Bereich 2: SQL-Stufenleiter ---------- */
 const TYPNAMEN = {erkunden:"Erkunden", bau:"Abfragen bauen", vor:"Ergebnis vorhersagen", fehler:"Fehler finden", beurteilen:"Abfragen beurteilen", psv:"Projektion, Selektion, Verbund"};
 const sqlState = {stufe:1, typ:"erkunden"};
-const stageIdx = arr => arr.map((_,i)=>i).filter(i => arr[i].stufe === sqlState.stufe);
-const posS = (arr, gi) => stageIdx(arr).indexOf(gi) + 1;
-function pillsS(sec, arr, cur, onPick){
-  return el("div",{class:"pills"}, stageIdx(arr).map((gi,k) =>
-    el("button",{class:"pill"+(gi===cur?" current":"")+(isDone(sec,gi)?" done":""), title:arr[gi].topic, onclick:()=>onPick(gi)}, String(k+1))));
-}
-function navS(arr, cur, go){
-  const ids = stageIdx(arr), k = ids.indexOf(cur);
-  return navBtns(k, ids.length, j => go(ids[j]));
-}
-function sqlTypen(){
-  const t = [];
-  if (ERKUNDEN.some(x=>x.stufe===sqlState.stufe)) t.push("erkunden");
-  if (BAU.some(x=>x.stufe===sqlState.stufe)) t.push("bau");
-  if (VOR.some(x=>x.stufe===sqlState.stufe)) t.push("vor");
-  if (FEHLER.some(x=>x.stufe===sqlState.stufe)) t.push("fehler");
-  if (BEURTEIL.some(x=>x.stufe===sqlState.stufe)) t.push("beurteilen");
-  if (sqlState.stufe === 2) t.push("psv");
-  return t;
-}
-function setStufe(s){
-  sqlState.stufe = s;
-  const fix = (arr, i) => arr[i] && arr[i].stufe === s ? i : (stageIdx(arr)[0] ?? 0);
-  bauIdx = fix(BAU, bauIdx); vorIdx = fix(VOR, vorIdx); fIdx = fix(FEHLER, fIdx); bIdx = fix(BEURTEIL, bIdx); eIdx = fix(ERKUNDEN, eIdx);
-  if (!sqlTypen().includes(sqlState.typ)) sqlState.typ = sqlTypen()[0];
-}
+/* Stufe wechseln (Sprung zu einem Bild): erste offene Pflichtaufgabe der Stufe */
+function setStufe(s){ if (s !== sqlState.stufe) setzeAufgabe(...ersteOffene(pflichtVon(stationSql(s)))); }
 function sqlHeadRender(){
   const h = $("#sql-head"); h.innerHTML = "";
   const S = STUFEN[sqlState.stufe-1];
   const leiter = el("div",{class:"leiter"}, STUFEN.map(st => {
-    const [d,n] = sqlDoneTotal(st.n);
-    return el("button",{class:"stufe"+(st.n===sqlState.stufe?" current":"")+(st.n===5?" mix":"")+(d===n?" fertig":""), style:`--h:${st.n===5?4:st.n}`, onclick:()=>{ setStufe(st.n); sqlRender(); }},
+    const [d,n] = stand(pflichtVon(stationSql(st.n)));
+    return el("button",{class:"stufe"+(st.n===sqlState.stufe?" current":"")+(st.n===5?" mix":"")+(d===n?" fertig":""), style:`--h:${st.n===5?4:st.n}`, onclick:()=>oeffneStation(stationSql(st.n))},
       el("span",{class:"st-nr"}, st.n===5 ? "★ Gemischt" : `Stufe ${st.n}`),
       el("span",{class:"st-t"}, st.n===5 ? "alle Stufen" : st.t),
-      el("span",{class:"st-p"}, `${d}/${n}`));
+      el("span",{class:"st-p"}, `Pflicht ${d}/${n}`));
   }));
-  const typen = sqlTypen();
-  const cnt = typ => { const arr = {erkunden:ERKUNDEN, bau:BAU, vor:VOR, fehler:FEHLER, beurteilen:BEURTEIL}[typ]; if (typ==="psv") return `${doneCount("psv")}/${PSV.length}`; const ids = stageIdx(arr); return `${ids.filter(i=>isDone(typ,i)).length}/${ids.length}`; };
-  const tabs = el("div",{class:"subnav"}, typen.map(typ => el("button",{class:"b"+(sqlState.typ===typ?" primary":""), onclick:()=>{ sqlState.typ = typ; sqlRender(); }}, TYPNAMEN[typ], " ", el("span",{class:"count"}, cnt(typ)))));
   const daten = datenDetails();
   h.append(areaHead("sql", el("div",{},
     el("p",{class:"small muted", style:"margin:8px 0 4px"},"Die Stufen bauen aufeinander auf. Was du in Stufe 1 gelernt hast, brauchst du in allen weiteren Stufen."),
     leiter,
     el("div",{class:"stufe-info"}, el("b",{}, sqlState.stufe===5 ? "Gemischte Runde: " : `Stufe ${S.n} – ${S.t.replace(/^\+ /,"")}: `), S.k, el("br"), el("span",{class:"muted"}, "Du brauchst: " + S.need + "."),
-      sqlState.stufe<=4 ? el("div",{style:"margin-top:4px"}, "Danach geht es weiter mit den ", el("button",{class:"chip", style:"--ac:#b4500f;--bg:#fdf1e8", onclick:()=>ihZuStufe(sqlState.stufe)}, `InstaHub-Aufträgen · Stufe ${sqlState.stufe}`)) : null),
-    tabs, typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), vzKasten(String(sqlState.stufe)), daten)));
+      sqlState.stufe<=4 ? el("div",{style:"margin-top:4px"}, "Dazu passen, wenn sie im Unterricht dran sind: ", el("button",{class:"chip", style:"--ac:#b4500f;--bg:#fdf1e8", onclick:()=>ihZuStufe(sqlState.stufe)}, `InstaHub-Aufträge · Stufe ${sqlState.stufe}`)) : null),
+    bereichNav("sql"), typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), vzKasten(String(sqlState.stufe)), daten)));
 }
 function sqlRender(){
   sqlHeadRender();
@@ -3195,9 +3164,9 @@ function psvRender(){
   const root = $("#sql-body"); root.innerHTML = "";
   const T = PSV[psvIdx], st = psvState[psvIdx] ||= {};
   const card = el("div",{class:"card"});
-  card.append(pills("psv", PSV, psvIdx, i=>{psvIdx=i; psvRender();}),
+  card.append(leiste("psv", psvIdx),
     el("div",{class:"topic"},"Projektion · Selektion · Verbund"),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${psvIdx+1}: `), "Welcher Teil der Abfrage ist Projektion, welcher Selektion, welcher Verbund?"));
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("psv", psvIdx)}: `), "Welcher Teil der Abfrage ist Projektion, welcher Selektion, welcher Verbund?"));
   const box = el("div",{class:"psv"});
   T.sql.forEach(([txt, lab], k) => {
     const row = el("div",{class:"psv-row"}, el("code",{class:"sql"}, txt));
@@ -3210,8 +3179,8 @@ function psvRender(){
   });
   card.append(box);
   const all = T.sql.every(([_,lab],k) => !lab || st[k]===lab);
-  if (all) { const f = el("div",{}); okFb(f, "Alles richtig zugeordnet.", "", T.merke); card.append(f); if (!isDone("psv",psvIdx)) { markDone("psv", psvIdx); } }
-  card.append(el("div",{class:"btns"}, ...navBtns(psvIdx, PSV.length, i=>{psvIdx=i; psvRender();})));
+  if (all) { const f = el("div",{}); okFb(f, "Alles richtig zugeordnet.", "", T.merke); card.append(f); if (!isDone("psv",psvIdx)) { markDone("psv", psvIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("psv", psvIdx)); } }
+  card.append(el("div",{class:"btns"}, ...weiterBtns("psv", psvIdx)));
   root.append(card);
 }
 
@@ -3222,29 +3191,20 @@ function renderArea(area){
   const subs = area === "java" ? JAVA : ENTWURF, S = areaState[area];
   const sub = subs.find(s=>s.key===S.sub), i = S.idx[sub.key] || 0, item = sub.items[i];
   const sec = area+":"+sub.key;
-  const subBtn = s => el("button",{class:"b"+(S.sub===s.key?" primary":""), onclick:()=>{ S.sub=s.key; renderArea(area); }}, s.label, s.zusatz ? " (Zusatz)" : "", (s.lk && GK() && area !== "java") ? lkTag() : null, " ", el("span",{class:"count subcount", "data-k":area+"|"+s.key}, `${doneCount(area+":"+s.key)}/${s.items.length}`));
-  let nav;
-  if (area === "entwurf") {
-    nav = el("div",{class:"gruppen"}, Object.entries(ENTWURF_GRUPPEN).map(([g,G]) =>
-      el("div",{class:"gruppe", style:`--gc:${G.c}`}, el("div",{class:"gruppe-t"}, G.t), el("div",{class:"subnav"}, subs.filter(s=>s.gruppe===g).map(subBtn)))));
-    nav = el("div",{}, nav, sub.gruppe === "fs" ? null : datenDetails());
-  } else {
-    nav = el("div",{}, el("div",{class:"api"}, el("b",{},"Kurzübersicht: "),
+  const nav = el("div",{}, area === "java" ? el("div",{class:"api"}, el("b",{},"Kurzübersicht: "),
       el("code",{class:"sql"},"DatabaseConnector"), ": executeStatement(String sql), getCurrentQueryResult(), getErrorMessage(), close() · ",
-      el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()"),
-      el("div",{class:"subnav"}, subs.map(subBtn)), datenDetails());
-  }
+      el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()") : null,
+    bereichNav(area), sub.gruppe === "fs" ? null : datenDetails());
   root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.merke || sub.gruppe]), area === "entwurf" ? vzKasten(sub.merke || sub.gruppe) : null)));
   const card = el("div",{class:"card"});
-  const goI = j => { S.idx[sub.key] = j; renderArea(area); };
-  card.append(el("div",{class:"pills"}, sub.items.map((_,k) => el("button",{class:"pill"+(k===i?" current":"")+(isDone(sec,k)?" done":""), onclick:()=>goI(k)}, String(k+1)))));
+  card.append(leiste(sec, i));
   if (area === "java" && GK()) card.append(lkHinweis("Die Anbindung an Java mit DatabaseConnector und QueryResult machen wir im Leistungskurs. Im Grundkurs kannst du den Bereich freiwillig ausprobieren."));
   else if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
-  const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".pills").children[i].classList.add("done"); } };
-  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, fs:itemFs, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, i, () => renderArea(area));
-  card.append(el("div",{class:"btns"}, ...navBtns(i, sub.items.length, goI)));
+  const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".aufgabenreihe").replaceWith(leiste(sec, i)); } };
+  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, fs:itemFs, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, nr(sec,i)-1, () => renderArea(area));   // Nummer in der Pflicht- oder Zusatzreihe
+  card.append(el("div",{class:"btns"}, ...weiterBtns(sec, i)));
   root.append(card);
 }
 function kontext(card, item){
@@ -3578,8 +3538,8 @@ function bauRender(){
     st = bauState[bauIdx] = {pool:all, answer:[], caret:0, free:false, text:""};
   }
   const card = el("div",{class:"card"});
-  card.append(pillsS("bau", BAU, bauIdx, i=>{bauIdx=i; bauRender();}));
-  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(BAU,bauIdx)}: `), T.task));
+  card.append(leiste("bau", bauIdx));
+  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("bau", bauIdx)}: `), T.task));
 
   const fb = el("div",{class:"fb"});
   const out = el("div",{});
@@ -3630,10 +3590,10 @@ function bauRender(){
     el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; bauRender(); }}, st.free ? "Mit Bausteinen arbeiten" : "Selbst schreiben"),
     el("button",{class:"b", onclick:()=>hint.classList.toggle("show")},"Tipp"),
     el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
-    ...navS(BAU, bauIdx, i=>{bauIdx=i; bauRender();})
+    ...weiterBtns("bau", bauIdx)
   ), hint, fb, out);
   root.append(card);
-  function bauRenderPills(){ const p = card.querySelector(".pills"); p.replaceWith(pillsS("bau", BAU, bauIdx, i=>{bauIdx=i; bauRender();})); }
+  function bauRenderPills(){ card.querySelector(".aufgabenreihe").replaceWith(leiste("bau", bauIdx)); }
 }
 
 /* ---------- Ergebnis vorhersagen ---------- */
@@ -3644,9 +3604,9 @@ function vorRender(){
   const exp = run(T.sql);
   let st = vorState[vorIdx] ||= {rows:[Array(exp.cols.length).fill("")]};
   const card = el("div",{class:"card"});
-  card.append(pillsS("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
+  card.append(leiste("vor", vorIdx));
   card.append(el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(VOR,vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (oben „Relationenschema und Tabelleninhalte anzeigen“), nicht durch Ausprobieren."),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("vor", vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (oben „Relationenschema und Tabelleninhalte anzeigen“), nicht durch Ausprobieren."),
     el("pre",{class:"sql"}, T.sql));
   if (T.note) card.append(el("div",{class:"small muted"}, T.note));
 
@@ -3706,12 +3666,12 @@ function vorRender(){
         ? "Noch nicht richtig: Die Anzahl der Zeilen stimmt nicht."
         : (c.art === "reihenfolge" ? "Die Zeilen stimmen, aber die Reihenfolge nicht. Achte auf ORDER BY." : "Noch nicht richtig. Rot markierte Zeilen bzw. Zellen stimmen nicht.");
     }
-    card.querySelector(".pills").replaceWith(pillsS("vor", VOR, vorIdx, i=>{vorIdx=i; vorRender();}));
+    card.querySelector(".aufgabenreihe").replaceWith(leiste("vor", vorIdx));
   };
   card.append(el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:check},"Prüfen"),
     el("button",{class:"b", onclick:()=>{ right.innerHTML=""; right.append(el("div",{class:"zone-label"},"Tatsächliches Ergebnis"), resultTable(exp)); }},"Lösung zeigen"),
-    ...navS(VOR, vorIdx, i=>{vorIdx=i; vorRender();})), fb);
+    ...weiterBtns("vor", vorIdx)), fb);
   root.append(card);
 }
 
@@ -3723,9 +3683,9 @@ function fehlerRender(){
   const wrongSql = T.chunks.map(c=>c[0]).join(" ");
   let st = fState[fIdx] ||= {found:false, misses:[], text:wrongSql, auf1:false, auf2:false};
   const card = el("div",{class:"card"});
-  card.append(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
+  card.append(leiste("fehler", fIdx));
   card.append(el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(FEHLER,fIdx)}: `), T.task),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("fehler", fIdx)}: `), T.task),
     el("div",{class:"small muted"},"Schritt 1: Klicke auf die Stelle, an der der Fehler liegt."));
 
   const aufgeloest = () => st.auf1 || st.auf2;
@@ -3778,11 +3738,11 @@ function fehlerRender(){
       if (c.ok) { okFb(fb2, "Richtig korrigiert!", (c.hinweis ? c.hinweis + " " : "") + (fertig() ? "" : aufgeloest() ? "Weil du vorher aufgelöst hast, zählt die Aufgabe noch nicht als gelöst. Klicke oben auf „Noch einmal selbst versuchen“." : st.found ? "Wähle in Schritt 2 noch die passende Erklärung." : "Markiere in Schritt 1 noch die Fehlerstelle."), T.merke); if (fertig()) markDone("fehler", fIdx); }
       else badFb(fb2, c);
       if (got && !got.error) out2.append(resultTable(got));
-      card.querySelector(".pills").replaceWith(pillsS("fehler", FEHLER, fIdx, i=>{fIdx=i; fehlerRender();}));
+      card.querySelector(".aufgabenreihe").replaceWith(leiste("fehler", fIdx));
     }},"Korrektur prüfen"),
     el("button",{class:"b", onclick:()=>{ st.text=wrongSql; ta.value=wrongSql; }},"Zurücksetzen"),
     el("button",{class:"b", onclick:()=>{ fb2.className="fb info show"; fb2.innerHTML=""; fb2.append("Eine mögliche Korrektur:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
-    ...navS(FEHLER, fIdx, i=>{fIdx=i; fehlerRender();})), fb2, out2);
+    ...weiterBtns("fehler", fIdx)), fb2, out2);
   root.append(card);
 }
 
@@ -3871,10 +3831,10 @@ function erkRender(){
   const T = ERKUNDEN[eIdx], root = $("#sql-body"); root.innerHTML = "";
   const st = erkState[eIdx] ||= {};
   const card = el("div",{class:"card"});
-  card.append(pillsS("erkunden", ERKUNDEN, eIdx, i=>{eIdx=i; erkRender();}));
-  card.append(el("div",{class:"small muted"}, `Aufgabe ${posS(ERKUNDEN,eIdx)}: Erst ausprobieren, dann die Regel finden.`));
-  erkundenCore(card, T, st, () => { if (!isDone("erkunden", eIdx)) { markDone("erkunden", eIdx); card.querySelector(".pills").replaceWith(pillsS("erkunden", ERKUNDEN, eIdx, i=>{eIdx=i; erkRender();})); } }, erkRender, MERKEKASTEN.sql[T.stufe]);
-  card.append(el("div",{class:"btns"}, ...navS(ERKUNDEN, eIdx, i=>{eIdx=i; erkRender();})));
+  card.append(leiste("erkunden", eIdx));
+  card.append(el("div",{class:"small muted"}, `Aufgabe ${nr("erkunden", eIdx)}: Erst ausprobieren, dann die Regel finden.`));
+  erkundenCore(card, T, st, () => { if (!isDone("erkunden", eIdx)) { markDone("erkunden", eIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("erkunden", eIdx)); } }, erkRender, MERKEKASTEN.sql[T.stufe]);
+  card.append(el("div",{class:"btns"}, ...weiterBtns("erkunden", eIdx)));
   root.append(card);
 }
 
@@ -3886,8 +3846,8 @@ function beurtRender(){
   const st = beurtState[bIdx] ||= {sel:{}, out:{}, text:T.sql || ""};
   const card = el("div",{class:"card"});
   const rerender = () => beurtRender();
-  card.append(pillsS("beurteilen", BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();}));
-  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${posS(BEURTEIL,bIdx)}: `), T.task));
+  card.append(leiste("beurteilen", bIdx));
+  card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("beurteilen", bIdx)}: `), T.task));
   const listeOk = () => T.rows.every((r,k) => st.sel[k] === r.ok);
   const zeile = (r, k, kopf) => {
     const row = el("div",{class:"liste-row"}, kopf,
@@ -3905,7 +3865,7 @@ function beurtRender(){
       box.append(zeile(r, k, kopf));
     });
     card.append(box);
-    if (listeOk()) { const f = el("div",{}); okFb(f, "Alles richtig beurteilt.", "", T.merke); card.append(f); if (!isDone("beurteilen", bIdx)) markDone("beurteilen", bIdx); }
+    if (listeOk()) { const f = el("div",{}); okFb(f, "Alles richtig beurteilt.", "", T.merke); card.append(f); if (!isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("beurteilen", bIdx)); } }
   } else {
     const modDb = () => { const d = freshDb(); d.run(T.extraSql); return d; };
     const runMod = sql => { const d = modDb(); const r = run(sql, d); d.close(); return r; };
@@ -3928,19 +3888,18 @@ function beurtRender(){
     card.append(ta, el("div",{class:"btns"},
       el("button",{class:"b primary", onclick:()=>{
         const c = pruefe(T, st.text, T.extraSql), got = c.got; out3.innerHTML = "";
-        if (c.ok) { okFb(fb, "Richtig verbessert!", (c.hinweis ? c.hinweis + " " : "") + (listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen."), T.merke); if (listeOk() && !isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".pills").replaceWith(pillsS("beurteilen", BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();})); } }
+        if (c.ok) { okFb(fb, "Richtig verbessert!", (c.hinweis ? c.hinweis + " " : "") + (listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen."), T.merke); if (listeOk() && !isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("beurteilen", bIdx)); } }
         else badFb(fb, c);
         if (got && !got.error) out3.append(el("div",{class:"zone-label"},"Ergebnis mit den zusätzlichen Datensätzen"), resultTable(got));
       }},"Verbesserung prüfen"),
       el("button",{class:"b", onclick:()=>{ st.text=T.sql; ta.value=T.sql; }},"Zurücksetzen"),
       el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen")), fb, out3);
   }
-  card.append(el("div",{class:"btns"}, ...navS(BEURTEIL, bIdx, i=>{bIdx=i; beurtRender();})));
+  card.append(el("div",{class:"btns"}, ...weiterBtns("beurteilen", bIdx)));
   root.append(card);
 }
 
 /* ---------- Grundbegriffe ---------- */
-const B_TOTAL = () => KLICK.length + DETEKTIV.length + 1 + SCHEMA_BAU.length + 1;
 const B_SUBS = [["klick","An der Tabelle zeigen"],["detektiv","Schlüssel-Detektiv"],["fk","Fremdschlüssel verbinden"],["schema","Schema notieren"],["zuordnen","Begriffe zuordnen"]];
 let bSub = "klick", kIdx = 0, dIdx = 0, sIdx = 0;
 const bState = {klick:{}, det:{}, fk:{links:[], sel:null, msg:null}, schema:{}, zu:{}};
@@ -3955,7 +3914,7 @@ function begriffeRender(){
   const head = el("div",{class:"card"},
     el("h2",{},"Grundbegriffe relationaler Datenbanken"),
     el("p",{class:"small muted"},"Relation, Attribut, Tupel, Attributwert, Primär- und Fremdschlüssel, Relationenschema – an der Buchhandlung geübt."),
-    el("div",{class:"subnav"}, B_SUBS.map(([k,l]) => el("button",{class:"b"+(bSub===k?" primary":""), onclick:()=>{bSub=k; begriffeRender();}}, l))),
+    bereichNav("grundlagen"),
     merkeKasten(MERKEKASTEN.grundlagen));
   root.append(head);
   ({klick:klickRender, detektiv:detRender, fk:fkRender, schema:schemaRender, zuordnen:zuRender})[bSub](root);
@@ -3965,8 +3924,8 @@ function begriffeRender(){
 function klickRender(root){
   const T = KLICK[kIdx], st = bState.klick[kIdx] ||= {done:false, msg:null};
   const card = el("div",{class:"card"});
-  card.append(el("div",{class:"pills"}, KLICK.map((_,i)=>el("button",{class:"pill"+(i===kIdx?" current":"")+(isDone("begriffe","k"+i)?" done":""), onclick:()=>{kIdx=i; begriffeRender();}}, String(i+1)))));
-  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${kIdx+1}: `), T.ask));
+  card.append(leiste("begriffe", "k"+kIdx));
+  card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("begriffe", "k"+kIdx)}: `), T.ask));
   const res = run(`SELECT * FROM ${T.table}`);
   const tbl = el("table",{class:"res klick"});
   const fb = el("div",{class:"fb"});
@@ -3982,7 +3941,7 @@ function klickRender(root){
     }
     tbl.querySelectorAll(".sel-ok,.sel-bad").forEach(n=>n.classList.remove("sel-ok","sel-bad"));
     node.classList.add(ok ? "sel-ok" : "sel-bad");
-    if (ok) { st.done = true; markDone("begriffe","k"+kIdx); okFb(fb, "Richtig.", T.ok, T.merke); card.querySelector(".pills").replaceWith(el("div",{class:"pills"}, KLICK.map((_,i)=>el("button",{class:"pill"+(i===kIdx?" current":"")+(isDone("begriffe","k"+i)?" done":""), onclick:()=>{kIdx=i; begriffeRender();}}, String(i+1))))); }
+    if (ok) { st.done = true; markDone("begriffe","k"+kIdx); okFb(fb, "Richtig.", T.ok, T.merke); card.querySelector(".aufgabenreihe").replaceWith(leiste("begriffe", "k"+kIdx)); }
     else { fb.className="fb bad show"; fb.textContent = kind !== t.type ? `Das ist ${typeName[kind]}. Gesucht ist ${typeName[t.type]}.` : "Richtige Art, aber nicht das gesuchte Element. Versuch es noch einmal."; }
   };
   const cap = el("caption",{class:"klickable", onclick:e=>handle("rel",{},e.currentTarget)}, T.table);
@@ -3994,7 +3953,7 @@ function klickRender(root){
     r.forEach((v,ci) => tr.append(el("td",{class:"klickable"+(v===null?" null":""), onclick:e=>{e.stopPropagation(); handle("value",{row:r,col:res.cols[ci],v},e.currentTarget);}}, v===null?"NULL":fmt(v))));
     tbl.append(tr);
   });
-  card.append(el("div",{class:"res-wrap"}, tbl), fb, el("div",{class:"btns"}, ...navBtns(kIdx, KLICK.length, i=>{kIdx=i; begriffeRender();})));
+  card.append(el("div",{class:"res-wrap"}, tbl), fb, el("div",{class:"btns"}, ...weiterBtns("begriffe", "k"+kIdx)));
   root.append(card);
 }
 
@@ -4002,7 +3961,7 @@ function klickRender(root){
 function detRender(root){
   const D = DETEKTIV[dIdx], st = bState.det[dIdx] ||= {};
   const card = el("div",{class:"card"});
-  card.append(el("div",{class:"pills"}, DETEKTIV.map((d,i)=>el("button",{class:"pill"+(i===dIdx?" current":"")+(isDone("begriffe","d"+i)?" done":""), style:"padding:0 12px", onclick:()=>{dIdx=i; begriffeRender();}}, d.table))));
+  card.append(leiste("begriffe", "d"+dIdx));
   card.append(el("div",{class:"task"}, `Welche Attribute der Relation ${D.table} taugen als Primärschlüssel? Entscheide für jedes Attribut und lies die Begründung.`));
   card.append(el("div",{class:"res-wrap"}, resultTable(run(`SELECT ${D.attrs.map(a=>a.n).join(", ")} FROM ${D.table}`))));
   const list = el("div",{class:"det"});
@@ -4017,6 +3976,7 @@ function detRender(root){
   function check(){ if (D.attrs.every(a => st[a.n] && ((st[a.n]==="ja")===a.ok))) markDone("begriffe","d"+dIdx); }
   card.append(list);
   if (D.attrs.every(a => st[a.n] && ((st[a.n]==="ja")===a.ok))) { const f = el("div",{}); okFb(f, "Fall gelöst.", "", "Ob ein Attribut als Primärschlüssel taugt, entscheidet nicht der zufällige Datenbestand, sondern die Bedeutung: Kann es jemals zwei gleiche oder einen fehlenden Wert geben?"); card.append(f); }
+  card.append(el("div",{class:"btns"}, ...weiterBtns("begriffe", "d"+dIdx)));
   root.append(card);
 }
 
@@ -4024,7 +3984,7 @@ function detRender(root){
 function fkRender(root){
   const st = bState.fk;
   const card = el("div",{class:"card"});
-  card.append(el("div",{class:"task"},"Verbinde jeden Fremdschlüssel mit dem Attribut, auf das er verweist: Klicke zuerst auf den Fremdschlüssel, dann auf den passenden Primärschlüssel in der anderen Relation."));
+  card.append(leiste("begriffe", "fk"), el("div",{class:"task"},"Verbinde jeden Fremdschlüssel mit dem Attribut, auf das er verweist: Klicke zuerst auf den Fremdschlüssel, dann auf den passenden Primärschlüssel in der anderen Relation."));
   const boxes = el("div",{class:"fk-boxes"});
   const linked = new Set(st.links.flatMap(l=>[l.from,l.to]));
   SCHEMA.forEach(r => {
@@ -4051,7 +4011,7 @@ function fkRender(root){
   card.append(el("h3",{},`Gefundene Verbindungen (${st.links.length} von ${FK_LINKS.length})`),
     el("ul",{class:"tight"}, st.links.map(l => el("li",{}, el("code",{class:"sql"}, l.from), " → ", el("code",{class:"sql"}, l.to)))));
   if (st.links.length === FK_LINKS.length) { const f = el("div",{}); okFb(f, "Alle Fremdschlüssel gefunden.", "", FK_MERKE); card.append(f); }
-  card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{bState.fk={links:[],sel:null,msg:null}; begriffeRender();}},"Neu beginnen")));
+  card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{bState.fk={links:[],sel:null,msg:null}; begriffeRender();}},"Neu beginnen"), ...weiterBtns("begriffe", "fk")));
   root.append(card);
 }
 
@@ -4059,7 +4019,7 @@ function fkRender(root){
 function schemaRender(root){
   const t = SCHEMA_BAU[sIdx], st = bState.schema[sIdx] ||= {marks:{}, fb:null};
   const card = el("div",{class:"card"});
-  card.append(el("div",{class:"pills"}, SCHEMA_BAU.map((n,i)=>el("button",{class:"pill"+(i===sIdx?" current":"")+(isDone("begriffe","s"+i)?" done":""), style:"padding:0 12px", onclick:()=>{sIdx=i; begriffeRender();}}, n))));
+  card.append(leiste("begriffe", "s"+sIdx));
   card.append(el("div",{class:"task"}, `Notiere das Relationenschema von ${t}: Markiere den Primärschlüssel (wird unterstrichen) und die Fremdschlüssel (bekommen ↑). Schau dir dazu die Daten an.`));
   card.append(el("details",{}, el("summary",{},`Daten der Relation ${t} anzeigen`), resultTable(run(`SELECT * FROM ${t}`))));
   const tbl = el("table",{class:"res"});
@@ -4075,7 +4035,7 @@ function schemaRender(root){
     st.fb = wrong.length ? {ok:false, t:`Noch nicht richtig. Prüfe: ${wrong.join(", ")}.`} : {ok:true};
     if (!wrong.length) markDone("begriffe","s"+sIdx);
     begriffeRender();
-  }},"Prüfen"), ...navBtns(sIdx, SCHEMA_BAU.length, i=>{sIdx=i; begriffeRender();})));
+  }},"Prüfen"), ...weiterBtns("begriffe", "s"+sIdx)));
   if (st.fb) {
     const f = el("div",{class:"fb show bad"}, st.fb.t||"");
     if (st.fb.ok) okFb(f, "Richtig.", SCHEMA_OK[t][0], SCHEMA_OK[t][1]);
@@ -4090,7 +4050,7 @@ function zuRender(root){
   st.order ||= shuffle(ZUORDNEN.map((_,i)=>i));
   const terms = [...ZUORDNEN.map(z=>z.term)].sort((a,b)=>a.localeCompare(b,"de"));
   const card = el("div",{class:"card"});
-  card.append(el("div",{class:"task"},"Ordne jeder Erklärung den passenden Fachbegriff zu."));
+  card.append(leiste("begriffe", "z"), el("div",{class:"task"},"Ordne jeder Erklärung den passenden Fachbegriff zu."));
   const tbl = el("table",{class:"res zu"});
   st.order.forEach(i => {
     const z = ZUORDNEN[i];
@@ -4103,7 +4063,7 @@ function zuRender(root){
   const nRight = ZUORDNEN.filter((z,i)=>st[i]===z.term).length;
   card.append(el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:()=>{ st.checked=true; if (nRight===ZUORDNEN.length) markDone("begriffe","z"); begriffeRender(); }},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ bState.zu={}; begriffeRender(); }},"Neu mischen")));
+    el("button",{class:"b", onclick:()=>{ bState.zu={}; begriffeRender(); }},"Neu mischen"), ...weiterBtns("begriffe", "z")));
   if (st.checked) { const f = el("div",{class:"fb show bad"}, `${nRight} von ${ZUORDNEN.length} richtig. Falsche Zeilen sind rot markiert.`); if (nRight===ZUORDNEN.length) okFb(f, "Alles richtig zugeordnet!", "", ZU_MERKE); card.append(f); }
   root.append(card);
 }
@@ -5046,6 +5006,196 @@ function instahubRender(){
 
 
 /* =====================================================================
+   Pflicht und Zusatz: der Weg durch die Übung (seit 28.12.2026)
+   PFLICHT nennt je Station fünf bis sechs Pflichtaufgaben in der Reihenfolge,
+   in der sie bearbeitet werden. Alles, was hier nicht steht, ist Zusatz.
+   Eintrag [Abschnitt, Nummer], wie im gespeicherten Fortschritt:
+     "begriffe"  k0… An der Tabelle zeigen, d0… Schlüssel-Detektiv, fk, s0… Schema notieren, z Begriffe zuordnen
+     "erkunden", "bau", "vor", "fehler", "beurteilen", "psv"  Index in der jeweiligen Liste (ab 0)
+     "entwurf:<key>", "java:<key>"  Index in items
+   Projekt Fahrschule, Blüten und InstaHub stehen für sich und sind weder Pflicht noch Zusatz.
+   Inhalte mit lk:true und der Bereich Java sind im Grundkurs Zusatz.
+   ===================================================================== */
+const PFLICHT = [
+ {key:"g", area:"grundlagen", t:"Grundlagen", k:"Tabelle, Attribut, Primär- und Fremdschlüssel",
+  a:[["begriffe","k1"],["begriffe","k3"],["begriffe","d0"],["begriffe","fk"],["begriffe","s2"],["begriffe","z"]]},
+ {key:"s1", area:"sql", stufe:1, t:"Stufe 1: Einfache Abfragen", k:"SELECT, WHERE, ORDER BY, LIKE, NULL",
+  a:[["erkunden",0],["bau",21],["vor",10],["bau",11],["erkunden",1],["fehler",7]]},
+ {key:"s2", area:"sql", stufe:2, t:"Stufe 2: Joins", k:"JOIN … ON, FROM a, b WHERE, LEFT JOIN",
+  a:[["erkunden",2],["bau",13],["psv",1],["fehler",4],["bau",12],["bau",4]]},
+ {key:"s3", area:"sql", stufe:3, t:"Stufe 3: Zählen und Gruppieren", k:"COUNT, SUM, MIN, MAX, GROUP BY",
+  a:[["erkunden",3],["vor",2],["bau",15],["bau",14],["fehler",12],["beurteilen",1]]},
+ {key:"er", area:"entwurf", gruppen:["er","ddl"], t:"ER-Modell", k:"Diagramm lesen, Kardinalitäten, in Tabellen umsetzen",
+  a:[["entwurf:er-lesen",1],["entwurf:er-kard",0],["entwurf:er-eab",0],["entwurf:er-umsetzen",0],["entwurf:er-umsetzen",2],["entwurf:create",1]]},
+ {key:"s4", area:"sql", stufe:4, t:"Stufe 4: AVG, HAVING, Unterabfragen", k:"Gruppen filtern, Abfragen in Abfragen",
+  a:[["erkunden",4],["bau",16],["vor",7],["fehler",5],["bau",9],["beurteilen",0]]},
+ {key:"nf", area:"entwurf", gruppen:["nf"], t:"Normalisierung", k:"Anomalien, 1. bis 3. Normalform, zerlegen",
+  a:[["entwurf:nf-anom",1],["entwurf:nf-zerlegen",0],["entwurf:nf-bestimmen",1],["entwurf:nf-zerlegen",1],["entwurf:nf-bestimmen",2],["entwurf:nf-zerlegen",2]]},
+ {key:"s5", area:"sql", stufe:5, t:"Gemischte Runde", k:"Aufgaben, die alle Stufen verbinden",
+  a:[["bau",20],["vor",14],["vor",15],["bau",18],["bau",19]]},
+ {key:"j", area:"java", t:"SQL in Java", k:"DatabaseConnector und QueryResult",
+  a:[["java:j-ordnen",0],["java:j-vor",0],["java:j-fehler",0],["java:j-ordnen",1],["java:j-ordnen",2]]}
+];
+const SQL_LISTE = {erkunden:ERKUNDEN, bau:BAU, vor:VOR, fehler:FEHLER, beurteilen:BEURTEIL, psv:PSV};
+const areaVon = sec => sec === "begriffe" ? "grundlagen" : sec in SQL_LISTE ? "sql" : sec.split(":")[0];
+const subVon = sec => { const [a,k] = sec.split(":"); return (a === "java" ? JAVA : ENTWURF).find(s => s.key === k); };
+const gleich = (x, sec, i) => x[0] === sec && String(x[1]) === String(i);
+
+/* Pflichtaufgaben einer Station im gewählten Kurs; Stationen ohne Pflicht (Java im GK) fallen weg */
+const pflichtVon = S => S.a.filter(([sec]) => !(GK() && (S.area === "java" || (S.area === "entwurf" && subVon(sec).lk))));
+const stationen = () => PFLICHT.filter(S => pflichtVon(S).length);
+const pflichtOrt = (sec, i) => stationen().find(S => pflichtVon(S).some(x => gleich(x, sec, i))) || null;
+const istPflicht = (sec, i) => !!pflichtOrt(sec, i);
+const stationSql = stufe => PFLICHT.find(S => S.stufe === stufe);
+
+/* Alle Aufgaben eines Abschnitts; bei SQL nur die einer Stufe, bei den Grundlagen nur die eines Reiters */
+const B_IDS = {klick:KLICK.map((_,i)=>"k"+i), detektiv:DETEKTIV.map((_,i)=>"d"+i), fk:["fk"], schema:SCHEMA_BAU.map((_,i)=>"s"+i), zuordnen:["z"]};
+const bReiter = i => Object.keys(B_IDS).find(k => B_IDS[k].includes(i));
+const sqlStufeVon = (sec, i) => sec === "psv" ? 2 : SQL_LISTE[sec][i].stufe;
+const sqlIds = (sec, stufe) => SQL_LISTE[sec].map((_,i)=>i).filter(i => sqlStufeVon(sec, i) === stufe);
+const nurZusatz = (sec, ids) => ids.filter(i => !istPflicht(sec, i));
+function geschwister(sec, i){
+  const area = areaVon(sec);
+  return area === "grundlagen" ? B_IDS[bReiter(i)] : area === "sql" ? sqlIds(sec, sqlStufeVon(sec, i)) : subVon(sec).items.map((_,k)=>k);
+}
+/* Die Aufgabenreihe, in der eine Aufgabe steht: Pflicht der Station oder Zusatz desselben Typs */
+function reihe(sec, i){
+  const S = pflichtOrt(sec, i);
+  return S ? pflichtVon(S) : nurZusatz(sec, geschwister(sec, i)).map(k => [sec, k]);
+}
+const nr = (sec, i) => reihe(sec, i).findIndex(x => gleich(x, sec, i)) + 1;
+
+/* Zusatzaufgaben einer Station */
+function zusatzVon(S){
+  if (S.area === "grundlagen") return nurZusatz("begriffe", Object.values(B_IDS).flat()).map(i => ["begriffe", i]);
+  if (S.area === "sql") return Object.keys(SQL_LISTE).flatMap(sec => nurZusatz(sec, sqlIds(sec, S.stufe)).map(i => [sec, i]));
+  return (S.area === "java" ? JAVA : ENTWURF.filter(s => S.gruppen.includes(s.gruppe))).flatMap(s => nurZusatz(S.area+":"+s.key, s.items.map((_,i)=>i)).map(i => [S.area+":"+s.key, i]));
+}
+const stand = liste => [liste.filter(([sec,i]) => isDone(sec,i)).length, liste.length];
+const standText = liste => stand(liste).join("/");
+const areaPflicht = area => stationen().filter(S => S.area === area).flatMap(pflichtVon);
+const ersteOffene = liste => liste.find(([sec,i]) => !isDone(sec,i)) || liste[0];
+
+function typName(sec, i){
+  const area = areaVon(sec);
+  return area === "grundlagen" ? B_SUBS.find(([k]) => k === bReiter(i))[1] : area === "sql" ? TYPNAMEN[sec] : subVon(sec).label;
+}
+/* Station, zu der eine Aufgabe gehört, auch wenn sie Zusatz ist. null beim Projekt Fahrschule und bei Java im GK */
+function stationVon(sec, i){
+  const area = areaVon(sec);
+  return stationen().find(S => S.area === area && (area !== "sql" || S.stufe === sqlStufeVon(sec, i)) && (area !== "entwurf" || S.gruppen.includes(subVon(sec).gruppe))) || null;
+}
+
+/* ---------- Eine bestimmte Aufgabe zeigen ---------- */
+/* nur den Zustand setzen, ohne zu zeichnen */
+function setzeAufgabe(sec, i){
+  const area = areaVon(sec);
+  if (area === "grundlagen") {
+    bSub = bReiter(i); const n = +i.slice(1);
+    if (bSub === "klick") kIdx = n; if (bSub === "detektiv") dIdx = n; if (bSub === "schema") sIdx = n;
+  } else if (area === "sql") {
+    sqlState.stufe = sqlStufeVon(sec, i); sqlState.typ = sec;
+    ({erkunden:()=>eIdx=i, bau:()=>bauIdx=i, vor:()=>vorIdx=i, fehler:()=>fIdx=i, beurteilen:()=>bIdx=i, psv:()=>psvIdx=i})[sec]();
+  } else { const S = areaState[area], k = sec.split(":")[1]; S.sub = k; S.idx[k] = i; }
+  return area;
+}
+function aktuelle(area){
+  if (area === "grundlagen") return ["begriffe", {klick:"k"+kIdx, detektiv:"d"+dIdx, fk:"fk", schema:"s"+sIdx, zuordnen:"z"}[bSub]];
+  if (area === "sql") return [sqlState.typ, {erkunden:eIdx, bau:bauIdx, vor:vorIdx, fehler:fIdx, beurteilen:bIdx, psv:psvIdx}[sqlState.typ]];
+  const S = areaState[area]; return [area+":"+S.sub, S.idx[S.sub] || 0];
+}
+/* sprung: Aufgabenkarte an den oberen Rand holen, damit man am Anfang der Aufgabe landet */
+function oeffne(sec, i, sprung){
+  const area = setzeAufgabe(sec, i);
+  if (area === "grundlagen") begriffeRender(); else if (area === "sql") sqlRender(); else renderArea(area);
+  showTab(area);
+  if (sprung) {
+    const p = $(`#tab-${area} .aufgabenreihe`);
+    p.closest(".card").scrollIntoView({block:"start"});
+    p.querySelector(".pill.current").focus({preventScroll:true});
+  }
+}
+const oeffneStation = (S, sprung) => oeffne(...ersteOffene(pflichtVon(S)), sprung);
+/* Beim Laden steht jeder Bereich auf der ersten offenen Pflichtaufgabe */
+function stelleBereicheEin(){
+  ["grundlagen","sql","entwurf","java"].forEach(a => { const p = areaPflicht(a); if (p.length) setzeAufgabe(...ersteOffene(p)); });
+}
+
+/* ---------- Leiste über und Knöpfe unter einer Aufgabe ---------- */
+function leiste(sec, i){
+  const S = pflichtOrt(sec, i), r = reihe(sec, i), [d, n] = stand(r);
+  return el("div",{class:"aufgabenreihe"+(S ? " pflicht" : "")},
+    el("div",{class:"reihe-t"}, el("b",{}, S ? "Pflicht" : /^entwurf:fs-/.test(sec) ? "Projekt" : "Zusatz"), ` · ${S ? S.t : typName(sec, i)}`, S ? el("span",{class:"reihe-s"}, d === n ? "✓ alle Pflichtaufgaben gelöst" : `${d} von ${n} gelöst`) : null),
+    el("div",{class:"pills"}, r.map(([s,k], j) => el("button",{class:"pill"+(gleich([s,k], sec, i) ? " current" : "")+(isDone(s,k) ? " done" : ""), title:typName(s,k), "aria-label":`Aufgabe ${j+1}, ${typName(s,k)}${isDone(s,k) ? ", gelöst" : ""}`, onclick:()=>oeffne(s,k)}, String(j+1)))));
+}
+function weiterBtns(sec, i){
+  const r = reihe(sec, i), j = nr(sec, i) - 1, S = pflichtOrt(sec, i);
+  const vor = el("button",{class:"b", onclick:()=>oeffne(...r[j-1], true), ...(j===0?{disabled:""}:{})},"← Zurück");
+  const knopf = (t, f) => el("button",{class:"b", onclick:f}, t + " →");
+  if (j < r.length-1) return [vor, knopf("Weiter", ()=>oeffne(...r[j+1], true))];
+  if (S) { const alle = stationen(), N = alle[alle.indexOf(S)+1]; if (N) return [vor, knopf("Weiter mit " + N.t, ()=>oeffneStation(N, true))]; }
+  else { const Z = stationVon(sec, i); if (Z) return [vor, knopf("Zur Pflicht: " + Z.t, ()=>oeffneStation(Z, true))]; }
+  return [vor, knopf("Zur Startseite", ()=>{ showTab("start"); window.scrollTo(0,0); })];
+}
+
+/* ---------- Auswahl im Kopf eines Bereichs: Pflicht, Zusatz, Projekt ---------- */
+function bereichNav(area){
+  const [sec, i] = aktuelle(area), S = pflichtOrt(sec, i), projekt = /^entwurf:fs-/.test(sec);
+  const wahl = (t, liste, an, ziel) => el("button",{class:"b"+(an?" primary":""), "aria-pressed":String(an), onclick:ziel || (()=>oeffne(...ersteOffene(liste)))}, t, " ", el("span",{class:"count"}, standText(liste)));
+  const hier = stationen().filter(X => X.area === area && (area !== "sql" || X.stufe === sqlState.stufe));
+  const zus = area === "sql" ? zusatzVon(stationSql(sqlState.stufe)) : PFLICHT.filter(X => X.area === area).flatMap(zusatzVon);
+  const box = el("div",{class:"bereich-nav", "data-a":area}), zeile = el("div",{class:"subnav wahl"});
+  hier.forEach(X => zeile.append(wahl(hier.length > 1 ? "Pflicht: " + X.t : "Pflicht", pflichtVon(X), S === X)));
+  if (zus.length) zeile.append(wahl("Zusatz", zus, !S && !projekt));
+  if (area === "entwurf") zeile.append(wahl("Projekt Fahrschule", ENTWURF.filter(s => s.gruppe === "fs").flatMap(s => s.items.map((_,k) => ["entwurf:"+s.key, k])), projekt));
+  box.append(zeile);
+  if (S) return box;
+  /* Zusatz und Projekt: Auswahl nach Art der Übung */
+  const typen = el("div",{class:"subnav typen"}), schon = new Set();
+  const teile = projekt ? ENTWURF.filter(s => s.gruppe === "fs").map(s => ["entwurf:"+s.key, s.items.map((_,k)=>k)])
+    : zus.map(([s,k]) => [s, nurZusatz(s, geschwister(s,k))]);
+  teile.forEach(([s, ids]) => {
+    const name = typName(s, ids[0]); if (schon.has(name+s)) return; schon.add(name+s);
+    typen.append(el("button",{class:"b small"+(ids.some(k => gleich([s,k], sec, i)) ? " primary" : ""), onclick:()=>oeffne(...ersteOffene(ids.map(k => [s,k])))}, name, areaVon(s) === "entwurf" && subVon(s).lk && GK() ? lkTag() : null, " ", el("span",{class:"count"}, standText(ids.map(k => [s,k])))));
+  });
+  box.append(el("div",{class:"small muted"}, projekt ? "Das Projekt gehört zum Unterricht. Bearbeite die Teile der Reihe nach." : "Zusatz ist freiwillig: zum Vertiefen oder wenn du schneller fertig bist."), typen);
+  return box;
+}
+
+/* ---------- Startseite: Los geht's / Weitermachen ---------- */
+/* Nächste offene Pflichtaufgabe hinter der zuletzt gelösten, danach die übersprungenen von vorn */
+function naechsteAufgabe(){
+  const alle = stationen().flatMap(pflichtVon), z = prog.zuletzt; let ab = 0;
+  if (z) {
+    ab = alle.findIndex(x => gleich(x, ...z)) + 1;
+    if (!ab) { const S = stationVon(...z); if (S) ab = alle.indexOf(pflichtVon(S)[0]); }
+  }
+  return [...alle.slice(ab), ...alle.slice(0, ab)].find(([sec,i]) => !isDone(sec,i)) || null;
+}
+function renderWeg(){
+  const root = $("#weg"); root.innerHTML = "";
+  const alle = stationen().flatMap(pflichtVon), [d, n] = stand(alle), N = naechsteAufgabe();
+  const begonnen = Object.keys(prog).some(s => s !== "zuletzt" && Object.keys(prog[s]).length);
+  root.append(el("h2",{}, d === n ? "Alle Pflichtaufgaben gelöst" : begonnen ? "Mach da weiter, wo du aufgehört hast" : "Hier fängst du an"));
+  if (N) {
+    const S = pflichtOrt(...N);
+    root.append(el("div",{class:"weg-start"},
+      el("button",{class:"b primary gross", id:"weg-los", onclick:()=>oeffne(...N, true)}, begonnen ? "Weitermachen →" : "Los geht’s →"),
+      el("div",{}, el("b",{}, S.t), el("div",{class:"small muted"}, `Pflichtaufgabe ${nr(...N)} von ${pflichtVon(S).length} · ${typName(...N)}`))));
+  } else root.append(el("p",{}, "Stark! Zum Vertiefen gibt es die Zusatzaufgaben und die Blüten."));
+  root.append(el("div",{class:"small", style:"margin-top:14px"}, `Pflicht: ${d} von ${n} Aufgaben gelöst`),
+    el("div",{class:"progressbar"}, el("div",{style:`width:${Math.round(100*d/n)}%`})),
+    el("div",{class:"weg"}, stationen().map(S => {
+      const p = pflichtVon(S), [a, b] = stand(p), A = AREA[S.area], z = zusatzVon(S);
+      return el("button",{class:"weg-st"+(a===b?" fertig":"")+(N && pflichtOrt(...N)===S?" dran":""), style:`--ac:${A.c};--bg:${A.bg}`, onclick:()=>oeffneStation(S, true)},
+        el("span",{class:"weg-b"}, `${A.nr} ${A.t}`), el("span",{class:"weg-t"}, S.t), el("span",{class:"small muted"}, S.k),
+        el("span",{class:"weg-s"}, el("b",{}, `${a===b?"✓ ":""}Pflicht ${a}/${b}`), z.length ? ` · Zusatz ${standText(z)}` : ""));
+    })),
+    el("p",{class:"small muted", style:"margin:10px 0 0"}, "Pflichtaufgaben löst du alle, am besten der Reihe nach. Zusatzaufgaben sind freiwillig. Das Projekt Fahrschule und die InstaHub-Aufträge bearbeitest du, wenn sie im Unterricht dran sind, die Blüten zum Vertiefen."));
+}
+
+
+/* =====================================================================
    Schritt für Schritt: Visualisierungen zu SQL und Normalisierung
    Ergänzt am 25.12.2026.
 
@@ -5417,7 +5567,8 @@ initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
   $("#loading").remove();
   nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent); nfDb.run("PRAGMA query_only = ON");
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); });
-  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); fsReset(); updateCounts(); renderOverall(); renderAll(); } };
+  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); fsReset(); updateCounts(); renderWeg(); renderAll(); } };
+  stelleBereicheEin();
   renderStart(); renderConceptMap(); renderZusammenhang(); renderAll(); freeInit(); updateCounts();
   showTab("start");
 }).catch(e => { $("#loading").textContent = "Die Datenbank konnte nicht geladen werden: " + e.message; });

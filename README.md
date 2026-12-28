@@ -9,11 +9,13 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 - Die Übung läuft komplett im Browser. Du musst nichts installieren und brauchst kein Konto.
 - Sie funktioniert auf dem Laptop und auf dem Tablet.
 - Grundlage ist eine kleine Datenbank einer Buchhandlung mit echten Buchtiteln.
+- Auf der Startseite bringt dich „Los geht’s“ zur ersten Aufgabe. Später führt dich „Weitermachen“ zur nächsten offenen Pflichtaufgabe.
+- In jeder Stufe gibt es fünf bis sechs **Pflichtaufgaben**. Die **Zusatzaufgaben** sind freiwillig.
 
 ## Die Bereiche
 
 - **1 Grundlagen:** Tabelle, Datensatz, Attribut, Primär- und Fremdschlüssel.
-- **2 SQL-Abfragen:** eine Stufenleiter von einfachen Abfragen über Joins und Gruppieren bis zu HAVING und Unterabfragen. In jeder Stufe: Abfragen bauen, Ergebnis vorhersagen, Fehler finden.
+- **2 SQL-Abfragen:** eine Stufenleiter von einfachen Abfragen über Joins und Gruppieren bis zu HAVING und Unterabfragen. Dabei wechseln sich ab: Erkunden, Abfragen bauen, Ergebnis vorhersagen, Fehler finden.
 - **Schritt für Schritt:** Bilder zum Durchklicken zeigen, wie die Datenbank eine Abfrage abarbeitet (Joins, Gruppieren, Unterabfragen) und wie man eine Tabelle zerlegt. Du findest sie im blauen Kasten in den Bereichen 2 und 3.
 - **3 Datenbank entwerfen:** ER-Modell, Normalisierung und vom Entwurf zu CREATE TABLE. Im Projekt Fahrschule zeichnest du selbst ein ER-Diagramm zu einem Text und zerlegst eine fremde Tabelle bis zur 3. Normalform.
 - **4 SQL in Java:** DatabaseConnector und QueryResult.
