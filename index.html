@@ -146,7 +146,10 @@ details summary{cursor:pointer;color:var(--accent)}
 .bl-petal:hover{background:#fdeaf3}
 .bl-petal.current{border-color:#b0306a;box-shadow:0 0 0 3px #f6d5e5}
 .bl-petal.done{background:var(--ok-soft);border-color:#9fd3ae}
+.bl-petal.h2,.bl-petal.h3{background:var(--warn-soft);border-color:#dcb766}
 .bl-petal.done::after{content:"✓";position:absolute;top:4px;right:10px;color:var(--ok);font-weight:700}
+.bl-petal.h2::after{content:"H";color:var(--warn)}
+.bl-petal.h3::after{content:"L";color:var(--warn)}
 .bl-sym{font-size:1.7rem;line-height:1}
 .bl-petal.rot .bl-sym{color:#c0262d}
 .bl-typ{font-size:.75rem;color:var(--muted)}
@@ -160,8 +163,35 @@ details summary{cursor:pointer;color:var(--accent)}
 .merkekasten ul{margin:6px 0 8px;padding-left:20px}
 .merkekasten li{margin:3px 0}
 .merkekasten pre{margin:6px 0 10px}
+.kopf{padding:0;scroll-margin-top:8px}
+.kopf>summary{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 16px;list-style:none;color:var(--ac)}
+.kopf>summary::-webkit-details-marker{display:none}
+.kopf>summary h2{margin:0}
+.kopf-wahl{font-size:.88rem;font-weight:600;white-space:nowrap}
+.kopf-wahl::after{content:"▾";display:inline-block;margin-left:6px}
+.kopf[open]>summary .kopf-wahl::after{transform:rotate(180deg)}
+.kopf>:not(summary){margin-left:18px;margin-right:18px}
+.kopf>:last-child{margin-bottom:16px}
+.hilfen{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:-6px 0 12px}
+.hilfen>details{margin:0;min-width:0;scroll-margin-top:8px}
+.hilfen>details[open]{flex:1 1 100%;max-width:100%}
+.hilfen>details.daten{margin:0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 12px}
+.hilfen>details.daten>summary{font-weight:700;padding:8px 0;color:var(--ink)}
+.hilfen>details.daten[open]{padding-bottom:10px;overflow-x:auto}
+.hilfen>.merkekasten>.btns{margin:4px 0 12px}
+main .card{scroll-margin-top:8px}
+button.b.zu{color:var(--muted)}
+.hilfe-box:empty{display:none}
+.pill{position:relative}
+.pill.h2,.pill.h3{background:var(--warn-soft);border-color:#dcb766;color:var(--warn)}
+.pill.done::after,.haken{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;font-size:.62rem;font-weight:700;color:#fff;background:var(--ok);line-height:1}
+.pill.done::after{content:"✓";position:absolute;right:-4px;top:-4px}
+.pill.h2::after{content:"H"}.pill.h3::after{content:"L"}
+.pill.h2::after,.pill.h3::after,.haken.h2,.haken.h3{background:var(--warn)}
+.haken-zeile{margin:8px 0 12px}
+.haken-leg{margin-right:12px;white-space:nowrap}
+.haken-info{margin-top:6px}
 .klasse{margin:6px 0 10px;padding:7px 10px;border-radius:6px;background:#f4f6f9;border:1px dashed #b9c3d1;font-size:.88rem}
-.klasse div+div{margin-top:3px}
 .erk-schritte{margin:6px 0 10px;padding-left:22px}
 .erk-schritte li{margin:5px 0}
 .merke{margin-top:8px;padding:6px 10px;background:#fff;border-left:4px solid var(--ok);color:var(--ink);border-radius:4px}
@@ -392,6 +422,27 @@ button.b.gross{font-size:1.15rem;font-weight:700;padding:13px 26px;border-radius
 .kurs-sw button{border:0;background:none;padding:5px 12px;font-size:.85rem;cursor:pointer;color:var(--muted)}
 .kurs-sw button+button{border-left:1px solid var(--line)}
 .kurs-sw button.on{background:var(--accent);color:#fff;font-weight:600}
+@media (max-width:700px){
+  header{padding-top:8px}
+  .head-in{padding:0 12px}
+  header h1{font-size:1.05rem}
+  header .sub,nav .count{display:none}
+  nav{gap:0 4px}
+  nav button{padding:6px 5px;font-size:.84rem}
+  nav button .nr{width:17px;height:17px;margin-right:4px}
+  nav button.frei{margin-left:0}
+  main{padding:12px}
+  .card{padding:14px}
+  .card.kopf{padding:0}
+  .kopf>summary{padding:8px 12px}
+  .kopf>summary h2{font-size:1.05rem}
+  .kopf .nr.big{width:24px;height:24px;font-size:.88rem;margin-right:6px}
+  .kopf-wahl{font-size:.84rem}
+  .kopf-wahl .lang{display:none}
+  .hilfen>details:not([open])>summary{font-size:.86rem;padding:6px 0}
+  .hilfen>details:not([open]){padding:0 9px}
+  .hilfen>details:not([open]) .lang{display:none}
+}
 body:not(.gk) .nur-gk{display:none!important}
 body.gk .nur-lk{display:none!important}
 .lk-tag{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;background:#8a5a00;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
@@ -432,13 +483,14 @@ body.gk .nur-lk{display:none!important}
       <div class="zus" id="zus"></div>
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel (Sekundärschlüssel) direkt an der Tabelle üben.</li>
-        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i>. Darunter zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i> über der Aufgabe. Daneben zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Im Projekt Fahrschule machst du beides selbst, vom Text bis zur 3. NF. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#b4500f">InstaHub:</b> SQL in einem sozialen Netzwerk einsetzen: Ranglisten, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
+      <p>So kommst du weiter: Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen. An der Aufgabennummer siehst du, wie du sie gelöst hast: <span class="haken h1">✓</span> selbst, <span class="haken h2">H</span> mit Tipp, <span class="haken h3">L</span> mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du daraus später ein ✓ machen.</p>
       <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline (nur für die InstaHub-Aufträge brauchst du Internet).</p>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
     </details>
@@ -490,7 +542,7 @@ body.gk .nur-lk{display:none!important}
     </div>
   </section>
 
-  <section id="tab-grundlagen" hidden><div id="area-head-grundlagen"></div><div id="tab-begriffe"></div></section>
+  <section id="tab-grundlagen" hidden><div id="tab-begriffe"></div></section>
   <section id="tab-sql" hidden><div id="sql-head"></div><div id="sql-body"></div></section>
   <section id="tab-entwurf" hidden></section>
   <section id="tab-java" hidden></section>
@@ -1774,7 +1826,7 @@ function fsZeichne(svg, D, sel){
 }
 const fsSvgNeu = label => fsSvg("svg",{viewBox:`0 0 ${FS_W} ${FS_H}`, role:"img", "aria-label":label, "font-family":"Arial, Helvetica, sans-serif"});
 
-function fsErEditor(card, item, st, done, i){
+function fsErEditor(card, item, st, done, i, H){
   const D = fsS.er, teil = item.teil;
   card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
   const wort = el("input",{type:"text", class:"fs-in", placeholder:"Name", "aria-label":"Name des neuen Elements", maxlength:"24"});
@@ -1843,9 +1895,11 @@ function fsErEditor(card, item, st, done, i){
   const pruefen = () => {
     const M = fsErPruefen(D, teil); st.versuche = (st.versuche||0) + 1;
     if (!M.length) { okFb(fb, "Dein ER-Modell passt zum Text.", item.why, item.merke); fb.append(fsWeiter(item.weiter)); done(); return; }
+    if (alle().length) H.versuch();
     fb.className = "fb bad show"; fb.replaceChildren(el("b",{}, "Noch nicht ganz:"), el("ul",{class:"tight"}, M.slice(0,3).map(m => el("li",{}, m.t, m.satz && st.versuche > 1 ? el("div",{class:"small fs-satz"}, "Textstelle: ", el("i",{}, m.satz)) : null))),
       M.length > 3 ? el("div",{class:"small"}, `Danach gibt es noch ${M.length-3} weitere${M.length === 4 ? "n Punkt" : " Punkte"}.`) : "");
   };
+  const hk = hilfeKnoepfe(H, {zeige:() => { if (muster.firstChild) { muster.replaceChildren(); return; } const s = fsSvgNeu("Mögliche Lösung"); fsZeichne(s, FS_ER_MUSTER(teil)); muster.append(el("div",{class:"zone-label"},"Eine mögliche Lösung"), el("div",{class:"er-wrap fs-er"}, s)); }});
   card.append(el("div",{class:"zone-label"},"Neues Element"),
     el("div",{class:"fs-werk"},
       el("div",{class:"fs-zeile"}, wort, el("span",{class:"small muted"},"Tippe einen Namen ein oder klicke ein Wort im Text an.")),
@@ -1854,11 +1908,11 @@ function fsErEditor(card, item, st, done, i){
       el("div",{class:"fs-zeile"}, el("button",{class:"b small", onclick:plusBez},"◇ Beziehungstyp anlegen"), "zwischen", vonS, "und", bisS), melde),
     el("div",{class:"zone-label"},"Dein ER-Diagramm"), el("div",{class:"er-wrap fs-er"}, svg), panel,
     el("div",{class:"btns"}, el("button",{class:"b primary", onclick:pruefen},"Prüfen"),
-      el("button",{class:"b", onclick:()=>{ if (muster.firstChild) { muster.replaceChildren(); return; } const s = fsSvgNeu("Mögliche Lösung"); fsZeichne(s, FS_ER_MUSTER(teil)); muster.append(el("div",{class:"zone-label"},"Eine mögliche Lösung"), el("div",{class:"er-wrap fs-er"}, s)); }},"Lösung zeigen"),
-      el("button",{class:"b", onclick:()=>{ if (st.leeren) { D.ent = []; D.bez = []; st.leeren = false; fertig(null); } else { st.leeren = true; melde.textContent = "Klicke noch einmal auf „Alles löschen“, wenn du neu anfangen willst."; } }},"Alles löschen")), fb, muster);
+      ...hk.knoepfe,
+      el("button",{class:"b", onclick:()=>{ if (st.leeren) { D.ent = []; D.bez = []; st.leeren = false; fertig(null); } else { st.leeren = true; melde.textContent = "Klicke noch einmal auf „Alles löschen“, wenn du neu anfangen willst."; } }},"Alles löschen")), hk.box, fb, muster);
   zeige();
 }
-function fsWeiter(w){ return w ? el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ const [k,i] = w[0]; areaState.entwurf.sub = k; areaState.entwurf.idx[k] = i; renderArea("entwurf"); $("#tab-entwurf").querySelectorAll(".card")[1].scrollIntoView({block:"start"}); }}, w[1] + " →")) : ""; }
+function fsWeiter(w){ return w ? el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ const [k,i] = w[0]; oeffne("entwurf:"+k, i, true); }}, w[1] + " →")) : ""; }
 
 /* =====================================================================
    Funktionale Abhängigkeiten und Normalformen
@@ -1938,7 +1992,7 @@ function fsPruefeSchema(R, F, ziel){
 const fsVonMuster = m => m.map(([name,k,rest,fk]) => ({name, attr:[...k.map(a => ({a, pk:true, fk:fk.includes(a)})), ...rest.map(a => ({a})), ...fk.filter(a => !k.includes(a)).map(a => ({a, fk:true}))]}));
 const fsSchemaHtml = r => { const e = document.createElement("span"); e.append((r.name.trim() || "…") + "("); const s = [...r.attr.filter(x => x.pk), ...r.attr.filter(x => !x.pk)]; s.forEach((x,i) => { e.append(i ? ", " : "", x.pk ? el("u",{}, (x.fk ? "↑" : "") + x.a) : (x.fk ? "↑" : "") + x.a); }); e.append(")"); return e; };
 const fsSchemaBox = R => el("div",{class:"schema"}, R.map(r => el("div",{}, fsSchemaHtml(r))));
-function fsRelEditor(card, item, st, done, i){
+function fsRelEditor(card, item, st, done, i, rerender, H){
   const F = item.F, K = item.key;
   if (!fsS[K]) fsS[K] = item.start();
   const box = el("div",{class:"fs-rels"}), pool = el("div",{class:"pool"}), fb = el("div",{class:"fb", "aria-live":"polite"}), extra = el("div",{}), muster = el("div",{});
@@ -1961,7 +2015,7 @@ function fsRelEditor(card, item, st, done, i){
   }
   const pruefen = () => {
     const {M, N} = fsPruefeSchema(R(), F, item.ziel); extra.replaceChildren();
-    if (M.length) { fb.className = "fb bad show"; fb.replaceChildren(el("b",{},"Noch nicht ganz:"), el("ul",{class:"tight"}, M.slice(0,3).map(m => el("li",{}, m))), M.length > 3 ? el("div",{class:"small"}, `Danach gibt es noch ${M.length-3} weitere${M.length === 4 ? "n Punkt" : " Punkte"}.`) : ""); return; }
+    if (M.length) { if (JSON.stringify(R()) !== JSON.stringify(item.start())) H.versuch(); fb.className = "fb bad show"; fb.replaceChildren(el("b",{},"Noch nicht ganz:"), el("ul",{class:"tight"}, M.slice(0,3).map(m => el("li",{}, m))), M.length > 3 ? el("div",{class:"small"}, `Danach gibt es noch ${M.length-3} weitere${M.length === 4 ? "n Punkt" : " Punkte"}.`) : ""); return; }
     const schon3 = item.ziel === 2 && !fsPruefeSchema(R(), F, 3).M.length;
     okFb(fb, item.gut, item.why + (schon3 ? " Du bist sogar schon einen Schritt weiter: Dein Schema erfüllt auch die 3. NF." : ""), item.merke);
     N.forEach(n => fb.append(el("div",{class:"small", style:"margin-top:6px"}, n))); fb.append(fsWeiter(item.weiter)); done();
@@ -1969,11 +2023,12 @@ function fsRelEditor(card, item, st, done, i){
       const ix = r.attr.map(x => F.pool.indexOf(x.a)), gesehen = new Set(), rows = F.rows.map(z => ix.map(j => z[j])).filter(z => { const s = JSON.stringify(z); return !gesehen.has(s) && gesehen.add(s); });
       return el("div",{}, el("b",{class:"small"}, r.name), resultTable({cols:r.attr.map(x => x.a), rows})); })));
   };
+  const hk = hilfeKnoepfe(H, {zeige:() => { if (muster.firstChild) muster.replaceChildren(); else muster.append(el("div",{class:"zone-label"},"Eine mögliche Lösung"), fsSchemaBox(fsVonMuster(item.muster))); }});
   card.append(el("div",{class:"zone-label"},"Attribute (ein Klick fügt sie in die markierte Relation ein, ein zweiter nimmt sie wieder heraus)"), pool,
     el("div",{class:"zone-label"},"Deine Relationen"), el("div",{class:"small muted"},"PS = Primärschlüssel, ↑ FS = Fremdschlüssel. Ein Attribut darf in mehreren Relationen stehen und beides zugleich sein."), box,
     el("div",{class:"btns"}, el("button",{class:"b primary", onclick:pruefen},"Prüfen"),
-      el("button",{class:"b", onclick:()=>{ if (muster.firstChild) muster.replaceChildren(); else muster.append(el("div",{class:"zone-label"},"Eine mögliche Lösung"), fsSchemaBox(fsVonMuster(item.muster))); }},"Lösung zeigen"),
-      el("button",{class:"b", onclick:()=>{ fsS[K] = item.start(); st.akt = 0; neu(); }},"Neu anfangen")), fb, extra, muster);
+      ...hk.knoepfe,
+      el("button",{class:"b", onclick:()=>{ fsS[K] = item.start(); st.akt = 0; neu(); }},"Neu anfangen")), hk.box, fb, extra, muster);
   zeige();
 }
 
@@ -1984,7 +2039,7 @@ function fsZettel(){
   return resultTable({cols:["TerminNr","Datum","Pruefer","Prueflinge"], rows:Object.values(t).map(L => [L[0][4], L[0][5], `${L[0][6]} ${L[0][7]}`, L.map(r => `${r[0]} ${r[1]}, Klasse ${r[2]} (${r[3]} €): ${r[8]}`).join("; ")])});
 }
 const fsZelle = v => { const s = String(v).toLowerCase().replace(/€|euro/g,"").trim(), d = s.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{2}|\d{4})$/); return d ? `${+d[1]}.${+d[2]}.${d[3].slice(-2)}` : s.replace(/\s+/g," ").replace(/,00$/,""); };
-function fsErsteNF(card, item, st, done){
+function fsErsteNF(card, item, st, done, i, rerender, H){
   const F = FS_NF, soll = F.rows[1]; st.z ||= F.pool.map(() => ""); st.k ||= [];
   const fb = el("div",{class:"fb", "aria-live":"polite"}), fb2 = el("div",{class:"fb", "aria-live":"polite"}), teil2 = el("div",{});
   const inp = F.pool.map((a,j) => { const e = el("input",{type:"text", value:st.z[j], "aria-label":a}); e.addEventListener("input", () => { st.z[j] = e.value; }); return e; });
@@ -2003,14 +2058,15 @@ function fsErsteNF(card, item, st, done){
         else { okFb(fb2, "Richtig.", item.why, item.merke); fb2.append(fsWeiter(item.weiter)); done(); }
       }},"Schlüssel prüfen")), fb2);
   };
+  const hk = hilfeKnoepfe(H, {name:"Zeile zeigen", zeige:() => { soll.forEach((v,j) => { st.z[j] = inp[j].value = String(v); zellen[j].className = ""; }); }});
   card.append(el("div",{class:"zone-label"},"Prüfungsliste der Fahrschule Bremsweg"), fsZettel(),
     el("div",{class:"task", style:"margin-top:12px"}, el("b",{},"a) "), "In der neuen Tabelle bekommt jeder Prüfling eines Termins eine eigene Zeile. Die erste Zeile ist fertig. Ergänze die zweite Zeile für den nächsten Prüfling von Termin 1."),
     el("div",{class:"res-wrap"}, el("table",{class:"res predict fs-eins"}, el("tr",{}, F.pool.map(a => el("th",{}, a))), el("tr",{}, F.rows[0].map(v => el("td",{class:"fs-fest"}, fmt(v)))), el("tr",{}, zellen))),
     el("div",{class:"btns"}, el("button",{class:"b primary", onclick:()=>{
       const f = soll.map((v,j) => fsZelle(st.z[j]) === fsZelle(v)); zellen.forEach((td,j) => { td.className = f[j] ? "ok" : "bad"; });
       if (f.every(Boolean)) { okFb(fb, "Richtig.", "Jede Zelle enthält jetzt genau einen Wert. TerminNr, Datum und Prüfer musstest du dafür noch einmal schreiben."); st.a = true; zwei(); }
-      else { fb.className = "fb bad show"; fb.textContent = f.filter(x => !x).length === 1 ? "Eine Zelle stimmt noch nicht." : `${f.filter(x => !x).length} Zellen stimmen noch nicht. Jede Zelle bekommt genau einen Wert, auch die Angaben zum Termin gehören in die Zeile.`; }
-    }},"Zeile prüfen"), el("button",{class:"b", onclick:()=>{ soll.forEach((v,j) => { st.z[j] = inp[j].value = String(v); zellen[j].className = ""; }); }},"Zeile zeigen")), fb, teil2);
+      else { if (st.z.some(x => x.trim())) H.versuch(); fb.className = "fb bad show"; fb.textContent = f.filter(x => !x).length === 1 ? "Eine Zelle stimmt noch nicht." : `${f.filter(x => !x).length} Zellen stimmen noch nicht. Jede Zelle bekommt genau einen Wert, auch die Angaben zum Termin gehören in die Zeile.`; }
+    }},"Zeile prüfen"), ...hk.knoepfe), hk.box, fb, teil2);
   if (st.a) zwei();
 }
 
@@ -2029,7 +2085,7 @@ function fsUrteil(X, a, F){
   if (F.fds.some(([l,r]) => l.length === X.length && fsTeil(l, X) && r.includes(a))) return {u:"ja"};
   return {u:"umweg", ueber:F.fds.find(([,r]) => r.includes(a))[0]};
 }
-function fsAbhaengig(card, item, st, done){
+function fsAbhaengig(card, item, st, done, i, rerender, H){
   const F = FS_NF; st.l ||= []; st.r ||= [];
   const links = el("div",{class:"pool"}), rechts = el("div",{class:"pool"}), liste = el("div",{class:"fs-fds"}), fb = el("div",{class:"fb", "aria-live":"polite"}), ende = el("div",{class:"fb"}), vor = el("code",{class:"sql"}), muster = el("div",{});
   const ziel = F.fds.flatMap(([l,r]) => r.map(a => l.slice().sort().join("+") + ">" + a));
@@ -2045,6 +2101,7 @@ function fsAbhaengig(card, item, st, done){
   }
   const plus = () => {
     if (!st.l.length || !st.r.length) { fb.className = "fb bad show"; fb.textContent = "Wähle links und rechts mindestens ein Attribut."; return; }
+    H.versuch();
     const L = F.pool.filter(a => st.l.includes(a)), T = [], gut = [];
     F.pool.filter(a => st.r.includes(a)).forEach(a => { const U = fsUrteil(L, a, F), l = L.join(", ");
       if (U.u === "ja") gut.push(a);
@@ -2056,10 +2113,11 @@ function fsAbhaengig(card, item, st, done){
     fb.className = ""; fb.replaceChildren(...(gut.length ? [el("div",{class:"fb ok show"}, `Eingetragen: ${L.join(", ")} → ${gut.join(", ")}`)] : []), ...(T.length ? [el("div",{class:"fb bad show"}, T.map(t => el("div",{}, t)))] : []));
     st.l = T.length ? st.l : []; st.r = st.r.filter(a => !gut.includes(a)); zeige();
   };
+  const hk = hilfeKnoepfe(H, {zeige:() => { if (muster.firstChild) muster.replaceChildren(); else muster.append(el("div",{class:"zone-label"},"Alle Abhängigkeiten"), ...F.fds.map(([l,r]) => el("div",{class:"fs-fd"}, el("code",{class:"sql"}, `${l.join(", ")} → ${r.join(", ")}`)))); }});
   card.append(el("div",{class:"kontext"}, el("b",{},"Regeln der Fahrschule"), el("ul",{class:"tight"}, F.regeln.map(r => el("li",{}, r)))), fsTabelle(),
     el("div",{class:"cols"}, el("div",{}, el("div",{class:"zone-label"},"Wenn ich das kenne …"), links), el("div",{}, el("div",{class:"zone-label"},"… steht auch das fest"), rechts)),
     el("div",{class:"btns", style:"align-items:center"}, vor, el("button",{class:"b primary", onclick:plus},"Eintragen"),
-      el("button",{class:"b", onclick:()=>{ if (muster.firstChild) muster.replaceChildren(); else muster.append(el("div",{class:"zone-label"},"Alle Abhängigkeiten"), ...F.fds.map(([l,r]) => el("div",{class:"fs-fd"}, el("code",{class:"sql"}, `${l.join(", ")} → ${r.join(", ")}`)))); }},"Lösung zeigen")), fb,
+      ...hk.knoepfe), hk.box, fb,
     el("div",{class:"zone-label"},"Deine Abhängigkeiten"), liste, ende, muster);
   zeige();
 }
@@ -2086,12 +2144,14 @@ function fsBegruenden(card, item, st, done, i, rerender){
     el("div",{class:"btns"}, el("button",{class:"b primary", onclick:()=>{ if (ta.value.trim().length < 40) { hin.textContent = "Schreibe erst selbst eine Begründung, mindestens einen ganzen Satz."; ta.focus(); return; } hin.textContent = ""; st.auf = true; zeige(); }},"Mit Beispiel vergleichen")), hin, unten);
   if (st.auf) zeige();
 }
-function itemFs(card, item, st, done, i, rerender){
-  if (item.art === "er") return fsErEditor(card, item, st, done, i);
+/* für „Noch einmal ohne Hilfe“: Arbeitsstand dieser Teilaufgabe leeren */
+function fsLeeren(item){ if (item.art === "er") fsS.er = {n:0, ent:[], bez:[]}; if (item.art === "rel") fsS[item.key] = item.start(); if (item.art === "fd") fsS.fd = []; fsSave(); }
+function itemFs(card, item, st, done, i, rerender, H){
+  if (item.art === "er") return fsErEditor(card, item, st, done, i, H);
   card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
   if (item.html) card.append(el("div",{class:"kontext", html:item.html}));
   if (item.vor) card.append(item.vor());
-  ({rel:fsRelEditor, eins:fsErsteNF, fd:fsAbhaengig, begr:fsBegruenden})[item.art](card, item, st, done, i, rerender);
+  ({rel:fsRelEditor, eins:fsErsteNF, fd:fsAbhaengig, begr:fsBegruenden})[item.art](card, item, st, done, i, rerender, H);
 }
 const fsErBild = () => { const s = fsSvgNeu("ER-Diagramm der Fahrschule Kurvenreich"), eig = !fsErPruefen(fsS.er, 2).length; fsZeichne(s, eig ? fsS.er : FS_ER_MUSTER(2));
   return el("div",{}, el("div",{class:"small muted"}, eig ? "Dein ER-Diagramm aus dem ersten Teil:" : "ER-Diagramm der Fahrschule Kurvenreich:"), el("div",{class:"er-wrap fs-er"}, s)); };
@@ -2286,17 +2346,7 @@ const JAVA = [
    Neue Aufgaben HINTEN anhängen (Fortschritt wird per Index gespeichert).
    ===================================================================== */
 
-/* Aufgabenklasse je Aufgabentyp der SQL-Stufen */
-const TYPKLASSE = {
-  erkunden:  {k:"Abfrage erkunden", g:"eine lauffähige Abfrage", s:"eine Regel, was ein Teil der Abfrage bewirkt"},
-  bau:       {k:"Abfrage konstruieren", g:"eine Frage in Worten und Bausteine", s:"die passende Abfrage"},
-  vor:       {k:"Abfrage analysieren", g:"eine Abfrage und die Tabellen", s:"das Ergebnis, ohne die Abfrage auszuführen"},
-  fehler:    {k:"Abfrage korrigieren", g:"eine fehlerhafte Abfrage und ihr Ziel", s:"Fehlerstelle, Erklärung und Korrektur"},
-  beurteilen:{k:"Abfragen bewerten", g:"mehrere Lösungsvorschläge", s:"ein begründetes Urteil"},
-  erlaeutern:{k:"Abfrage erläutern", g:"eine fertige Abfrage", s:"in eigenen Worten, welche Information sie liefert"},
-  psv:       {k:"Abfrage strukturieren", g:"eine Abfrage", s:"Projektion, Selektion und Verbund darin"}
-};
-
+/* klasse, gegeben und gesucht sind Angaben für Lehrkräfte. Die Seite zeigt sie seit 01.01.2027 nicht mehr an. */
 const ERKUNDEN = [
  {stufe:1, topic:"WHERE, SELECT und ORDER BY", bild:"filter",
   klasse:"Abfrage erkunden",
@@ -2907,7 +2957,11 @@ let prog = {};
 try { prog = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { prog = {}; }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(prog)); } catch(e){} };
 const isDone = (sec,i) => !!(prog[sec] && prog[sec][i]);
-const markDone = (sec,i) => { (prog[sec] ||= {})[i] = 1; if (!/^(bluete:|ih$)/.test(sec)) prog.zuletzt = [sec, i]; save(); updateCounts(); };
+/* speichert, wie gelöst wurde (1 selbst, 2 mit Tipp, 3 mit Lösung, siehe hilfe.js). Der bessere Stand bleibt. Liefert true, wenn sich etwas geändert hat. */
+const markDone = (sec,i) => {
+  const neu = hilfeArt(sec,i), alt = (prog[sec] ||= {})[i]; if (alt && alt <= neu) return false;
+  prog[sec][i] = neu; if (!/^(bluete:|ih$)/.test(sec)) prog.zuletzt = [sec, i]; save(); updateCounts(); (hilfeBeob[sec+"#"+i] || []).forEach(f => f()); return true;
+};
 
 /* ---------- SQL ausführen ----------
    run(sql) nutzt die gemeinsame Datenbank db. Sie ist schreibgeschützt (query_only).
@@ -3089,12 +3143,11 @@ const ZUSAMMENHANG = {
   java:[["Das SQL ist dasselbe wie in ",""],["sql"],["Java schickt es nur ab und liest das Ergebnis.",""],[]]
 };
 function chip(a){ const A = AREA[a]; return el("button",{class:"chip", style:`--ac:${A.c};--bg:${A.bg}`, onclick:()=>{ showTab(a); window.scrollTo(0,0); }}, `${A.nr} ${A.t}`); }
-function areaHead(a, extra){
+function areaKopf(a, inhalt, hilfen){
   const A = AREA[a], z = ZUSAMMENHANG[a];
   const line = el("div",{class:"zus-line"}, el("b",{},"Zusammenhang: "));
   for (let i=0;i<z.length;i+=2){ line.append(z[i][0]+z[i][1]); (z[i+1]||[]).forEach((x,k,arr)=>{ line.append(chip(x)); if (k<arr.length-1) line.append(arr.length>2 && k<arr.length-2 ? ", " : " und "); }); line.append(" "); }
-  return el("div",{class:"card area-head", style:`--ac:${A.c};--bg:${A.bg}`},
-    el("h2",{}, el("span",{class:"nr big"}, String(A.nr)), A.t), line, extra || null);
+  return bereichKopf(a, {titel:A.t, nr:A.nr, c:A.c, bg:A.bg, wahl:[a === "sql" ? "Stufe oder " : "Andere ", "Aufgabe wählen"]}, [line, inhalt], hilfen);
 }
 function renderZusammenhang(){
   const z = $("#zus"); if (!z) return; z.innerHTML = "";
@@ -3113,10 +3166,10 @@ function showTab(name){
 function go(route){
   const legacy = {begriffe:"grundlagen", bau:"sql//bau", vor:"sql//vor", fehler:"sql//fehler"};
   const [area, a, b] = (legacy[route] || route).split("/");
-  const ziel = (sec, ids) => oeffne(sec, ids.filter(i => istPflicht(sec, i)).sort((x,y) => nr(sec,x) - nr(sec,y))[0] ?? ids[0]);   // leichteste Pflichtaufgabe zuerst
+  const ziel = (sec, ids) => oeffne(sec, ids.filter(i => istPflicht(sec, i)).sort((x,y) => nr(sec,x) - nr(sec,y))[0] ?? ids[0], true);   // leichteste Pflichtaufgabe zuerst
   if (area === "sql") {
     if (b) return ziel(b, sqlIds(b, +a || sqlState.stufe));
-    if (a) return oeffneStation(stationSql(+a));
+    if (a) return oeffneStation(stationSql(+a), true);
   }
   if ((area === "entwurf" || area === "java") && a) return ziel(area+":"+a, subVon(area+":"+a).items.map((_,i)=>i));
   if (area === "blueten" && a) { const k = BLUETEN.findIndex(B => B.key === a); if (k >= 0) { blState.b = k; bluetenRender(); } }
@@ -3156,18 +3209,17 @@ function sqlHeadRender(){
   const S = STUFEN[sqlState.stufe-1];
   const leiter = el("div",{class:"leiter"}, STUFEN.map(st => {
     const [d,n] = stand(pflichtVon(stationSql(st.n)));
-    return el("button",{class:"stufe"+(st.n===sqlState.stufe?" current":"")+(st.n===5?" mix":"")+(d===n?" fertig":""), style:`--h:${st.n===5?4:st.n}`, onclick:()=>oeffneStation(stationSql(st.n))},
+    return el("button",{class:"stufe"+(st.n===sqlState.stufe?" current":"")+(st.n===5?" mix":"")+(d===n?" fertig":""), style:`--h:${st.n===5?4:st.n}`, onclick:()=>oeffneStation(stationSql(st.n), true)},
       el("span",{class:"st-nr"}, st.n===5 ? "★ Gemischt" : `Stufe ${st.n}`),
       el("span",{class:"st-t"}, st.n===5 ? "alle Stufen" : st.t),
       el("span",{class:"st-p"}, `Pflicht ${d}/${n}`));
   }));
-  const daten = datenDetails();
-  h.append(areaHead("sql", el("div",{},
+  h.append(...areaKopf("sql", el("div",{},
     el("p",{class:"small muted", style:"margin:8px 0 4px"},"Die Stufen bauen aufeinander auf. Was du in Stufe 1 gelernt hast, brauchst du in allen weiteren Stufen."),
     leiter,
     el("div",{class:"stufe-info"}, el("b",{}, sqlState.stufe===5 ? "Gemischte Runde: " : `Stufe ${S.n} – ${S.t.replace(/^\+ /,"")}: `), S.k, el("br"), el("span",{class:"muted"}, "Du brauchst: " + S.need + "."),
       sqlState.stufe<=4 ? el("div",{style:"margin-top:4px"}, "Dazu passen, wenn sie im Unterricht dran sind: ", el("button",{class:"chip", style:"--ac:#b4500f;--bg:#fdf1e8", onclick:()=>ihZuStufe(sqlState.stufe)}, `InstaHub-Aufträge · Stufe ${sqlState.stufe}`)) : null),
-    bereichNav("sql"), typKlasse(sqlState.typ), merkeKasten(MERKEKASTEN.sql[sqlState.stufe]), vzKasten(String(sqlState.stufe)), daten)));
+    bereichNav("sql")), [merkeOben("sql", MERKEKASTEN.sql[sqlState.stufe]), vzKasten(String(sqlState.stufe)), datenOben()]));
 }
 function sqlRender(){
   sqlHeadRender();
@@ -3195,7 +3247,7 @@ function psvRender(){
   });
   card.append(box);
   const all = T.sql.every(([_,lab],k) => !lab || st[k]===lab);
-  if (all) { const f = el("div",{}); okFb(f, "Alles richtig zugeordnet.", "", T.merke); card.append(f); if (!isDone("psv",psvIdx)) { markDone("psv", psvIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("psv", psvIdx)); } }
+  if (all) { const f = el("div",{}); okFb(f, "Alles richtig zugeordnet.", "", T.merke); card.append(f); if (markDone("psv", psvIdx)) { card.querySelector(".aufgabenreihe").replaceWith(leiste("psv", psvIdx)); } }
   card.append(el("div",{class:"btns"}, ...weiterBtns("psv", psvIdx)));
   root.append(card);
 }
@@ -3207,19 +3259,18 @@ function renderArea(area){
   const subs = area === "java" ? JAVA : ENTWURF, S = areaState[area];
   const sub = subs.find(s=>s.key===S.sub), i = S.idx[sub.key] || 0, item = sub.items[i];
   const sec = area+":"+sub.key;
-  const nav = el("div",{}, area === "java" ? el("div",{class:"api"}, el("b",{},"Kurzübersicht: "),
-      el("code",{class:"sql"},"DatabaseConnector"), ": executeStatement(String sql), getCurrentQueryResult(), getErrorMessage(), close() · ",
-      el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()") : null,
-    bereichNav(area), sub.gruppe === "fs" ? null : datenDetails());
-  root.append(areaHead(area, el("div",{}, nav, merkeKasten(area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.merke || sub.gruppe]), area === "entwurf" ? vzKasten(sub.merke || sub.gruppe) : null)));
+  const api = area === "java" ? el("details",{class:"daten"}, el("summary",{},"📖 Methoden im Überblick"), el("div",{class:"small", style:"margin-top:6px"},
+      el("code",{class:"sql"},"DatabaseConnector"), ": executeStatement(String sql), getCurrentQueryResult(), getErrorMessage(), close()", el("br"),
+      el("code",{class:"sql"},"QueryResult"), ": getData() → String[][], getColumnNames(), getColumnCount(), getRowCount()")) : null;
+  root.append(...areaKopf(area, bereichNav(area), [merkeOben(area, area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.merke || sub.gruppe]), area === "entwurf" ? vzKasten(sub.merke || sub.gruppe) : null, api, sub.gruppe === "fs" ? null : datenOben()]));
   const card = el("div",{class:"card"});
   card.append(leiste(sec, i));
   if (area === "java" && GK()) card.append(lkHinweis("Die Anbindung an Java mit DatabaseConnector und QueryResult machen wir im Leistungskurs. Im Grundkurs kannst du den Bereich freiwillig ausprobieren."));
   else if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
-  const done = () => { if (!isDone(sec,i)) { markDone(sec,i); card.querySelector(".aufgabenreihe").replaceWith(leiste(sec, i)); } };
-  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, fs:itemFs, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, nr(sec,i)-1, () => renderArea(area));   // Nummer in der Pflicht- oder Zusatzreihe
+  const done = () => { if (markDone(sec,i)) card.querySelector(".aufgabenreihe").replaceWith(leiste(sec, i)); };
+  ({mc:itemMC, liste:itemListe, create:itemCreate, insert:itemInsert, fs:itemFs, ordnen:itemOrdnen, jvor:itemJvor, jfehler:itemJfehler, erkunden:itemErkunden})[item.type](card, item, st, done, nr(sec,i)-1, () => renderArea(area), Hilfe(sec,i));   // Nummer in der Pflicht- oder Zusatzreihe
   card.append(el("div",{class:"btns"}, ...weiterBtns(sec, i)));
   root.append(card);
 }
@@ -3261,7 +3312,7 @@ const CREATE_TYPEN = {
   ganz:[/^(INTEGER|INT|BIGINT|SMALLINT|MEDIUMINT|TINYINT)(\s*\(\s*\d+\s*\))?(\s+UNSIGNED)?$/i, "INTEGER (ganze Zahl)"],
   text:[/^(TEXT|N?VARCHAR2?|N?CHAR|CHARACTER|CHARACTER VARYING|VARYING CHARACTER|CLOB)(\s*\(\s*\d+\s*\))?$/i, "TEXT"]
 };
-function itemCreate(card, item, st, done, i){
+function itemCreate(card, item, st, done, i, rerender, H){
   card.append(el("div",{class:"task", html:`<b>Aufgabe ${i+1}: </b>` + item.frage}));
   card.append(el("div",{class:"small muted"},"Datentypen: INTEGER (ganze Zahl), REAL (Kommazahl), TEXT. Auch INT und VARCHAR(50) sind möglich. Geprüft werden Attribute, Datentypen und Schlüssel."));
   const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ??= item.start;
@@ -3293,15 +3344,16 @@ function itemCreate(card, item, st, done, i){
       if (msg) break;
     }
     d.close();
-    if (msg) { fb.className = "fb bad show"; fb.textContent = msg; }
+    if (msg) { if (st.text.trim() !== item.start.trim()) H.versuch(); fb.className = "fb bad show"; fb.textContent = msg; }
     else { okFb(fb, "Richtig!", "Die Tabelle hat die richtigen Attribute, Datentypen und Schlüssel.", item.merke); done(); }
   };
+  const hk = hilfeKnoepfe(H, {zeige:() => { fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }});
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:check},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }},"Lösung zeigen"),
-    el("button",{class:"b", onclick:()=>{ $("#free-sql").value = (item.pre ? item.pre + "\n" : "") + st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), fb);
+    ...hk.knoepfe,
+    el("button",{class:"b", onclick:()=>{ $("#free-sql").value = (item.pre ? item.pre + "\n" : "") + st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), hk.box, fb);
 }
-function itemInsert(card, item, st, done, i){
+function itemInsert(card, item, st, done, i, rerender, H){
   card.append(el("div",{class:"task", html:`<b>Aufgabe ${i+1}: </b>` + item.frage}));
   card.append(el("div",{class:"small muted"},"Geprüft wird in einer eigenen Kopie der Datenbank. Die Daten der anderen Aufgaben bleiben unverändert."));
   const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ??= item.start;
@@ -3325,15 +3377,16 @@ function itemInsert(card, item, st, done, i){
       }
     }
     d.close();
-    if (msg) { fb.className = "fb bad show"; fb.textContent = msg; }
+    if (msg) { if (st.text.trim() !== item.start.trim()) H.versuch(); fb.className = "fb bad show"; fb.textContent = msg; }
     else { okFb(fb, "Richtig!", "Das Buch steht mit allen Werten in der Tabelle.", item.merke); done(); }
   };
+  const hk = hilfeKnoepfe(H, {zeige:() => { fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }});
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:check},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, item.sol)); }},"Lösung zeigen"),
-    el("button",{class:"b", onclick:()=>{ $("#free-sql").value = st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), fb, out);
+    ...hk.knoepfe,
+    el("button",{class:"b", onclick:()=>{ $("#free-sql").value = st.text; showTab("frei"); window.scrollTo(0,0); }},"Im Freien SQL ausprobieren →")), hk.box, fb, out);
 }
-function itemOrdnen(card, item, st, done, i, rerender){
+function itemOrdnen(card, item, st, done, i, rerender, H){
   card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.frage));
   st.pool ||= shuffle([...item.lines, ...item.extra].map((t,k)=>({id:k, t})));
   st.ans ||= [];
@@ -3342,22 +3395,22 @@ function itemOrdnen(card, item, st, done, i, rerender){
   if (!st.ans.length) ans.append(el("div",{class:"placeholder muted small"},"Klicke unten die Zeilen in der richtigen Reihenfolge an."));
   st.ans.forEach((x,k) => ans.append(el("div",{class:"code-line", title:"Klicken zum Entfernen", onclick:()=>{ st.ans.splice(k,1); st.res=null; rerender(); }}, x.t)));
   const pool = el("div",{class:"code-pool"}, st.pool.map(x => el("div",{class:"code-line"+(used.has(x.id)?" used":""), onclick:()=>{ if (used.has(x.id)) return; st.ans.push(x); st.res=null; rerender(); }}, x.t)));
-  const fb = el("div",{class:"fb"});
+  const fb = el("div",{class:"fb"}), hk = hilfeKnoepfe(H, {zeige:() => { st.res = "show"; rerender(); }});
   card.append(el("div",{class:"zone-label"},"Dein Programm"), ans, el("div",{class:"zone-label"},"Zeilen (nicht alle werden gebraucht)"), pool,
     el("div",{class:"btns"},
       el("button",{class:"b primary", onclick:()=>{ st.res = "check"; rerender(); }},"Prüfen"),
       el("button",{class:"b", onclick:()=>{ st.ans=[]; st.res=null; rerender(); }},"Leeren"),
-      el("button",{class:"b", onclick:()=>{ st.res = "show"; rerender(); }},"Lösung zeigen")), fb);
+      ...hk.knoepfe), hk.box, fb);
   if (st.res === "check") {
     const got = st.ans.map(x=>x.t), bis = L => { const k = L.findIndex((l,j)=>got[j]!==l); return k < 0 ? L.length : k; };
     const best = [item.lines, ...(item.alt || [])].sort((a,b) => bis(b) - bis(a))[0], k = best.findIndex((l,j)=>got[j]!==l);
     if (k === -1 && got.length === item.lines.length) { okFb(fb, "Richtig!", "", item.merke); done(); }
-    else { fb.className = "fb bad show"; fb.textContent = got.length < item.lines.length && k >= got.length ? `Bis hierhin richtig. Es fehlen noch ${item.lines.length-got.length} Zeile(n).` : `Zeile ${k+1} stimmt noch nicht.`; }
+    else { if (got.length) H.versuch(); fb.className = "fb bad show"; fb.textContent = got.length < item.lines.length && k >= got.length ? `Bis hierhin richtig. Es fehlen noch ${item.lines.length-got.length} Zeile(n).` : `Zeile ${k+1} stimmt noch nicht.`; }
   }
   if (st.res === "show") { fb.className = "fb info show"; fb.innerHTML = ""; fb.append("Lösung:", el("pre",{class:"sql"}, item.lines.join("\n"))); }
 }
 function qrFrom(sql){ const r = run(sql); return {cols:r.cols, data:r.rows.map(row => row.map(v => v===null ? null : String(v)))}; }
-function itemJvor(card, item, st, done, i){
+function itemJvor(card, item, st, done, i, rerender, H){
   card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), "Was gibt das Programm aus?"),
     el("pre",{class:"sql"}, `dbc.executeStatement("${item.sql}");\nQueryResult qr = dbc.getCurrentQueryResult();\nSystem.out.println(${item.expr});`),
     el("div",{class:"zone-label"},"So sieht das Ergebnis qr aus"), resultTable(run(item.sql)));
@@ -3367,28 +3420,27 @@ function itemJvor(card, item, st, done, i){
   const exp = item.f(qrFrom(item.sql));
   const check = () => {
     if (norm(inp.value) === norm(exp)) { okFb(fb, "Richtig!", `Ausgabe: ${exp}`, item.merke); done(); }
-    else { fb.className = "fb bad show"; fb.textContent = "Noch nicht richtig. Denk daran: Zeilen und Spalten werden ab 0 gezählt."; }
+    else { if (inp.value.trim()) H.versuch(); fb.className = "fb bad show"; fb.textContent = !inp.value.trim() ? "Trage zuerst ein, was das Programm ausgibt." : "Noch nicht richtig. Denk daran: Zeilen und Spalten werden ab 0 gezählt."; }
   };
   inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-  card.append(el("div",{class:"btns"}, inp, el("button",{class:"b primary", onclick:check},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.textContent = "Ausgabe: " + exp; }},"Lösung zeigen")), fb);
+  const hk = hilfeKnoepfe(H, {zeige:() => { fb.className="fb info show"; fb.textContent = "Ausgabe: " + exp; }});
+  card.append(el("div",{class:"btns"}, inp, el("button",{class:"b primary", onclick:check},"Prüfen"), ...hk.knoepfe), hk.box, fb);
 }
-function itemJfehler(card, item, st, done, i, rerender){
+function itemJfehler(card, item, st, done, i, rerender, H){
   card.append(el("div",{class:"task"}, el("b",{},`Aufgabe ${i+1}: `), item.task), el("div",{class:"small muted"},"Klicke auf die Zeile mit dem Fehler."));
   st.misses ||= [];
   const box = el("div",{class:"chunks code"+(st.found?" locked":"")});
   item.chunks.forEach((c,k) => box.append(el("div",{class:"chunk"+(st.found && c[1]?" hit":"")+(st.misses.includes(k)?" miss":""), onclick:()=>{
-    if (st.found) return; if (c[1]) st.found = true; else if (!st.misses.includes(k)) st.misses.push(k); rerender(); }}, c[0])));
+    if (st.found) return; if (c[1]) st.found = true; else { H.versuch(); if (!st.misses.includes(k)) st.misses.push(k); } rerender(); }}, c[0])));
   const fb = el("div",{class:"fb"});
   card.append(box, fb);
   if (st.found && st.auf) { okFb(fb, "Aufgelöst.", item.why + " Als gelöst zählt die Aufgabe erst, wenn du die Stelle selbst findest.", item.merke); fb.className = "fb info show"; }
   else if (st.found) { okFb(fb, "Richtig erkannt.", item.why, item.merke); done(); }
   else if (st.misses.length) { fb.className = "fb bad show"; fb.textContent = "Diese Zeile ist in Ordnung. Suche weiter."; }
-  if (!st.found) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=true; st.auf=true; rerender(); }},"Auflösen")));
-  else if (st.auf) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:()=>{ st.found=false; st.auf=false; st.misses=[]; rerender(); }},"Noch einmal selbst versuchen")));
+  if (!st.found) { const hk = hilfeKnoepfe(H, {name:"Auflösen", zaehlt:false, zeige:() => { st.found=true; st.auf=true; rerender(); }}); card.append(el("div",{class:"btns"}, ...hk.knoepfe), hk.box); }
+  else if (st.auf) card.append(el("div",{class:"btns"}, el("button",{class:"b", onclick:() => nochmal(H.sec, H.i)},"Noch einmal selbst versuchen")));
 }
 function renderAll(){
-  $("#area-head-grundlagen").innerHTML = ""; $("#area-head-grundlagen").append(areaHead("grundlagen", datenDetails()));
   begriffeRender(); sqlRender(); renderArea("entwurf"); renderArea("java"); bluetenRender(); instahubRender();
 }
 /* ---------- Start: Schema & Tabellen ---------- */
@@ -3403,7 +3455,7 @@ function schemaNode(){
   return s;
 }
 function datenDetails(){
-  const d = el("details",{class:"daten"}, el("summary",{},"Relationenschema und Tabelleninhalte anzeigen"));
+  const d = el("details",{class:"daten"}, el("summary",{},"📋 Tabellen und Schema"));
   d.addEventListener("toggle", () => {
     if (!d.open || d.children.length > 1) return;
     d.append(el("div",{class:"small muted", style:"margin-top:6px"},"Primärschlüssel sind unterstrichen, Fremdschlüssel mit ↑ markiert. Gezeigt wird die Buchhandlung im Ausgangszustand."), schemaNode());
@@ -3411,6 +3463,7 @@ function datenDetails(){
   });
   return d;
 }
+function datenOben(){ const d = datenDetails(); d.addEventListener("toggle", () => { if (d.isConnected) datenAuf = d.open; }); d.open = datenAuf; return d; }
 function renderStart(){ $("#free-daten").innerHTML = ""; $("#free-daten").append(datenDetails()); }
 
 /* ---------- Concept Map ---------- */
@@ -3536,7 +3589,7 @@ function cmSelect(id){
     el("div",{}, n.e),
     n.b ? el("div",{class:"bsp"}, "Beispiel: " + n.b) : null,
     links.length ? el("div",{class:"small"}, el("b",{},"Verbindungen:"), el("ul",{}, links)) : null,
-    n.ueb ? el("button",{class:"b small", onclick:()=>{ go(n.ueb); window.scrollTo(0,0); }}, `Üben: ${routeLabel(n.ueb)} →`) : null,
+    n.ueb ? el("button",{class:"b small", onclick:()=>{ window.scrollTo(0,0); go(n.ueb); }}, `Üben: ${routeLabel(n.ueb)} →`) : null,
     n.bild ? el("span",{}, " ", vzLink(n.bild)) : null
   ].filter(Boolean));
 }
@@ -3559,7 +3612,7 @@ function bauRender(){
 
   const fb = el("div",{class:"fb"});
   const out = el("div",{});
-  const hint = el("div",{class:"hint"}, "Tipp: " + T.hint);
+  const H = Hilfe("bau", bauIdx), hk = hilfeKnoepfe(H, {zeige:() => { fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }});
 
   if (!st.free) {
     const ans = el("div",{class:"answer"});
@@ -3595,7 +3648,7 @@ function bauRender(){
     if (!sql) { fb.className="fb bad show"; fb.textContent="Die Abfrage ist noch leer."; return; }
     const c = pruefe(T, sql), got = c.got;
     if (c.ok) { okFb(fb, "Richtig!", "Deine Abfrage liefert das gesuchte Ergebnis. " + c.hinweis, T.merke); markDone("bau", bauIdx); }
-    else badFb(fb, c);
+    else { H.versuch(); badFb(fb, c); }
     if (got && !got.error) out.append(el("div",{class:"zone-label"},"Ergebnis deiner Abfrage"), resultTable(got));
     bauRenderPills();
   };
@@ -3604,10 +3657,9 @@ function bauRender(){
     el("button",{class:"b", onclick:()=>{ const r=runKopie(currentSql()); out.innerHTML=""; fb.className="fb"; out.append(el("div",{class:"zone-label"},"Ergebnis"), resultTable(r)); if (!r.error && !r.cols.length && sqlKern(currentSql())) out.append(el("div",{class:"small muted"},"Das lief nur auf einer Kopie. Die Daten der Aufgaben bleiben unverändert.")); }},"Nur ausführen"),
     st.free ? null : el("button",{class:"b", onclick:()=>{st.answer=[]; st.caret=0; bauRender();}},"Leeren"),
     el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; bauRender(); }}, st.free ? "Mit Bausteinen arbeiten" : "Selbst schreiben"),
-    el("button",{class:"b", onclick:()=>hint.classList.toggle("show")},"Tipp"),
-    el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
+    ...hk.knoepfe,
     ...weiterBtns("bau", bauIdx)
-  ), hint, fb, out);
+  ), hk.box, fb, out);
   root.append(card);
   function bauRenderPills(){ card.querySelector(".aufgabenreihe").replaceWith(leiste("bau", bauIdx)); }
 }
@@ -3622,7 +3674,7 @@ function vorRender(){
   const card = el("div",{class:"card"});
   card.append(leiste("vor", vorIdx));
   card.append(el("div",{class:"topic"}, T.topic),
-    el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("vor", vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (oben „Relationenschema und Tabelleninhalte anzeigen“), nicht durch Ausprobieren."),
+    el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("vor", vorIdx)}: `), "Welche Ergebnistabelle liefert diese Abfrage? Arbeite mit den Tabelleninhalten (oben unter „Tabellen und Schema“), nicht durch Ausprobieren."),
     el("pre",{class:"sql"}, T.sql));
   if (T.note) card.append(el("div",{class:"small muted"}, T.note));
 
@@ -3677,6 +3729,7 @@ function vorRender(){
     if (c.ok && ordered) st.rows.forEach((r,ri) => [...trs[ri].children].forEach(td => { td.className = rows.includes(r) ? "ok" : ""; }));
     if (c.ok) { okFb(fb, "Richtig vorhergesagt!", "", T.merke); markDone("vor", vorIdx); }
     else {
+      if (rows.length || !st.rows.length) H.versuch();
       fb.className="fb bad show";
       fb.textContent = rows.length !== exp.rows.length
         ? "Noch nicht richtig: Die Anzahl der Zeilen stimmt nicht."
@@ -3684,10 +3737,10 @@ function vorRender(){
     }
     card.querySelector(".aufgabenreihe").replaceWith(leiste("vor", vorIdx));
   };
+  const H = Hilfe("vor", vorIdx), hk = hilfeKnoepfe(H, {zeige:() => { right.innerHTML=""; right.append(el("div",{class:"zone-label"},"Tatsächliches Ergebnis"), resultTable(exp)); }});
   card.append(el("div",{class:"btns"},
-    el("button",{class:"b primary", onclick:check},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ right.innerHTML=""; right.append(el("div",{class:"zone-label"},"Tatsächliches Ergebnis"), resultTable(exp)); }},"Lösung zeigen"),
-    ...weiterBtns("vor", vorIdx)), fb);
+    el("button",{class:"b primary", onclick:check},"Prüfen"), ...hk.knoepfe,
+    ...weiterBtns("vor", vorIdx)), hk.box, fb);
   root.append(card);
 }
 
@@ -3704,7 +3757,7 @@ function fehlerRender(){
     el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("fehler", fIdx)}: `), T.task),
     el("div",{class:"small muted"},"Schritt 1: Klicke auf die Stelle, an der der Fehler liegt."));
 
-  const aufgeloest = () => st.auf1 || st.auf2;
+  const aufgeloest = () => st.auf1 || st.auf2, H = Hilfe("fehler", fIdx);
   const fb1 = el("div",{class:"fb"});
   const box = el("div",{class:"chunks"+(st.found?" locked":"")});
   T.chunks.forEach((c,k) => {
@@ -3713,7 +3766,7 @@ function fehlerRender(){
     box.append(el("span",{class:cls, onclick:()=>{
       if (st.found) return;
       if (isErr) { st.found = true; }
-      else if (!st.misses.includes(k)) st.misses.push(k);
+      else { H.versuch(); if (!st.misses.includes(k)) st.misses.push(k); }
       fehlerRender();
     }}, c[0]), " ");
   });
@@ -3721,10 +3774,12 @@ function fehlerRender(){
   if (st.found) { fb1.className="fb show "+(st.auf1?"info":"ok"); fb1.append(el("b",{}, st.auf1 ? "Aufgelöst. " : "Richtig erkannt. "), T.erkl ? (st.auf1 ? "An der markierten Stelle liegt der Fehler." : "Hier liegt der Fehler.") : T.why); }
   else if (st.misses.length) { fb1.className="fb bad show"; fb1.textContent="Dieser Teil ist in Ordnung. Suche weiter."; }
   card.append(fb1);
+  const hk1 = hilfeKnoepfe(H, {name:"Auflösen", zaehlt:false, zeige:() => { if (!st.found) st.auf1 = true; st.found = true; if (T.erkl && !st.erklOk) { st.auf2 = true; st.erklPick = T.erkl.findIndex(e=>e.ok); } st.erklOk = true; fehlerRender(); }});
+  const hk2 = hilfeKnoepfe(H, {platz:"b", zeige:() => { fb2.className="fb info show"; fb2.innerHTML=""; fb2.append("Eine mögliche Korrektur:", el("pre",{class:"sql"},T.sol)); }});
   card.append(el("div",{class:"btns"},
     el("button",{class:"b", onclick:()=>{ outF.innerHTML=""; outF.append(el("div",{class:"zone-label"},"Was die fehlerhafte Abfrage in SQLite liefert"), resultTable(run(wrongSql))); }},"Fehlerhafte Abfrage ausführen"),
-    aufgeloest() ? el("button",{class:"b", onclick:()=>{ fState[fIdx] = null; fehlerRender(); }},"Noch einmal selbst versuchen") : null,
-    st.found && st.erklOk ? null : el("button",{class:"b", onclick:()=>{ if (!st.found) st.auf1 = true; st.found = true; if (T.erkl && !st.erklOk) { st.auf2 = true; st.erklPick = T.erkl.findIndex(e=>e.ok); } st.erklOk = true; fehlerRender(); }},"Auflösen")));
+    aufgeloest() ? el("button",{class:"b", onclick:() => nochmal("fehler", fIdx)},"Noch einmal selbst versuchen") : null,
+    st.found && (!T.erkl || st.erklOk) ? null : hk1.knoepfe), hk1.box);
   const outF = el("div",{});
   card.append(outF);
 
@@ -3735,7 +3790,7 @@ function fehlerRender(){
       card.append(el("div",{class:"small muted"},"Welche Erklärung trifft den Fehler?"));
       st.erklOrder ||= shuffle(T.erkl.map((_,k)=>k));
       const fbE = el("div",{class:"fb"});
-      card.append(el("div",{class:"mc"}, st.erklOrder.map(k => el("button",{class:"mc-opt"+(st.erklPick===k?(T.erkl[k].ok?" right":" wrong"):""), onclick:()=>{ st.erklPick=k; if (T.erkl[k].ok) st.erklOk=true; fehlerRender(); }}, T.erkl[k].t))), fbE);
+      card.append(el("div",{class:"mc"}, st.erklOrder.map(k => el("button",{class:"mc-opt"+(st.erklPick===k?(T.erkl[k].ok?" right":" wrong"):""), onclick:()=>{ st.erklPick=k; if (T.erkl[k].ok) st.erklOk=true; else H.versuch(); fehlerRender(); }}, T.erkl[k].t))), fbE);
       if (st.erklPick !== undefined) {
         const E = T.erkl[st.erklPick];
         if (E.ok) { fbE.className="fb show "+(st.auf2?"info":"ok"); fbE.append(el("b",{}, st.auf2 ? "Aufgelöst. " : "Richtig erläutert. "), T.why); }
@@ -3752,40 +3807,31 @@ function fehlerRender(){
     el("button",{class:"b primary", onclick:()=>{
       const c = pruefe(T, st.text), got = c.got; out2.innerHTML="";
       if (c.ok) { okFb(fb2, "Richtig korrigiert!", (c.hinweis ? c.hinweis + " " : "") + (fertig() ? "" : aufgeloest() ? "Weil du vorher aufgelöst hast, zählt die Aufgabe noch nicht als gelöst. Klicke oben auf „Noch einmal selbst versuchen“." : st.found ? "Wähle in Schritt 2 noch die passende Erklärung." : "Markiere in Schritt 1 noch die Fehlerstelle."), T.merke); if (fertig()) markDone("fehler", fIdx); }
-      else badFb(fb2, c);
+      else { if (sqlKern(st.text).trim() && st.text.trim() !== wrongSql.trim()) H.versuch(); badFb(fb2, c); }
       if (got && !got.error) out2.append(resultTable(got));
       card.querySelector(".aufgabenreihe").replaceWith(leiste("fehler", fIdx));
     }},"Korrektur prüfen"),
     el("button",{class:"b", onclick:()=>{ st.text=wrongSql; ta.value=wrongSql; }},"Zurücksetzen"),
-    el("button",{class:"b", onclick:()=>{ fb2.className="fb info show"; fb2.innerHTML=""; fb2.append("Eine mögliche Korrektur:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen"),
-    ...weiterBtns("fehler", fIdx)), fb2, out2);
+    ...hk2.knoepfe,
+    ...weiterBtns("fehler", fIdx)), hk2.box, fb2, out2);
   root.append(card);
 }
 
-/* ---------- Merke-Kästen, Aufgabenklassen, Erkunden (nach Brinda) ---------- */
+/* ---------- Merke-Kästen, Erkunden (nach Brinda) ---------- */
 function merkeKasten(M, open){
   if (!M) return null;
   const d = el("details",{class:"merkekasten"}); if (open) d.open = true;
-  d.append(el("summary",{}, "📌 Merke-Kasten: " + M.t),
+  d.append(el("summary",{}, "📌 Merke-Kasten", el("span",{class:"lang"}, ": " + M.t)),
     el("ul",{}, M.p.map(x => el("li",{html:x}))), M.bsp ? el("pre",{class:"sql"}, M.bsp) : "");
   return d;
 }
-function typKlasse(typ){
-  const K = TYPKLASSE[typ]; if (!K) return null;
-  return el("div",{class:"small muted", style:"margin-top:6px"}, el("b",{},"Aufgabenklasse: "), K.k, " · Gegeben: ", K.g, " · Gesucht: ", K.s);
-}
-function klasseBox(T){
-  return el("div",{class:"klasse"},
-    el("div",{}, el("b",{},"Aufgabenklasse: "), T.klasse, " · ", el("b",{},"Gegeben: "), T.gegeben, " · ", el("b",{},"Gesucht: "), T.gesucht),
-    T.kompetenz ? el("div",{}, el("b",{},"Kompetenz: "), T.kompetenz) : null);
-}
-function erkundenCore(card, T, st, done, rerender, kasten){
+function erkundenCore(card, T, st, done, rerender, kasten, H){
   const mkDb = () => { const d = new SQL.Database(); d.run(T.db === "nf" ? $("#nf-sql").textContent : DB_SQL); return d; };
   const runX = sql => { const d = mkDb(); const r = run(sql, d); d.close(); return r; };
   if (st.text === undefined) st.text = T.sql;
   st.sel ||= {};
   const options = T.options || ["stimmt","stimmt nicht"];
-  card.append(el("div",{class:"topic"}, T.topic), klasseBox(T));
+  card.append(el("div",{class:"topic"}, T.topic), T.kompetenz ? el("div",{class:"small muted", style:"margin-bottom:6px"}, "Ziel: " + T.kompetenz) : "");
   if (T.hinweis) card.append(el("div",{class:"small muted", style:"margin-bottom:6px"}, T.hinweis));
   /* Schritt 1 */
   card.append(el("h3",{},"Schritt 1: Erkunden"), el("div",{class:"small"},"Ändere immer nur eine Sache. Führe die Abfrage aus und vergleiche mit dem Ergebnis davor. Du kannst selbst tippen oder einen Vorschlag einsetzen."));
@@ -3822,24 +3868,25 @@ function erkundenCore(card, T, st, done, rerender, kasten){
     if (st.t3checked) {
       const c = pruefe(T, st.t3), got = c.got;
       if (c.ok) { transferOk = true; fb3.className = "fb ok show"; fb3.append(el("b",{},"Richtig! "), "Deine Abfrage liefert das gesuchte Ergebnis. " + c.hinweis); }
-      else badFb(fb3, c);
+      else { if (sqlKern(st.t3).trim()) H.versuch(); badFb(fb3, c); }
       if (got && !got.error) out3.append(resultTable(got));
     }
+    const hk = hilfeKnoepfe(H, {zeige:() => { fb3.className="fb info show"; fb3.innerHTML=""; fb3.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, T.sol)); }});
     card.append(ta3, el("div",{class:"btns"},
       el("button",{class:"b primary", onclick:()=>{ st.t3checked = true; rerender(); }},"Prüfen"),
-      el("button",{class:"b", onclick:()=>{ fb3.className="fb info show"; fb3.innerHTML=""; fb3.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, T.sol)); }},"Lösung zeigen")), fb3, out3);
+      ...hk.knoepfe), hk.box, fb3, out3);
   }
   if (listeOk && transferOk) {
     const f = el("div",{});
     okFb(f, "Geschafft!", "Du hast die Regel selbst herausgefunden." + (kasten ? " Im Merke-Kasten unten steht das Fachwissen dazu." : ""), T.merke);
     card.append(f);
-    if (kasten) card.append(merkeKasten(kasten, true));
+    if (kasten) { card.append(merkeKasten(kasten, true)); mkLesen(mkKey(H.sec, H.i)); }
     if (T.bild) card.append(el("div",{class:"btns"}, vzLink(T.bild)));
     done();
   } else if (listeOk && !transferOk) card.append(el("div",{class:"small muted", style:"margin-top:8px"},"Schritt 2 ist fertig. Löse noch Schritt 3."));
 }
-function itemErkunden(card, item, st, done, i, rerender){
-  erkundenCore(card, item, st, done, rerender, null);
+function itemErkunden(card, item, st, done, i, rerender, H){
+  erkundenCore(card, item, st, done, rerender, null, H);
 }
 let eIdx = 0;
 const erkState = {};
@@ -3849,7 +3896,7 @@ function erkRender(){
   const card = el("div",{class:"card"});
   card.append(leiste("erkunden", eIdx));
   card.append(el("div",{class:"small muted"}, `Aufgabe ${nr("erkunden", eIdx)}: Erst ausprobieren, dann die Regel finden.`));
-  erkundenCore(card, T, st, () => { if (!isDone("erkunden", eIdx)) { markDone("erkunden", eIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("erkunden", eIdx)); } }, erkRender, MERKEKASTEN.sql[T.stufe]);
+  erkundenCore(card, T, st, () => { if (markDone("erkunden", eIdx)) card.querySelector(".aufgabenreihe").replaceWith(leiste("erkunden", eIdx)); }, erkRender, MERKEKASTEN.sql[T.stufe], Hilfe("erkunden", eIdx));
   card.append(el("div",{class:"btns"}, ...weiterBtns("erkunden", eIdx)));
   root.append(card);
 }
@@ -3881,7 +3928,7 @@ function beurtRender(){
       box.append(zeile(r, k, kopf));
     });
     card.append(box);
-    if (listeOk()) { const f = el("div",{}); okFb(f, "Alles richtig beurteilt.", "", T.merke); card.append(f); if (!isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("beurteilen", bIdx)); } }
+    if (listeOk()) { const f = el("div",{}); okFb(f, "Alles richtig beurteilt.", "", T.merke); card.append(f); if (markDone("beurteilen", bIdx)) { card.querySelector(".aufgabenreihe").replaceWith(leiste("beurteilen", bIdx)); } }
   } else {
     const modDb = () => { const d = freshDb(); d.run(T.extraSql); return d; };
     const runMod = sql => { const d = modDb(); const r = run(sql, d); d.close(); return r; };
@@ -3900,20 +3947,237 @@ function beurtRender(){
     card.append(el("h3",{},"Schritt 2: " + T.aufgabe2));
     const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text;
     ta.addEventListener("input",()=>{ st.text = ta.value; });
-    const fb = el("div",{class:"fb"}), out3 = el("div",{});
+    const fb = el("div",{class:"fb"}), out3 = el("div",{}), H = Hilfe("beurteilen", bIdx);
+    const hk = hilfeKnoepfe(H, {zeige:() => { fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }});
     card.append(ta, el("div",{class:"btns"},
       el("button",{class:"b primary", onclick:()=>{
         const c = pruefe(T, st.text, T.extraSql), got = c.got; out3.innerHTML = "";
-        if (c.ok) { okFb(fb, "Richtig verbessert!", (c.hinweis ? c.hinweis + " " : "") + (listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen."), T.merke); if (listeOk() && !isDone("beurteilen", bIdx)) { markDone("beurteilen", bIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("beurteilen", bIdx)); } }
-        else badFb(fb, c);
+        if (c.ok) { okFb(fb, "Richtig verbessert!", (c.hinweis ? c.hinweis + " " : "") + (listeOk() ? "" : "Beurteile in Schritt 1 noch alle Aussagen."), T.merke); if (listeOk() && markDone("beurteilen", bIdx)) { card.querySelector(".aufgabenreihe").replaceWith(leiste("beurteilen", bIdx)); } }
+        else { if (sqlKern(st.text).trim() && st.text.trim() !== T.sql.trim()) H.versuch(); badFb(fb, c); }
         if (got && !got.error) out3.append(el("div",{class:"zone-label"},"Ergebnis mit den zusätzlichen Datensätzen"), resultTable(got));
       }},"Verbesserung prüfen"),
       el("button",{class:"b", onclick:()=>{ st.text=T.sql; ta.value=T.sql; }},"Zurücksetzen"),
-      el("button",{class:"b", onclick:()=>{ fb.className="fb info show"; fb.innerHTML=""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"},T.sol)); }},"Lösung zeigen")), fb, out3);
+      ...hk.knoepfe), hk.box, fb, out3);
   }
   card.append(el("div",{class:"btns"}, ...weiterBtns("beurteilen", bIdx)));
   root.append(card);
 }
+
+/* =====================================================================
+   Hilfe beim Lösen (seit 01.01.2027)
+   1. Reihenfolge: eigener Versuch → Tipp → Lösung. hilfeKnoepfe() baut die Knöpfe.
+   2. Der Haken zeigt, wie jemand gelöst hat (ART): 1 selbst, 2 mit Tipp, 3 mit Lösung.
+      Gespeichert wird der beste Stand, prog[Abschnitt][Nummer] = 1 | 2 | 3.
+   3. Der Merke-Kasten ist beim ersten Besuch offen (mk…).
+   TIPPS: [Abschnitt][Nummer]. Bauaufgaben haben ihren Tipp in data.js (hint), InstaHub in instahub.js (tipps).
+   Aufgaben ohne Tipp geben die Lösung schon nach dem ersten Versuch frei.
+   ===================================================================== */
+const TIPPS = {
+ vor:{
+  0:"Geh die Tabelle Kunde Zeile für Zeile durch. Behalte nur die Zeilen mit dem Wohnort Köln. Schreibe davon nur die beiden Spalten auf, die hinter SELECT stehen.",
+  1:"Suche zuerst alle Bücher von Michael Ende. Sortiere sie dann nach dem Jahr. DESC heißt absteigend: Das größte Jahr steht oben.",
+  2:"Ohne GROUP BY gibt es genau eine Ergebniszeile. Suche alle Krimis: Wie viele sind es, was kostet der billigste, was der teuerste?",
+  3:"Kunden mit gleichem Wohnort bilden eine Gruppe. Jede Gruppe wird eine Zeile. Vergiss Kunden ohne Wohnort nicht.",
+  4:"Suche zuerst die Bestellungen ab dem 1. November. Schau dann über die KundenNr nach, wie der Kunde mit Vornamen heißt.",
+  5:"Jede BestellNr bildet eine Gruppe. COUNT(*) zählt ihre Zeilen, SUM(Anzahl) addiert die Werte in der Spalte Anzahl. Streiche am Ende die Gruppen mit nur einer Zeile.",
+  6:"Jede Zeile von Kunde wird mit jeder Zeile von Verlag kombiniert. Wie viele Zeilen haben die beiden Tabellen?",
+  7:"Beginne mit der Abfrage in der Klammer: Welche Bücher kosten mindestens 24 €, und welche VerlagID steht dort? Schlage dann die Namen in Verlag nach.",
+  8:"COUNT(*) zählt alle Zeilen. COUNT(Attribut) überspringt die Zeilen, in denen das Attribut NULL ist.",
+  9:"Suche die Zeilen zu Bestellung 101 in Bestellposten. Rechne für jede Zeile Preis mal Anzahl und addiere die Ergebnisse.",
+  10:"Bei OR reicht es, wenn eine der beiden Bedingungen stimmt. Prüfe also auch die teuren Bücher, die keine Krimis sind. Sortiere am Ende aufsteigend nach dem Preis.",
+  11:"Suche zuerst alle Bücher bis 12 €. Schau dann für jedes in Bestellposten nach. Jeder Treffer ergibt eine Zeile. Ohne Treffer bleibt das Buch trotzdem stehen, mit NULL.",
+  12:"Suche die Bücher von J. R. R. Tolkien. Addiere ihre Preise und teile durch die Anzahl der Bücher.",
+  13:"Beide Bedingungen müssen gelten: Das Genre ist Fantasy, und der Preis liegt über dem Durchschnitt.",
+  14:"Geh in dieser Reihenfolge vor: erst Bücher ab 20 € streichen (WHERE), dann nach Genre gruppieren, zuletzt Gruppen mit nur einem Buch streichen (HAVING).",
+  15:"Jeder Verlag bildet mit seinen Büchern eine Gruppe. Aus jeder Gruppe brauchst du nur den höchsten Preis."
+ },
+ fehler:{
+  0:"Lies die Bedingung genau. Woran erkennt die Datenbank, ob ein Wort ein Text oder ein Spaltenname ist?",
+  1:"Prüfe die Reihenfolge der Klauseln. Welche steht immer ganz am Ende?",
+  2:"Nach GROUP BY steht jede Zeile für eine ganze Gruppe. Passt jede Angabe hinter SELECT dazu?",
+  3:"Die Bedingung soll für eine ganze Gruppe gelten. Steht sie dafür an der richtigen Stelle?",
+  4:"Zwei Tabellen stehen in FROM. Woher weiß die Datenbank, welcher Verlag zu welchem Buch gehört?",
+  5:"Der Durchschnitt muss erst berechnet werden. Darf eine Aggregatfunktion direkt in WHERE stehen?",
+  6:"Ein Attributname kommt in beiden Tabellen vor. Weiß die Datenbank, welches Attribut gemeint ist?",
+  7:"Nimm ein einzelnes Buch. Kann es beide Bedingungen gleichzeitig erfüllen?",
+  8:"Wie prüft man in SQL, ob ein Wert fehlt?",
+  9:"Wie viele Werte kann die Unterabfrage liefern? Passt das Vergleichszeichen davor dazu?",
+  10:"Welche beiden Attribute gehören zusammen? Der Fremdschlüssel muss zum Primärschlüssel der anderen Tabelle passen.",
+  11:"Gesucht ist eine Zeile pro Genre. Wonach wird hier gruppiert?",
+  12:"COUNT(*) und COUNT(Attribut) zählen nicht dasselbe. Was passiert bei NULL?"
+ },
+ erkunden:{
+  0:"„2022 oder später“ schließt 2022 ein. Für „die neuesten zuerst“ brauchst du ORDER BY mit DESC.",
+  1:"Bücher ohne Genre fallen bei <> weg. Du brauchst für sie eine zweite Bedingung, verbunden mit OR.",
+  2:"Verknüpfe zuerst Buch und Verlag. Wähle dann mit WHERE nach dem Ort aus.",
+  3:"Du brauchst eine Gruppe pro Wohnort. Im SELECT stehen nur der Wohnort und die Anzahl.",
+  4:"Den Preis des billigsten Buches liefert MIN(Preis). Die Bedingung betrifft das ganze Genre, nicht ein einzelnes Buch."
+ },
+ beurteilen:{1:"Zwei Kunden können gleich heißen. Gruppiere nach einem Attribut, das jeden Kunden eindeutig bestimmt. Damit auch Kunden ohne Bestellung erscheinen, hilft LEFT JOIN."},
+ "entwurf:create":{
+  0:"Jede Zeile in der Klammer hat den Aufbau: Attributname Datentyp. Hinter das Schlüsselattribut kommt PRIMARY KEY. Zwischen den Zeilen stehen Kommas.",
+  1:"Ein Schlüssel aus zwei Attributen bekommt eine eigene Zeile: PRIMARY KEY (…, …). Für einen Fremdschlüssel schreibst du REFERENCES Tabelle(Attribut).",
+  2:"Die Werte stehen in derselben Reihenfolge wie die Attribute. Texte brauchen Anführungszeichen, Kommazahlen einen Punkt. Die VerlagID findest du in der Tabelle Verlag."
+ },
+ "java:j-ordnen":{
+  0:"Erst verbinden, dann die Abfrage abschicken, dann das Ergebnis holen. Die Schleife zählt ab 0.",
+  1:"Schicke zuerst die Abfrage ab und hole das Ergebnis. Bei einem Fehler ist es null. Das prüfst du vor allem anderen.",
+  2:"getData() liefert Strings, die Methode soll aber ein double zurückgeben. Das Ergebnis hat nur eine Zelle."
+ },
+ "java:j-vor":{
+  0:"Die erste Zahl ist die Zeile, die zweite die Spalte. Gezählt wird ab 0.",
+  1:"getRowCount() zählt die Zeilen im Ergebnis, ohne die Kopfzeile.",
+  2:"Zähle die Attribute, die hinter SELECT stehen.",
+  3:"Index 3 ist die vierte Zeile, Index 2 die dritte Spalte. Wie heißt ein fehlender Wert in Java?",
+  4:"Das Ergebnis hat nur eine Zelle. Was steht darin?",
+  5:"Gesucht ist eine Spaltenüberschrift. Index 1 ist die zweite Spalte.",
+  6:"Rechne zuerst getRowCount() - 1 aus. Das ist der Index der letzten Zeile.",
+  7:"Kostet ein Buch mehr als 100 €? Wie viele Zeilen hat das Ergebnis also?"
+ },
+ "java:j-fehler":{
+  0:"Ab welcher Zahl werden die Zeilen gezählt, und welche Zahl ist die letzte?",
+  1:"Wie viele Spalten hat das Ergebnis, und ab welcher Zahl werden sie gezählt?",
+  2:"Lies auch das SQL im String genau.",
+  3:"Was gibt executeStatement zurück?",
+  4:"Welchen Datentyp liefert getData()?"
+ },
+ "bluete:b1":{
+  2:"In der Spalte Autor steht bei diesen Büchern NULL. Mit = findest du das nicht.",
+  3:"Zwei Genres sind erlaubt, und der Preis darf nicht über 15 € liegen. Mischst du AND und OR, brauchst du Klammern."
+ },
+ "bluete:b2":{
+  1:"In WHERE stehen jetzt zwei Bedingungen: die Verknüpfung der Tabellen und der Ort. Verbinde sie mit AND.",
+  3:"Der Weg im Schema lautet Kunde → Bestellung → Bestellposten → Buch. Mit DISTINCT erscheint niemand doppelt."
+ },
+ "bluete:b3":{2:"Du brauchst eine Gruppe pro Wohnort. Zähle dann die Kunden in jeder Gruppe."},
+ "bluete:b5":{2:"Berechne den Durchschnitt zuerst allein: SELECT AVG(Preis) FROM Buch. Setze diese Abfrage dann in Klammern in die Bedingung ein."},
+ "entwurf:fs-er":{
+  0:"Suche zuerst Personen und Dinge, zu denen mehrere Angaben gespeichert werden. Das sind die Entitätstypen. Die Angaben werden ihre Attribute, die Verben werden Beziehungen.",
+  1:"Frage bei jeder neuen Beziehung in beide Richtungen, wie viele dazugehören. Prüfe auch, ob eine Angabe erst durch die Beziehung entsteht. Dann gehört sie an die Raute."
+ },
+ "entwurf:fs-rel":{0:"Jeder Entitätstyp wird eine Relation. Bei 1:n kommt der Fremdschlüssel auf die n-Seite. Eine n:m-Beziehung bekommt eine eigene Relation."},
+ "entwurf:fs-nf":{
+  0:"Suche in der Liste den zweiten Prüfling von Termin 1. Die Angaben zum Termin schreibst du für ihn noch einmal auf.",
+  1:"Nimm dir eine Regel nach der anderen vor. Frage dich: Wenn ich diese Nummer kenne, was steht dann sicher fest?",
+  3:"Sortiere die Attribute: Was hängt nur von SchuelerNr ab, was nur von TerminNr und was von beiden zusammen?",
+  4:"Suche Attribute, die von einem Nichtschlüsselattribut abhängen. Wovon hängt zum Beispiel die Gebühr ab?"
+ }
+};
+const tippZu = (sec, i) => sec === "bau" ? BAU[i].hint : (TIPPS[sec] || {})[i];
+
+/* ---------- 1. Versuch → Tipp → Lösung ---------- */
+/* hilfe["bau#3"] = {v:1 Versuch gemacht, t:1 Tipp gelesen, l:1 Lösung gesehen} */
+const HILFE_STORE = "sqltraining-hilfe-v1";
+let hilfe = {};
+try { hilfe = JSON.parse(localStorage.getItem(HILFE_STORE)) || {}; } catch(e) {}
+const hilfeSave = () => { try { localStorage.setItem(HILFE_STORE, JSON.stringify(hilfe)); } catch(e) {} };
+const hilfeOffen = {};   // aufgeklappte Tipps, nur bis zum Neuladen
+
+const ART = {1:{z:"✓", t:"selbst gelöst"}, 2:{z:"H", t:"mit Tipp gelöst"}, 3:{z:"L", t:"mit Lösung gelöst"}};
+const wertVon = (sec, i) => (prog[sec] || {})[i] || 0;
+const hilfeArt = (sec, i) => { const h = hilfe[sec+"#"+i] || {}; return h.l ? 3 : h.t ? 2 : 1; };
+const artKlasse = w => w ? " done h" + w : "";
+
+/* Hilfestand einer Aufgabe. Wer sie schon selbst gelöst hat, darf alles ansehen, ohne dass sich der Haken ändert. */
+const hilfeBeob = {};   // Knöpfe der gezeigten Aufgabe, damit das Schloss nach dem Lösen verschwindet
+function Hilfe(sec, i){
+  const key = sec+"#"+i, h = () => hilfe[key] || {}, beob = hilfeBeob[key] = [];
+  const setze = f => { if (!h()[f] && wertVon(sec, i) !== 1) { (hilfe[key] ||= {})[f] = 1; hilfeSave(); } beob.forEach(x => x()); };
+  return {sec, i, key, beob, versuch:() => setze("v"), tipp:() => setze("t"), loesung:() => setze("l"),
+    get v(){ return wertVon(sec, i) === 1 || !!h().v; }, get t(){ return wertVon(sec, i) === 1 || !!h().t; },
+    frei(tipp){ return !!h().l || (this.v && (this.t || !tipp)); }};
+}
+function hilfeLoeschen(sec, i){ const key = sec+"#"+i; delete hilfe[key]; Object.keys(hilfeOffen).forEach(k => { if (k.startsWith(key+"/")) delete hilfeOffen[k]; }); hilfeSave(); }
+function hilfeReset(){ hilfe = {}; hilfeSave(); Object.keys(hilfeOffen).forEach(k => delete hilfeOffen[k]); mkGelesen = {}; mkSave(); Object.keys(mkAuf).forEach(k => delete mkAuf[k]); }
+
+/* Liefert {knoepfe, box}. zeige() zeigt die Lösung. zaehlt:false = zeige() regelt selbst, was das für den Haken heißt.
+   eigenerTipp = Aufruf für Aufgaben mit mehreren Tipps (InstaHub), dort gibt es schon einen Tippknopf. */
+function hilfeKnoepfe(H, {zeige, name="Lösung zeigen", platz="a", zaehlt=true, eigenerTipp=null}){
+  const tipp = tippZu(H.sec, H.i), hatTipp = !!tipp || !!eigenerTipp, k = H.key+"/"+platz;
+  const box = el("div",{class:"hilfe-box", "aria-live":"polite"});
+  const lb = el("button",{class:"b", onclick:() => {
+    if (H.frei(hatTipp)) { if (zaehlt) H.loesung(); male(); zeige(); return; }
+    if (!H.v) { male("Versuche es zuerst selbst. Nach deinem ersten Versuch hilft dir " + (hatTipp ? "ein Tipp. Danach kannst du die Lösung ansehen." : "die Lösung weiter.")); return; }
+    H.tipp(); if (eigenerTipp) { eigenerTipp(); return; }
+    hilfeOffen[k] = true; male(`Hilft dir der Tipp? Wenn nicht, klicke noch einmal auf „${name}“.`);
+  }});
+  const male = msg => {
+    const zu = !H.frei(hatTipp); lb.textContent = (zu ? "🔒 " : "") + name; lb.classList.toggle("zu", zu);
+    box.replaceChildren(...[tipp && hilfeOffen[k] ? el("div",{class:"hint show"}, el("b",{},"Tipp: "), tipp) : null, msg ? el("div",{class:"hint show"}, msg) : null].filter(Boolean));
+  };
+  const tb = tipp ? el("button",{class:"b", onclick:() => { hilfeOffen[k] = !hilfeOffen[k]; if (hilfeOffen[k]) H.tipp(); male(); }},"Tipp") : null;
+  H.beob.push(() => male()); male();
+  return {knoepfe:[tb, lb], box};
+}
+
+/* ---------- 2. Haken: Zeile unter den Aufgabennummern ---------- */
+function hakenZeile(sec, i, werte){
+  const w = wertVon(sec, i), offen = hilfe[sec+"#"+i], z = el("div",{class:"haken-zeile small"});
+  if (werte.some(x => x > 1)) z.append(el("div",{class:"muted"}, Object.entries(ART).map(([k,A]) => el("span",{class:"haken-leg"}, el("span",{class:"haken h"+k}, A.z), " "+A.t))));
+  if (w > 1) z.append(el("div",{class:"haken-info"}, `Diese Aufgabe hast du bisher ${ART[w].t}. `,
+    offen && (offen.t || offen.l) ? el("button",{class:"b small", onclick:() => nochmal(sec, i)},"Noch einmal ohne Hilfe") : "Löst du sie jetzt ohne Hilfe, bekommst du ein ✓."));
+  return z.childNodes.length ? z : null;
+}
+/* Aufgabe leeren und von vorn beginnen. Der alte Haken bleibt, bis ein besserer dazukommt. */
+function nochmal(sec, i){
+  const fs = /^entwurf:fs-/.test(sec);
+  if (fs && !confirm("Diese Teilaufgabe wird geleert, damit du neu anfangen kannst. Einverstanden?")) return;
+  hilfeLoeschen(sec, i);
+  if (sec === "ih") { delete ihState[ihIdx]; instahubRender(); return; }
+  if (/^bluete:/.test(sec)) { delete blState.st[sec+"#"+i]; bluetenRender(); return; }
+  const Z = {bau:bauState, vor:vorState, fehler:fState, erkunden:erkState, beurteilen:beurtState}[sec];
+  if (Z) delete Z[i]; else if (areaState[areaVon(sec)]) delete areaState[areaVon(sec)].st[sec+"#"+i];
+  if (fs) fsLeeren(subVon(sec).items[i]);
+  oeffne(sec, i, true);
+}
+
+/* ---------- 3. Merke-Kasten: beim ersten Besuch offen ---------- */
+/* Gilt je Kasten. Bei „Erkunden“ bleibt er zu: Dort soll man die Regel selbst finden, der Kasten kommt am Ende.
+   Gelesen ist er, wenn man ihn schließt oder zur nächsten Aufgabe geht. */
+const MK_STORE = "sqltraining-merke-v1";
+let mkGelesen = {};
+try { mkGelesen = JSON.parse(localStorage.getItem(MK_STORE)) || {}; } catch(e) {}
+const mkSave = () => { try { localStorage.setItem(MK_STORE, JSON.stringify(mkGelesen)); } catch(e) {} };
+const mkAuf = {};
+const mkLesen = k => { if (!mkGelesen[k]) { mkGelesen[k] = 1; mkSave(); } };
+function mkKey(sec, i){ const a = areaVon(sec); return a === "sql" ? "sql"+sqlStufeVon(sec, i) : a === "entwurf" ? "entwurf-"+(subVon(sec).merke || subVon(sec).gruppe) : a; }
+const istErkunden = (sec, i) => sec === "erkunden" || (/^(entwurf|java):/.test(sec) && subVon(sec).items[i].type === "erkunden");
+/* Wer in einem Bereich schon etwas gelöst hat, ist nicht zum ersten Mal da */
+function mkAltstand(){ PFLICHT.flatMap(S => [...S.a, ...zusatzVon(S)]).forEach(([s,i]) => { if (isDone(s,i) && !istErkunden(s,i)) mkGelesen[mkKey(s,i)] = 1; }); }
+function merkeOben(area, M){
+  if (!M) return null;
+  const [sec, i] = aktuelle(area), k = mkKey(sec, i), neu = !mkGelesen[k] && !istErkunden(sec, i);
+  const d = merkeKasten(M, mkAuf[k] ??= neu);
+  d.dataset.k = k;
+  if (neu) { d.classList.add("neu"); d.append(el("div",{class:"btns"}, el("button",{class:"b primary", onclick:() => { mkLesen(k); mkAuf[k] = false; d.open = false; springe(area); }},"Gelesen, zur Aufgabe ↓"))); }
+  d.addEventListener("toggle", () => { if (!d.isConnected) return; mkAuf[k] = d.open; if (!d.open && neu) mkLesen(k); });
+  return d;
+}
+/* Beim Wechsel der Aufgabe: einen offenen, sichtbaren Kasten als gelesen merken. Liefert true, wenn einer offen war. */
+function mkWeiter(){
+  const d = document.querySelector("main section:not([hidden]) .hilfen .merkekasten[open]");
+  if (d) mkLesen(d.dataset.k);
+  Object.keys(mkAuf).forEach(k => delete mkAuf[k]);
+  return !!d;
+}
+
+/* ---------- Kopf eines Bereichs: eingeklappt, darunter die Hilfen ---------- */
+const kopfAuf = {};
+let datenAuf = false;   // „Tabellen und Schema“ bleibt offen, solange man an derselben Aufgabe ist
+function bereichKopf(key, {titel, nr:zahl, c, bg, wahl}, inhalt, hilfen){
+  const d = el("details",{class:"card area-head kopf", style:`--ac:${c};--bg:${bg}`},
+    el("summary",{}, el("h2",{}, zahl ? el("span",{class:"nr big"}, String(zahl)) : null, titel), el("span",{class:"kopf-wahl"}, el("span",{class:"lang"}, wahl[0]), wahl[1])), inhalt);
+  d.open = !!kopfAuf[key];
+  d.addEventListener("toggle", () => { if (d.isConnected) kopfAuf[key] = d.open; });
+  return [d, el("div",{class:"hilfen"}, hilfen)];
+}
+/* An den Anfang der Aufgabe, beim ersten Besuch an den offenen Merke-Kasten */
+function springe(area){
+  const tab = $("#tab-"+area), m = tab.querySelector(".merkekasten.neu[open]"), p = tab.querySelector(".aufgabenreihe");
+  (m || p.closest(".card")).scrollIntoView({block:"start"});
+  (m ? m.querySelector("summary") : p.querySelector(".pill.current")).focus({preventScroll:true});
+}
+
 
 /* =====================================================================
    Abfrage erläutern (seit 28.12.2026)
@@ -4114,7 +4378,7 @@ function erlRender(){
     const voll = () => {
       if (!T.check.every((_,k) => st.c[k])) { fb.className = "fb"; return; }
       okFb(fb, "Verglichen und ergänzt.", "", T.merke);
-      if (!isDone("erlaeutern", erlIdx)) { markDone("erlaeutern", erlIdx); card.querySelector(".aufgabenreihe").replaceWith(leiste("erlaeutern", erlIdx)); }
+      if (markDone("erlaeutern", erlIdx)) { card.querySelector(".aufgabenreihe").replaceWith(leiste("erlaeutern", erlIdx)); }
     };
     const zeige = () => {
       unten.replaceChildren(el("div",{class:"zone-label"},"So könnte eine Erläuterung lauten"), el("div",{class:"kontext"}, T.muster),
@@ -4148,12 +4412,7 @@ function schemaNotation(t, marks){ // marks: {attr:{pk,fk}}
 }
 function begriffeRender(){
   const root = $("#tab-begriffe"); root.innerHTML = "";
-  const head = el("div",{class:"card"},
-    el("h2",{},"Grundbegriffe relationaler Datenbanken"),
-    el("p",{class:"small muted"},"Relation, Attribut, Tupel, Attributwert, Primär- und Fremdschlüssel (Sekundärschlüssel), Relationenschema – an der Buchhandlung geübt."),
-    bereichNav("grundlagen"),
-    merkeKasten(MERKEKASTEN.grundlagen));
-  root.append(head);
+  root.append(...areaKopf("grundlagen", bereichNav("grundlagen"), [merkeOben("grundlagen", MERKEKASTEN.grundlagen), datenOben()]));
   ({klick:klickRender, detektiv:detRender, fk:fkRender, schema:schemaRender, zuordnen:zuRender})[bSub](root);
 }
 
@@ -4585,25 +4844,24 @@ function flexCompare(exp, got, sql=""){
 function bluetenRender(){
   const root = $("#tab-blueten"); root.innerHTML = "";
   const B = BLUETEN[blState.b], pi = blState.p[B.key] || 0, P = B.petals[pi], sec = "bluete:"+B.key;
-  const head = el("div",{class:"card bl-head"},
-    el("h2",{},"✿ Blütenaufgaben"),
+  kopfAuf.blueten ??= !bluetenDoneTotal()[0];   // beim ersten Besuch offen, nach der Wahl zu
+  root.append(...bereichKopf("blueten", {titel:"✿ Blütenaufgaben", c:"#b0306a", bg:"#fff7fb", wahl:["Andere ", "Blüte wählen"]}, [
     el("p",{class:"small"},"Eine Blüte hat mehrere Blätter zu einem Thema. Manche sind geschlossen (Weg und Ziel sind vorgegeben), andere ganz offen (du stellst selbst die Frage). ",
       el("b",{},"Bearbeite mindestens zwei Blätter."), " ♣ ist ein guter Einstieg. Danach entscheidest du selbst, welches Blatt du nimmst. Die Symbole sind keine Rangfolge: Was dir leicht- oder schwerfällt, ist verschieden."),
-    el("div",{class:"subnav"}, BLUETEN.map((X,k) => el("button",{class:"b"+(k===blState.b?" primary":""), onclick:()=>{ blState.b=k; bluetenRender(); }},
-      X.titel, " ", el("span",{class:"count"}, `${doneCount("bluete:"+X.key)}/${X.petals.length}`)))),
-    datenDetails());
-  root.append(head);
+    el("div",{class:"subnav"}, BLUETEN.map((X,k) => el("button",{class:"b"+(k===blState.b?" primary":""), onclick:()=>{ blState.b=k; kopfAuf.blueten = false; datenAuf = false; bluetenRender(); root.querySelector(".bl-petals").closest(".card").scrollIntoView({block:"start"}); }},
+      X.titel, " ", el("span",{class:"count"}, `${doneCount("bluete:"+X.key)}/${X.petals.length}`))))], datenOben()));
   const card = el("div",{class:"card"});
-  card.append(el("div",{class:"small muted"}, "Passt zu: ", B.passt));
-  const petals = el("div",{class:"bl-petals"}, B.petals.map((X,k) => el("button",{class:"bl-petal"+(k===pi?" current":"")+(isDone(sec,k)?" done":"")+(/[♥♦]/.test(X.sym)?" rot":""), "data-i":k, title:BL_TYP[X.typ].t, onclick:()=>{ blState.p[B.key]=k; bluetenRender(); }},
+  card.append(el("h3",{style:"margin-top:0"}, B.titel), el("div",{class:"small muted"}, "Passt zu: ", B.passt));
+  const petals = el("div",{class:"bl-petals"}, B.petals.map((X,k) => el("button",{class:"bl-petal"+(k===pi?" current":"")+artKlasse(wertVon(sec,k))+(/[♥♦]/.test(X.sym)?" rot":""), "data-i":k, title:BL_TYP[X.typ].t+(isDone(sec,k) ? ", "+ART[wertVon(sec,k)].t : ""), onclick:()=>{ blState.p[B.key]=k; kopfAuf.blueten = false; bluetenRender(); root.querySelector(".bl-petals").closest(".card").scrollIntoView({block:"start"}); }},
     el("span",{class:"bl-sym"}, X.sym), el("span",{class:"bl-typ"}, BL_TYP[X.typ].t), (X.lk && GK()) ? lkTag() : null, k===0 ? el("span",{class:"bl-tipp"},"Einstieg") : null)));
-  card.append(petals);
+  const haken = () => { const z = hakenZeile(sec, pi, B.petals.map((_,k) => wertVon(sec,k))) || el("div",{}); z.classList.add("bl-haken"); return z; };
+  card.append(petals, haken());
   const T = BL_TYP[P.typ];
   if (P.lk && GK()) card.append(lkHinweis(P.lkText));
   card.append(el("div",{class:"klasse"}, el("b",{}, P.sym+" "+T.t), " · ", el("b",{},"Gegeben: "), T.g, " · ", el("b",{},"Gesucht: "), T.s));
   const st = blState.st[sec+"#"+pi] ||= {};
-  const done = () => { if (!isDone(sec,pi)) { markDone(sec,pi); const b = card.querySelector(`.bl-petal[data-i="${pi}"]`); if (b) b.classList.add("done"); } };
-  ({mc:blMC, sql:blSQL, offen:blOffen})[P.type](card, P, st, done, bluetenRender);
+  const done = () => { if (markDone(sec,pi)) { const b = card.querySelector(`.bl-petal[data-i="${pi}"]`); b.classList.remove("h1","h2","h3"); b.classList.add("done", "h"+wertVon(sec,pi)); card.querySelector(".bl-haken").replaceWith(haken()); } };
+  ({mc:blMC, sql:blSQL, offen:blOffen})[P.type](card, P, st, done, bluetenRender, Hilfe(sec, pi));
   root.append(card);
 }
 function blMC(card, P, st, done, rr){
@@ -4619,23 +4877,23 @@ function blMC(card, P, st, done, rr){
     if (P.sql) card.append(el("div",{class:"zone-label"},"Das liefert die Abfrage wirklich:"), resultTable(run(P.sql)));
   } else { fb.className = "fb bad show"; fb.innerHTML = ""; fb.append(el("b",{},"Nicht ganz. "), (P.w && P.w[st.pick]) || "Lies die Aufgabe noch einmal genau.", " Wähle eine andere Antwort."); }
 }
-function blSQL(card, P, st, done){
+function blSQL(card, P, st, done, rr, H){
   kontext(card, P);
   card.append(el("div",{class:"task"}, P.frage));
   if (P.ziel) card.append(el("div",{class:"zone-label"},"So soll das Ergebnis aussehen:"), resultTable(run(P.sol)));
   const ta = el("textarea",{class:"sql", spellcheck:"false"}); ta.value = st.text ?? (P.start || "");
   ta.addEventListener("input", () => { st.text = ta.value; });
-  const fb = el("div",{class:"fb"}), out = el("div",{});
+  const fb = el("div",{class:"fb"}), out = el("div",{}), hk = hilfeKnoepfe(H, {zeige:() => { fb.className = "fb info show"; fb.innerHTML = ""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, P.sol)); }});
   card.append(ta, el("div",{class:"btns"},
     el("button",{class:"b primary", onclick:()=>{
       out.innerHTML = "";
-      if (P.verbot && P.verbot.test(ta.value)) { fb.className = "fb bad show"; fb.textContent = P.verbotMsg; return; }
+      if (P.verbot && P.verbot.test(ta.value)) { fb.className = "fb bad show"; fb.textContent = P.verbotMsg; H.versuch(); return; }
       const c = pruefe(P, ta.value), got = c.got;
       if (c.ok) { okFb(fb, "Richtig!", (c.dup ? "Einige Zeilen kommen doppelt vor; mit DISTINCT verschwinden sie. " : "") + (c.hinweis ? c.hinweis + " " : "") + P.why, P.merke); done(); }
-      else badFb(fb, c);
+      else { if (sqlKern(ta.value).trim() && ta.value.trim() !== (P.start || "").trim()) H.versuch(); badFb(fb, c); }
       if (got && !got.error) out.append(resultTable(got));
     }},"Prüfen"),
-    el("button",{class:"b", onclick:()=>{ fb.className = "fb info show"; fb.innerHTML = ""; fb.append("Eine mögliche Lösung:", el("pre",{class:"sql"}, P.sol)); }},"Lösung zeigen")), fb, out);
+    ...hk.knoepfe), hk.box, fb, out);
 }
 function blOffen(card, P, st, done){
   kontext(card, P);
@@ -5128,7 +5386,7 @@ const ihTeilStand = s => `${s.auf.filter(ihDone).length}/${s.auf.length}`;
 /* Sprung aus Bereich 2: zum ersten Auftrag, der diese Stufe braucht */
 function ihZuStufe(n){ ihIdx = IH_TEILE.flatMap(s => s.auf).find(i => IH_AUFTRAEGE[i].braucht === n); instahubRender(); showTab("instahub"); window.scrollTo(0,0); }
 function ihSchema(){
-  return el("details",{class:"daten"}, el("summary",{},"Die InstaHub-Tabellen für diese Aufträge"),
+  return el("details",{class:"daten"}, el("summary",{},"📋 InstaHub-Tabellen"),
     el("div",{class:"schema", html:"users(<u>id</u>, username, name, city, gender, centimeters, …)<br>photos(<u>id</u>, ↑user_id, description, url, …)<br>likes(<u>id</u>, ↑photo_id, ↑user_id, …)<br>comments(<u>id</u>, ↑user_id, ↑photo_id, body, …)<br>tags(<u>id</u>, ↑photo_id, name, …)<br>follows(<u>id</u>, ↑following_id, ↑follower_id, …)"}),
     el("ul",{class:"tight small"},
       el("li",{},"photos.user_id: das Mitglied, dem das Foto gehört"),
@@ -5147,7 +5405,7 @@ function ihSetup(){
   const speichern = () => {
     const h = ihHost(inp.value);
     if (!h) { fb1.className = "fb bad show"; fb1.textContent = "Das ist kein gültiger Hubname. Er besteht nur aus Buchstaben und Ziffern, zum Beispiel rosarot87."; return; }
-    ihHub.host = h; delete ihForm.host; ihEdit = false; ihSave(); instahubRender();
+    ihHub.host = h; delete ihForm.host; ihEdit = false; kopfAuf.instahub = false; ihSave(); instahubRender();
   };
   inp.addEventListener("keydown", e => { if (e.key === "Enter") speichern(); });
   card.append(el("div",{class:"ih-zeile"}, inp, el("button",{class:"b primary", onclick:speichern},"Speichern")), fb1);
@@ -5160,18 +5418,19 @@ function ihSetup(){
 }
 function ihAuftrag(){
   const T = IH_AUFTRAEGE[ihIdx], p = {...IH_SETS[ihHub.set], key:ihHub.set}, st = ihState[ihIdx] ||= {tipps:0, wert:"", sql:""};
-  const card = el("div",{class:"card"});
-  const S = ihTeil(), pos = S.auf.indexOf(ihIdx), folge = IH_TEILE.flatMap(s => s.auf), geh = i => { ihIdx = i; instahubRender(); };
+  const card = el("div",{class:"card"}), H = Hilfe("ih", T.key);
+  const S = ihTeil(), pos = S.auf.indexOf(ihIdx), folge = IH_TEILE.flatMap(s => s.auf), geh = i => { ihIdx = i; kopfAuf.instahub = false; instahubRender(); ihKarte().scrollIntoView({block:"start"}); };
   /* Weicht nur der Wert ab, zählt die geprüfte Abfrage: Die Daten im Hub können verändert sein. */
-  const fertig = () => { if (st.sqlOk && (st.wertOk || st.wertMsg)) { if (!ihDone(ihIdx)) markDone("ih", T.key); return true; } return false; };
-  card.append(el("div",{class:"pills"}, S.auf.map((i,k) => el("button",{class:"pill"+(i===ihIdx?" current":"")+(ihDone(i)?" done":""), title:IH_AUFTRAEGE[i].topic, onclick:()=>geh(i)}, String(k+1)))), el("div",{class:"topic"}, T.topic),
+  const fertig = () => { if (st.sqlOk && (st.wertOk || st.wertMsg)) { markDone("ih", T.key); return true; } return false; };
+  fertig();   // vor der Leiste, damit der Haken schon stimmt
+  card.append(el("div",{class:"pills"}, S.auf.map((i,k) => el("button",{class:"pill"+(i===ihIdx?" current":"")+artKlasse(wertVon("ih", IH_AUFTRAEGE[i].key)), title:IH_AUFTRAEGE[i].topic+(ihDone(i) ? ", "+ART[wertVon("ih", IH_AUFTRAEGE[i].key)].t : ""), onclick:()=>geh(i)}, String(k+1)))), hakenZeile("ih", T.key, S.auf.map(i => wertVon("ih", IH_AUFTRAEGE[i].key))) || "", el("div",{class:"topic"}, T.topic),
     el("div",{class:"task"}, el("b",{},`Auftrag ${pos+1}: `), T.task(p)));
   if (T.info) card.append(el("div",{class:"fb info show", style:"margin:0 0 10px"}, T.info));
   const aendern = T.art === "aendern";
 
   /* 1 Abfragen */
   const tipps = T.tipps(p), tippBox = el("div",{class:"hint"+(st.tipps?" show":"")}, el("ol",{class:"ih-tipps"}, tipps.slice(0, st.tipps).map(t => el("li",{}, t))));
-  const tippKnopf = el("button",{class:"b", onclick:()=>{ st.tipps++; instahubRender(); }, ...(st.tipps>=tipps.length?{disabled:""}:{})}, st.tipps ? `Nächster Tipp (${st.tipps}/${tipps.length})` : "Tipp");
+  const tippKnopf = el("button",{class:"b", onclick:()=>{ st.tipps++; H.tipp(); instahubRender(); }, ...(st.tipps>=tipps.length?{disabled:""}:{})}, st.tipps ? `Nächster Tipp (${st.tipps}/${tipps.length})` : "Tipp");
   const s1 = aendern ? null : [el("h3",{},"Schritt 1: Abfrage in InstaHub schreiben"), el("div",{class:"btns"}, ihLink(), tippKnopf), tippBox];
 
   /* 2 Ergebnis */
@@ -5184,6 +5443,7 @@ function ihAuftrag(){
       const gleich = (T.art === "text" || T.art === "erste") ? x => norm(x) === norm(st.wert.trim().replace(/^@/, "")) : x => x === ihZahl(st.wert);
       if (soll.some(gleich)) { st.wertOk = true; st.wertMsg = ""; }
       else {
+        H.versuch();
         const f = T.falsch(p).find(([w]) => w.some(gleich));
         st.wertMsg = f ? f[1] : (T.art === "text" || T.art === "erste") ? "Das stimmt noch nicht. Prüfe deine Abfrage Schritt für Schritt, oder hol dir einen Tipp."
           : ihZahl(st.wert) === null ? "Hier wird eine Zahl erwartet." : "Diese Zahl stimmt noch nicht. Prüfe deine Abfrage Schritt für Schritt, oder hol dir einen Tipp.";
@@ -5209,12 +5469,13 @@ function ihAuftrag(){
   const fbS = el("div",{class:"fb"});
   if (st.sqlOk) { fbS.className = "fb ok show"; fbS.append(el("b",{},aendern ? "Deine Anweisung ist richtig. " : "Deine Abfrage ist richtig. "), aendern ? "Sie trifft in zwei Testdatenbanken genau das eine Mitglied." : "Sie liefert auch in zwei Testdatenbanken mit anderen Daten dasselbe wie die Musterabfrage."); }
   else if (st.sqlMsg) { fbS.className = "fb bad show"; fbS.textContent = st.sqlMsg; }
+  const hk = hilfeKnoepfe(H, {name:aendern ? "Musteranweisung zeigen" : "Musterabfrage zeigen", zeige:() => { st.loesung = true; instahubRender(); }, eigenerTipp:() => { if (!st.tipps) st.tipps = 1; instahubRender(); tippZeigen(); }});
   const s3 = [el("h3",{}, aendern ? "Schritt 1: Anweisung schreiben und prüfen" : "Schritt 3: Abfrage einfügen und vergleichen"),
     el("div",{class:"small muted", style:"margin-bottom:6px"}, aendern ? "Hier kannst du nichts kaputt machen. Führe die Anweisung erst in InstaHub aus, wenn sie hier richtig ist." : "Ein richtiger Wert kann Zufall sein. Deshalb wird deine Abfrage hier noch an anderen Daten getestet."),
     ta, el("div",{class:"btns"},
-      el("button",{class:"b primary", onclick:()=>{ const r = ihPruefeAbfrage(T, p, st.sql); st.sqlOk = r.ok; st.sqlMsg = r.msg; fertig(); instahubRender(); }}, aendern ? "Anweisung prüfen" : "Abfrage prüfen"),
+      el("button",{class:"b primary", onclick:()=>{ const r = ihPruefeAbfrage(T, p, st.sql); st.sqlOk = r.ok; st.sqlMsg = r.msg; if (!r.ok && st.sql.trim()) H.versuch(); fertig(); instahubRender(); }}, aendern ? "Anweisung prüfen" : "Abfrage prüfen"),
       aendern ? tippKnopf : null,
-      el("button",{class:"b", onclick:()=>{ st.loesung = true; instahubRender(); }}, aendern ? "Musteranweisung zeigen" : "Musterabfrage zeigen")), aendern ? tippBox : "", fbS];
+      ...hk.knoepfe), hk.box, aendern ? tippBox : "", fbS];
   card.append(...(aendern ? [...s3, ...s2] : [...s1, ...s2, ...s3]));
   const geschafft = fertig();
   if (geschafft || st.loesung) {
@@ -5229,17 +5490,20 @@ function ihAuftrag(){
 function instahubRender(){
   const root = $("#tab-instahub"); root.innerHTML = "";
   const bereit = ihUrl(), S = ihTeil(), stufe = IH_AUFTRAEGE[ihIdx].braucht;
-  root.append(el("div",{class:"card area-head", style:"--ac:#b4500f;--bg:#fdf1e8"},
-    el("h2",{},"InstaHub-Aufträge"),
-    stufe ? el("div",{class:"zus-line"}, el("b",{},"Für diesen Auftrag brauchst du: "), el("button",{class:"chip", style:`--ac:${AREA.sql.c};--bg:${AREA.sql.bg}`, onclick:()=>{ go("sql/" + stufe); window.scrollTo(0,0); }}, `2 SQL-Abfragen · Stufe ${stufe}`)) : null,
-    el("p",{class:"small", style:"margin:8px 0"},"In der Buchhandlung übst du SQL. Hier setzt du es in einem sozialen Netzwerk ein: Deine Abfragen steuern Werbung, zeigen, was Daten verraten, und verändern dein eigenes InstaHub."),
-    el("div",{class:"subnav", style:"margin:10px 0"}, IH_TEILE.map(s => el("button",{class:"b"+(s===S?" primary":""), onclick:()=>{ ihIdx = s.auf[0]; instahubRender(); }}, `${s.n}. ${s.t} `, el("span",{class:"count"}, ihTeilStand(s))))),
-    el("div",{class:"small", style:"margin:0 0 8px"}, S.k),
-    bereit ? el("div",{class:"stufe-info"}, el("b",{},"Dein Hub: "), ihHost(ihHub.host), " ", el("button",{class:"b small", onclick:()=>{ ihEdit = !ihEdit; instahubRender(); }}, ihEdit ? "Zurück zu den Aufträgen" : "Hub ändern")) : null,
-    el("div",{class:"small muted"}, el("b",{},"Tipp für große Tabellen: "), "Schreibe die Verknüpfungsbedingung immer zuerst und nenne hinter SELECT nur die Spalten, die du brauchst. Ohne Verknüpfung entstehen schnell viele tausend Zeilen, und die Seite reagiert nicht mehr."),
-    stufe ? merkeKasten(MERKEKASTEN.sql[stufe]) : null, ihSchema()));
-  root.append(bereit && !ihEdit ? ihAuftrag() : ihSetup());
+  const auftrag = bereit && !ihEdit ? ihAuftrag() : ihSetup();
+  kopfAuf.instahub ??= !ihDoneTotal()[0];   // beim ersten Besuch offen, nach der Wahl zu
+  root.append(...bereichKopf("instahub", {titel:"InstaHub-Aufträge", c:"#b4500f", bg:"#fdf1e8", wahl:["Anderen ", "Teil wählen"]}, [
+    stufe ? el("div",{class:"zus-line"}, el("b",{},"Für diesen Auftrag brauchst du: "), el("button",{class:"chip", style:`--ac:${AREA.sql.c};--bg:${AREA.sql.bg}`, onclick:()=>{ window.scrollTo(0,0); go("sql/" + stufe); }}, `2 SQL-Abfragen · Stufe ${stufe}`)) : null,
+    el("p",{class:"small", style:"margin-top:8px;margin-bottom:8px"},"In der Buchhandlung übst du SQL. Hier setzt du es in einem sozialen Netzwerk ein: Deine Abfragen steuern Werbung, zeigen, was Daten verraten, und verändern dein eigenes InstaHub."),
+    el("div",{class:"subnav"}, IH_TEILE.map(s => el("button",{class:"b"+(s===S?" primary":""), onclick:()=>{ ihIdx = s.auf[0]; kopfAuf.instahub = false; instahubRender(); ihKarte().scrollIntoView({block:"start"}); }}, `${s.n}. ${s.t} `, el("span",{class:"count"}, ihTeilStand(s))))),
+    el("div",{class:"small", style:"margin-top:8px"}, S.k),
+    bereit ? el("div",{class:"stufe-info", style:"margin-top:10px"}, el("b",{},"Dein Hub: "), ihHost(ihHub.host), " ", el("button",{class:"b small", onclick:()=>{ ihEdit = !ihEdit; kopfAuf.instahub = false; instahubRender(); }}, ihEdit ? "Zurück zu den Aufträgen" : "Hub ändern")) : null,
+    el("div",{class:"small muted", style:"margin-top:8px"}, el("b",{},"Tipp für große Tabellen: "), "Schreibe die Verknüpfungsbedingung immer zuerst und nenne hinter SELECT nur die Spalten, die du brauchst. Ohne Verknüpfung entstehen schnell viele tausend Zeilen, und die Seite reagiert nicht mehr.")],
+    [stufe ? merkeKasten(MERKEKASTEN.sql[stufe]) : null, ihSchema()]));
+  root.append(auftrag);
 }
+const ihKarte = () => document.querySelector("#tab-instahub > .card:not(.kopf)");
+const tippZeigen = () => document.querySelector("#tab-instahub .ih-tipps").scrollIntoView({block:"center"});
 
 
 /* =====================================================================
@@ -5343,14 +5607,11 @@ function aktuelle(area){
 }
 /* sprung: Aufgabenkarte an den oberen Rand holen, damit man am Anfang der Aufgabe landet */
 function oeffne(sec, i, sprung){
-  const area = setzeAufgabe(sec, i);
+  if (mkWeiter()) sprung = true;   // der offene Merke-Kasten klappt zu, sonst verrutscht die Seite
+  const area = setzeAufgabe(sec, i); kopfAuf[area] = false; datenAuf = false;
   if (area === "grundlagen") begriffeRender(); else if (area === "sql") sqlRender(); else renderArea(area);
   showTab(area);
-  if (sprung) {
-    const p = $(`#tab-${area} .aufgabenreihe`);
-    p.closest(".card").scrollIntoView({block:"start"});
-    p.querySelector(".pill.current").focus({preventScroll:true});
-  }
+  if (sprung) springe(area);
 }
 const oeffneStation = (S, sprung) => oeffne(...ersteOffene(pflichtVon(S)), sprung);
 /* Beim Laden steht jeder Bereich auf der ersten offenen Pflichtaufgabe */
@@ -5363,7 +5624,8 @@ function leiste(sec, i){
   const S = pflichtOrt(sec, i), r = reihe(sec, i), [d, n] = stand(r);
   return el("div",{class:"aufgabenreihe"+(S ? " pflicht" : "")},
     el("div",{class:"reihe-t"}, el("b",{}, S ? "Pflicht" : /^entwurf:fs-/.test(sec) ? "Projekt" : "Zusatz"), ` · ${S ? S.t : typName(sec, i)}`, S ? el("span",{class:"reihe-s"}, d === n ? "✓ alle Pflichtaufgaben gelöst" : `${d} von ${n} gelöst`) : null),
-    el("div",{class:"pills"}, r.map(([s,k], j) => el("button",{class:"pill"+(gleich([s,k], sec, i) ? " current" : "")+(isDone(s,k) ? " done" : ""), title:typName(s,k), "aria-label":`Aufgabe ${j+1}, ${typName(s,k)}${isDone(s,k) ? ", gelöst" : ""}`, onclick:()=>oeffne(s,k)}, String(j+1)))));
+    el("div",{class:"pills"}, r.map(([s,k], j) => el("button",{class:"pill"+(gleich([s,k], sec, i) ? " current" : "")+artKlasse(wertVon(s,k)), title:typName(s,k)+(isDone(s,k) ? ", "+ART[wertVon(s,k)].t : ""), "aria-label":`Aufgabe ${j+1}, ${typName(s,k)}${isDone(s,k) ? ", "+ART[wertVon(s,k)].t : ""}`, onclick:()=>oeffne(s,k)}, String(j+1)))),
+    hakenZeile(sec, i, r.map(([s,k]) => wertVon(s,k))));
 }
 function weiterBtns(sec, i){
   const r = reihe(sec, i), j = nr(sec, i) - 1, S = pflichtOrt(sec, i);
@@ -5378,7 +5640,7 @@ function weiterBtns(sec, i){
 /* ---------- Auswahl im Kopf eines Bereichs: Pflicht, Zusatz, Projekt ---------- */
 function bereichNav(area){
   const [sec, i] = aktuelle(area), S = pflichtOrt(sec, i), projekt = /^entwurf:fs-/.test(sec);
-  const wahl = (t, liste, an, ziel) => el("button",{class:"b"+(an?" primary":""), "aria-pressed":String(an), onclick:ziel || (()=>oeffne(...ersteOffene(liste)))}, t, " ", el("span",{class:"count"}, standText(liste)));
+  const wahl = (t, liste, an, ziel) => el("button",{class:"b"+(an?" primary":""), "aria-pressed":String(an), onclick:ziel || (()=>oeffne(...ersteOffene(liste), true))}, t, " ", el("span",{class:"count"}, standText(liste)));
   const hier = stationen().filter(X => X.area === area && (area !== "sql" || X.stufe === sqlState.stufe));
   const zus = area === "sql" ? zusatzVon(stationSql(sqlState.stufe)) : PFLICHT.filter(X => X.area === area).flatMap(zusatzVon);
   const box = el("div",{class:"bereich-nav", "data-a":area}), zeile = el("div",{class:"subnav wahl"});
@@ -5393,7 +5655,7 @@ function bereichNav(area){
     : zus.map(([s,k]) => [s, nurZusatz(s, geschwister(s,k))]);
   teile.forEach(([s, ids]) => {
     const name = typName(s, ids[0]); if (schon.has(name+s)) return; schon.add(name+s);
-    typen.append(el("button",{class:"b small"+(ids.some(k => gleich([s,k], sec, i)) ? " primary" : ""), onclick:()=>oeffne(...ersteOffene(ids.map(k => [s,k])))}, name, areaVon(s) === "entwurf" && subVon(s).lk && GK() ? lkTag() : null, " ", el("span",{class:"count"}, standText(ids.map(k => [s,k])))));
+    typen.append(el("button",{class:"b small"+(ids.some(k => gleich([s,k], sec, i)) ? " primary" : ""), onclick:()=>oeffne(...ersteOffene(ids.map(k => [s,k])), true)}, name, areaVon(s) === "entwurf" && subVon(s).lk && GK() ? lkTag() : null, " ", el("span",{class:"count"}, standText(ids.map(k => [s,k])))));
   });
   box.append(el("div",{class:"small muted"}, projekt ? "Das Projekt gehört zum Unterricht. Bearbeite die Teile der Reihe nach." : "Zusatz ist freiwillig: zum Vertiefen oder wenn du schneller fertig bist."), typen);
   return box;
@@ -5411,7 +5673,7 @@ function naechsteAufgabe(){
 }
 function renderWeg(){
   const root = $("#weg"); root.innerHTML = "";
-  const alle = stationen().flatMap(pflichtVon), [d, n] = stand(alle), N = naechsteAufgabe();
+  const alle = stationen().flatMap(pflichtVon), [d, n] = stand(alle), N = naechsteAufgabe(), mitL = alle.filter(([s,i]) => wertVon(s,i) === 3).length;
   const begonnen = Object.keys(prog).some(s => s !== "zuletzt" && Object.keys(prog[s]).length);
   root.append(el("h2",{}, d === n ? "Alle Pflichtaufgaben gelöst" : begonnen ? "Mach da weiter, wo du aufgehört hast" : "Hier fängst du an"));
   if (N) {
@@ -5420,7 +5682,7 @@ function renderWeg(){
       el("button",{class:"b primary gross", id:"weg-los", onclick:()=>oeffne(...N, true)}, begonnen ? "Weitermachen →" : "Los geht’s →"),
       el("div",{}, el("b",{}, S.t), el("div",{class:"small muted"}, `Pflichtaufgabe ${nr(...N)} von ${pflichtVon(S).length} · ${typName(...N)}`))));
   } else root.append(el("p",{}, "Stark! Zum Vertiefen gibt es die Zusatzaufgaben und die Blüten."));
-  root.append(el("div",{class:"small", style:"margin-top:14px"}, `Pflicht: ${d} von ${n} Aufgaben gelöst`),
+  root.append(el("div",{class:"small", style:"margin-top:14px"}, `Pflicht: ${d} von ${n} Aufgaben gelöst` + (mitL ? `, davon ${mitL} mit Lösung` : "")),
     el("div",{class:"progressbar"}, el("div",{style:`width:${Math.round(100*d/n)}%`})),
     el("div",{class:"weg"}, stationen().map(S => {
       const p = pflichtVon(S), [a, b] = stand(p), A = AREA[S.area], z = zusatzVon(S);
@@ -5764,7 +6026,7 @@ function vzKasten(g){
   }
   const fuss = el("div",{class:"small muted"});
   if (window.ResizeObserver) new ResizeObserver(() => vzLinien(stage, links)).observe(stage);
-  box.append(el("summary",{}, "🔍 Schritt für Schritt: " + (keys.length > 1 ? `${keys.length} Bilder zum Durchklicken` : VIS[keys[0]].t)),
+  box.append(el("summary",{}, "🔍 Schritt für Schritt", el("span",{class:"lang"}, ": " + (keys.length > 1 ? `${keys.length} Bilder zum Durchklicken` : VIS[keys[0]].t))),
     wahl, vari, el("div",{class:"vz-kopf"}, sql, el("div",{}, txt, el("div",{class:"btns vz-btns"}, zur, weiter, stand))), el("div",{class:"vz-scroll"}, stage), fuss);
   if (box.open) { gebaut = true; zeige(false); }
   return box;
@@ -5804,8 +6066,8 @@ initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
   $("#loading").remove();
   nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent); nfDb.run("PRAGMA query_only = ON");
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); });
-  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); fsReset(); erlReset(); updateCounts(); renderWeg(); renderAll(); } };
-  stelleBereicheEin();
+  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); hilfeReset(); fsReset(); erlReset(); updateCounts(); renderWeg(); renderAll(); } };
+  mkAltstand(); stelleBereicheEin();
   renderStart(); renderConceptMap(); renderZusammenhang(); renderAll(); freeInit(); updateCounts();
   showTab("start");
 }).catch(e => { $("#loading").textContent = "Die Datenbank konnte nicht geladen werden: " + e.message; });

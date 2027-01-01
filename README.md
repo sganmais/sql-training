@@ -11,6 +11,8 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 - Grundlage ist eine kleine Datenbank einer Buchhandlung mit echten Buchtiteln.
 - Auf der Startseite bringt dich „Los geht’s“ zur ersten Aufgabe. Später führt dich „Weitermachen“ zur nächsten offenen Pflichtaufgabe.
 - In jeder Stufe gibt es fünf bis sechs **Pflichtaufgaben**. Die **Zusatzaufgaben** sind freiwillig.
+- Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen.
+- An der Aufgabennummer siehst du, wie du gelöst hast: **✓** selbst, **H** mit Tipp, **L** mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du später ein ✓ daraus machen.
 
 ## Die Bereiche
 
