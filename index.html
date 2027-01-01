@@ -483,15 +483,15 @@ body.gk .nur-lk{display:none!important}
       <div class="zus" id="zus"></div>
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel (Sekundärschlüssel) direkt an der Tabelle üben.</li>
-        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (aus Bausteinen oder frei geschrieben), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i> über der Aufgabe. Daneben zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (erst aus Bausteinen, ab Stufe 4 schreibst du selbst), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i> über der Aufgabe. Daneben zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Im Projekt Fahrschule machst du beides selbst, vom Text bis zur 3. NF. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#b4500f">InstaHub:</b> SQL in einem sozialen Netzwerk einsetzen: Ranglisten, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
-      <p>So kommst du weiter: Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen. An der Aufgabennummer siehst du, wie du sie gelöst hast: <span class="haken h1">✓</span> selbst, <span class="haken h2">H</span> mit Tipp, <span class="haken h3">L</span> mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du daraus später ein ✓ machen.</p>
-      <p class="small muted">Dein Fortschritt wird nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline (nur für die InstaHub-Aufträge brauchst du Internet).</p>
+      <p>So kommst du weiter: Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen. An der Aufgabennummer siehst du, wie du sie gelöst hast: <span class="haken h1">✓</span> selbst, <span class="haken h2">H</span> mit Hilfe (Tipp oder zugeschaltete Bausteine), <span class="haken h3">L</span> mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du daraus später ein ✓ machen.</p>
+      <p class="small muted">Dein Fortschritt und angefangene Eingaben werden nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline (nur für die InstaHub-Aufträge brauchst du Internet).</p>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
     </details>
     <div class="card">
@@ -2957,7 +2957,7 @@ let prog = {};
 try { prog = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { prog = {}; }
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(prog)); } catch(e){} };
 const isDone = (sec,i) => !!(prog[sec] && prog[sec][i]);
-/* speichert, wie gelöst wurde (1 selbst, 2 mit Tipp, 3 mit Lösung, siehe hilfe.js). Der bessere Stand bleibt. Liefert true, wenn sich etwas geändert hat. */
+/* speichert, wie gelöst wurde (1 selbst, 2 mit Hilfe, 3 mit Lösung, siehe hilfe.js). Der bessere Stand bleibt. Liefert true, wenn sich etwas geändert hat. */
 const markDone = (sec,i) => {
   const neu = hilfeArt(sec,i), alt = (prog[sec] ||= {})[i]; if (alt && alt <= neu) return false;
   prog[sec][i] = neu; if (!/^(bluete:|ih$)/.test(sec)) prog.zuletzt = [sec, i]; save(); updateCounts(); (hilfeBeob[sec+"#"+i] || []).forEach(f => f()); return true;
@@ -3604,7 +3604,7 @@ function bauRender(){
   let st = bauState[bauIdx];
   if (!st) {
     const all = shuffle([...T.tiles, ...T.extra]).map((t,k)=>({id:k, t}));
-    st = bauState[bauIdx] = {pool:all, answer:[], caret:0, free:false, text:""};
+    st = bauState[bauIdx] = {pool:all, answer:[], caret:0, free:T.stufe >= 4, text:""};   // ab Stufe 4 selbst schreiben, Bausteine nur als Hilfe
   }
   const card = el("div",{class:"card"});
   card.append(leiste("bau", bauIdx));
@@ -3639,6 +3639,7 @@ function bauRender(){
     const ta = el("textarea",{class:"sql", spellcheck:"false", placeholder:"SELECT …"});
     ta.value = st.text; ta.addEventListener("input",()=>{st.text=ta.value;});
     card.append(el("div",{class:"zone-label"},"Deine Abfrage (frei geschrieben)"), ta);
+    if (T.stufe >= 4) card.append(el("div",{class:"small muted"},"Ab hier schreibst du die Abfrage selbst. Kommst du nicht weiter, hol dir die Bausteine als Hilfe."));
   }
   const currentSql = () => st.free ? st.text : st.answer.map(x=>x.t).join(" ");
 
@@ -3656,7 +3657,7 @@ function bauRender(){
     el("button",{class:"b primary", onclick:check},"Prüfen"),
     el("button",{class:"b", onclick:()=>{ const r=runKopie(currentSql()); out.innerHTML=""; fb.className="fb"; out.append(el("div",{class:"zone-label"},"Ergebnis"), resultTable(r)); if (!r.error && !r.cols.length && sqlKern(currentSql())) out.append(el("div",{class:"small muted"},"Das lief nur auf einer Kopie. Die Daten der Aufgaben bleiben unverändert.")); }},"Nur ausführen"),
     st.free ? null : el("button",{class:"b", onclick:()=>{st.answer=[]; st.caret=0; bauRender();}},"Leeren"),
-    el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; bauRender(); }}, st.free ? "Mit Bausteinen arbeiten" : "Selbst schreiben"),
+    el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; if (!st.free && T.stufe >= 4) H.bausteine(); bauRender(); }}, !st.free ? "Selbst schreiben" : T.stufe >= 4 ? "Bausteine als Hilfe" : "Mit Bausteinen arbeiten"),
     ...hk.knoepfe,
     ...weiterBtns("bau", bauIdx)
   ), hk.box, fb, out);
@@ -3966,7 +3967,7 @@ function beurtRender(){
 /* =====================================================================
    Hilfe beim Lösen (seit 01.01.2027)
    1. Reihenfolge: eigener Versuch → Tipp → Lösung. hilfeKnoepfe() baut die Knöpfe.
-   2. Der Haken zeigt, wie jemand gelöst hat (ART): 1 selbst, 2 mit Tipp, 3 mit Lösung.
+   2. Der Haken zeigt, wie jemand gelöst hat (ART): 1 selbst, 2 mit Hilfe (Tipp, ab Stufe 4 auch Bausteine), 3 mit Lösung.
       Gespeichert wird der beste Stand, prog[Abschnitt][Nummer] = 1 | 2 | 3.
    3. Der Merke-Kasten ist beim ersten Besuch offen (mk…).
    TIPPS: [Abschnitt][Nummer]. Bauaufgaben haben ihren Tipp in data.js (hint), InstaHub in instahub.js (tipps).
@@ -4066,16 +4067,16 @@ const TIPPS = {
 const tippZu = (sec, i) => sec === "bau" ? BAU[i].hint : (TIPPS[sec] || {})[i];
 
 /* ---------- 1. Versuch → Tipp → Lösung ---------- */
-/* hilfe["bau#3"] = {v:1 Versuch gemacht, t:1 Tipp gelesen, l:1 Lösung gesehen} */
+/* hilfe["bau#3"] = {v:1 Versuch gemacht, t:1 Tipp gelesen, l:1 Lösung gesehen, b:1 Bausteine ab Stufe 4 eingeblendet} */
 const HILFE_STORE = "sqltraining-hilfe-v1";
 let hilfe = {};
 try { hilfe = JSON.parse(localStorage.getItem(HILFE_STORE)) || {}; } catch(e) {}
 const hilfeSave = () => { try { localStorage.setItem(HILFE_STORE, JSON.stringify(hilfe)); } catch(e) {} };
 const hilfeOffen = {};   // aufgeklappte Tipps, nur bis zum Neuladen
 
-const ART = {1:{z:"✓", t:"selbst gelöst"}, 2:{z:"H", t:"mit Tipp gelöst"}, 3:{z:"L", t:"mit Lösung gelöst"}};
+const ART = {1:{z:"✓", t:"selbst gelöst"}, 2:{z:"H", t:"mit Hilfe gelöst"}, 3:{z:"L", t:"mit Lösung gelöst"}};
 const wertVon = (sec, i) => (prog[sec] || {})[i] || 0;
-const hilfeArt = (sec, i) => { const h = hilfe[sec+"#"+i] || {}; return h.l ? 3 : h.t ? 2 : 1; };
+const hilfeArt = (sec, i) => { const h = hilfe[sec+"#"+i] || {}; return h.l ? 3 : h.t || h.b ? 2 : 1; };
 const artKlasse = w => w ? " done h" + w : "";
 
 /* Hilfestand einer Aufgabe. Wer sie schon selbst gelöst hat, darf alles ansehen, ohne dass sich der Haken ändert. */
@@ -4083,7 +4084,7 @@ const hilfeBeob = {};   // Knöpfe der gezeigten Aufgabe, damit das Schloss nach
 function Hilfe(sec, i){
   const key = sec+"#"+i, h = () => hilfe[key] || {}, beob = hilfeBeob[key] = [];
   const setze = f => { if (!h()[f] && wertVon(sec, i) !== 1) { (hilfe[key] ||= {})[f] = 1; hilfeSave(); } beob.forEach(x => x()); };
-  return {sec, i, key, beob, versuch:() => setze("v"), tipp:() => setze("t"), loesung:() => setze("l"),
+  return {sec, i, key, beob, versuch:() => setze("v"), tipp:() => setze("t"), bausteine:() => setze("b"), loesung:() => setze("l"),
     get v(){ return wertVon(sec, i) === 1 || !!h().v; }, get t(){ return wertVon(sec, i) === 1 || !!h().t; },
     frei(tipp){ return !!h().l || (this.v && (this.t || !tipp)); }};
 }
@@ -4115,7 +4116,7 @@ function hakenZeile(sec, i, werte){
   const w = wertVon(sec, i), offen = hilfe[sec+"#"+i], z = el("div",{class:"haken-zeile small"});
   if (werte.some(x => x > 1)) z.append(el("div",{class:"muted"}, Object.entries(ART).map(([k,A]) => el("span",{class:"haken-leg"}, el("span",{class:"haken h"+k}, A.z), " "+A.t))));
   if (w > 1) z.append(el("div",{class:"haken-info"}, `Diese Aufgabe hast du bisher ${ART[w].t}. `,
-    offen && (offen.t || offen.l) ? el("button",{class:"b small", onclick:() => nochmal(sec, i)},"Noch einmal ohne Hilfe") : "Löst du sie jetzt ohne Hilfe, bekommst du ein ✓."));
+    offen && (offen.t || offen.b || offen.l) ? el("button",{class:"b small", onclick:() => nochmal(sec, i)},"Noch einmal ohne Hilfe") : "Löst du sie jetzt ohne Hilfe, bekommst du ein ✓."));
   return z.childNodes.length ? z : null;
 }
 /* Aufgabe leeren und von vorn beginnen. Der alte Haken bleibt, bis ein besserer dazukommt. */
@@ -6041,8 +6042,90 @@ function vzZeige(k){
 const vzLink = k => el("button",{class:"b small", onclick:()=>vzZeige(k)}, `🔍 Im Bild ansehen: ${VIS[k].t}`);
 
 
+/* =====================================================================
+   Eingaben speichern (seit 01.01.2027)
+   Alles, was jemand eintippt oder anklickt, bleibt im Browser, auch nach dem Neuladen.
+   Gespeichert wird je Aufgabe der Zustand (st) als JSON unter EIN_STORE, zusammen mit
+   einem Fingerabdruck der Aufgabe. Ändert sich eine Aufgabe (oder die Datenbank), passt
+   der Fingerabdruck nicht mehr, und die alte Eingabe wird verworfen.
+   Selbst gelöste Aufgaben sind beim nächsten Besuch wieder leer, damit man sie erneut üben kann.
+   Beim Neuladen desselben Tabs bleibt alles stehen, auch der Ort (ORT_STORE, sessionStorage).
+   Nicht hier: Fahrschule und Erläutern-Texte (eigene Speicher), „An der Tabelle zeigen“.
+   ===================================================================== */
+const EIN_STORE = "sqltraining-eingaben-v1", ORT_STORE = "sqltraining-ort";
+const einLies = () => { try { return JSON.parse(localStorage.getItem(EIN_STORE)) || {}; } catch(e) { return {}; } };
+const einHash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const einText = o => JSON.stringify(o, (k,v) => typeof v === "function" || v instanceof RegExp ? String(v) : v);
+const einMarke = T => einHash(einText(T) + DB_SQL.length);
+const einGeschrieben = {};   // Stand, den dieser Tab zuletzt gespeichert hat
+
+/* Alle Speicherorte: [Schlüssel, Objekt, Feld, Aufgabe, [Abschnitt, Nummer]] */
+function einOrte(){
+  const L = [], reihe = (sec, Z, liste) => liste.forEach((T,i) => L.push([sec+"#"+i, Z, i, T, [sec, i]]));
+  reihe("bau", bauState, BAU); reihe("vor", vorState, VOR); reihe("fehler", fState, FEHLER); reihe("erkunden", erkState, ERKUNDEN);
+  reihe("beurteilen", beurtState, BEURTEIL); reihe("psv", psvState, PSV); reihe("erlaeutern", erlState, ERLAEUTERN);
+  [["entwurf", ENTWURF], ["java", JAVA]].forEach(([a, subs]) => subs.forEach(s => s.items.forEach((T,i) => { const k = `${a}:${s.key}#${i}`; L.push([k, areaState[a].st, k, T, [`${a}:${s.key}`, i]]); })));
+  BLUETEN.forEach(B => B.petals.forEach((T,i) => { const k = `bluete:${B.key}#${i}`; L.push([k, blState.st, k, T, ["bluete:"+B.key, i]]); }));
+  IH_AUFTRAEGE.forEach((T,i) => L.push(["ih#"+T.key, ihState, i, [ihHub.set, T], ["ih", T.key]]));
+  DETEKTIV.forEach((T,i) => L.push(["det#"+i, bState.det, i, T, ["begriffe", "d"+i]]));
+  SCHEMA_BAU.forEach((T,i) => L.push(["schema#"+i, bState.schema, i, T, ["begriffe", "s"+i]]));
+  L.push(["zu", bState, "zu", ZUORDNEN, ["begriffe", "z"]]);
+  return L;
+}
+/* Die offene Datenbankkopie einer Blüten-Spielwiese (db) lässt sich nicht speichern */
+const einPacke = st => JSON.stringify(st, (k,v) => k === "db" ? undefined : v);
+
+function einSpeichern(){
+  if (!SQL) return;
+  const neu = {}, weg = [];
+  einOrte().forEach(([k, Z, f, T]) => {
+    const s = Z[f] === undefined || Z[f] === null ? null : einPacke(Z[f]);
+    if (s && s !== "{}") { if (s !== einGeschrieben[k]) neu[k] = [s, einMarke(T)]; } else if (k in einGeschrieben) weg.push(k);
+  });
+  const fk = JSON.stringify(bState.fk.links.map(l => FK_LINKS.indexOf(l))); if (fk !== (einGeschrieben.fk || "[]")) neu.fk = [fk, einMarke(FK_LINKS)];
+  const frei = $("#free-sql").value; if (frei !== einGeschrieben.frei) neu.frei = [frei, ""];
+  /* nur Geändertes schreiben, damit zwei offene Tabs sich nicht gegenseitig überschreiben */
+  if (weg.length || Object.keys(neu).length) {
+    const alles = einLies();
+    weg.forEach(k => { delete alles[k]; delete einGeschrieben[k]; });
+    Object.entries(neu).forEach(([k, v]) => { alles[k] = v; einGeschrieben[k] = v[0]; });
+    try { localStorage.setItem(EIN_STORE, JSON.stringify(alles)); } catch(e) {}
+  }
+  const tab = TABS.find(t => !$("#tab-"+t).hidden);
+  try { sessionStorage.setItem(ORT_STORE, JSON.stringify({tab, akt:["grundlagen","sql","entwurf","java"].map(aktuelle), ih:ihIdx, b:blState.b, p:blState.p, y:Math.round(scrollY)})); } catch(e) {}
+}
+/* Vor dem ersten Zeichnen. Liefert den Ort, wenn derselbe Tab neu geladen wurde, sonst null. */
+function einLaden(){
+  let ort = null; try { ort = JSON.parse(sessionStorage.getItem(ORT_STORE)); } catch(e) {}
+  const alles = einLies(); let weg = false;
+  const hole = (k, T, geloest) => { const e = alles[k]; if (!e) return null;
+    if (e[1] !== einMarke(T) || (geloest && !ort)) { delete alles[k]; weg = true; return null; }
+    try { const w = JSON.parse(e[0]); einGeschrieben[k] = e[0]; return w; } catch(x) { return null; } };
+  einOrte().forEach(([k, Z, f, T, [sec, i]]) => { const w = hole(k, T, wertVon(sec, i) === 1); if (w) Z[f] = w; });
+  const fk = hole("fk", FK_LINKS, isDone("begriffe", "fk")); if (fk) bState.fk.links = fk.map(i => FK_LINKS[i]).filter(Boolean);
+  if (alles.frei) { $("#free-sql").value = einGeschrieben.frei = alles.frei[0]; } else einGeschrieben.frei = $("#free-sql").value;
+  if (weg) try { localStorage.setItem(EIN_STORE, JSON.stringify(alles)); } catch(e) {}
+  if (ort) try { ort.akt.forEach(([s,i]) => { if (nr(s, i) > 0) setzeAufgabe(s, i); }); if (IH_AUFTRAEGE[ort.ih]) ihIdx = ort.ih; if (BLUETEN[ort.b]) { blState.b = ort.b; blState.p = ort.p || {}; } } catch(e) { ort = null; }
+  return ort;
+}
+function einStarten(ort){
+  let uhr; const bald = () => { clearTimeout(uhr); uhr = setTimeout(einSpeichern, 400); };
+  ["input", "change", "click"].forEach(t => document.addEventListener(t, bald));
+  addEventListener("pagehide", einSpeichern);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) einSpeichern(); });
+  if (ort && TABS.includes(ort.tab) && ort.tab !== "start") { history.scrollRestoration = "manual"; showTab(ort.tab); scrollTo(0, ort.y || 0); } else showTab("start");
+}
+/* „Fortschritt zurücksetzen“: alle Eingaben leeren, nur der Text im Freien SQL bleibt */
+function einReset(){
+  einOrte().forEach(([, Z, f]) => { delete Z[f]; }); bState.zu = {}; bState.klick = {}; bState.fk = {links:[], sel:null, msg:null};
+  const frei = einLies().frei; Object.keys(einGeschrieben).forEach(k => { if (k !== "frei") delete einGeschrieben[k]; });
+  try { localStorage.setItem(EIN_STORE, JSON.stringify(frei ? {frei} : {})); } catch(e) {}
+}
+
+
 /* ---------- Freies SQL ---------- */
 let freeDb, freeEmpty = false;
+const FREI_START = "SELECT * FROM Buch;", FREI_LEER = "CREATE TABLE Buch (\n  ISBN TEXT PRIMARY KEY,\n  Titel TEXT,\n  Autor TEXT,\n  Preis REAL\n);";
 function freeStatus(){ $("#free-status").innerHTML = ""; $("#free-status").append("Aktuelle Datenbank: ", el("b",{}, freeEmpty ? "leer (eigene Tabellen)" : "Buchhandlung")); }
 function freeInit(){
   freeDb = freshDb(); freeStatus();
@@ -6054,7 +6137,9 @@ function freeInit(){
     alle.forEach(r => o.append(resultTable(r)));
   };
   $("#free-reset").onclick = () => { freeDb.close(); freeDb = freshDb(); freeEmpty = false; freeStatus(); $("#free-out").innerHTML = ""; };
-  $("#free-empty").onclick = () => { freeDb.close(); freeDb = new SQL.Database(); freeEmpty = true; freeStatus(); $("#free-out").innerHTML = ""; $("#free-sql").value = "CREATE TABLE Buch (\n  ISBN TEXT PRIMARY KEY,\n  Titel TEXT,\n  Autor TEXT,\n  Preis REAL\n);"; };
+  $("#free-empty").onclick = () => { freeDb.close(); freeDb = new SQL.Database(); freeEmpty = true; freeStatus(); $("#free-out").innerHTML = ""; const f = $("#free-sql"), setze = () => { f.value = FREI_LEER; einSpeichern(); };
+    if (["", FREI_START, FREI_LEER].includes(f.value.trim())) setze();   // eigener Text bleibt stehen
+    else $("#free-out").append(el("div",{class:"fb info show"}, "Die Datenbank ist jetzt leer, dein Text ist noch da. ", el("button",{class:"b small", onclick:e => { setze(); e.target.closest(".fb").remove(); }},"Beispiel für CREATE TABLE einsetzen"))); };
   $("#free-tables").onclick = () => { const o=$("#free-out"); o.innerHTML=""; o.append(resultTable(run("SELECT name AS Tabelle, sql AS Definition FROM sqlite_master WHERE type='table' ORDER BY name", freeDb))); };
   $("#free-sql").addEventListener("keydown", e => { if ((e.ctrlKey||e.metaKey) && e.key==="Enter") $("#free-run").click(); });
 }
@@ -6066,10 +6151,11 @@ initSqlJs({ wasmBinary: b64ToBytes(WASM_B64) }).then(S => {
   $("#loading").remove();
   nfDb = new SQL.Database(); nfDb.run($("#nf-sql").textContent); nfDb.run("PRAGMA query_only = ON");
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { showTab(b.dataset.tab); });
-  $("#reset").onclick = () => { if (confirm("Fortschritt wirklich löschen?")) { prog = {}; save(); hilfeReset(); fsReset(); erlReset(); updateCounts(); renderWeg(); renderAll(); } };
+  $("#reset").onclick = () => { if (confirm("Fortschritt und Eingaben wirklich löschen?")) { prog = {}; save(); einReset(); hilfeReset(); fsReset(); erlReset(); updateCounts(); renderWeg(); renderAll(); } };
   mkAltstand(); stelleBereicheEin();
+  const ort = einLaden();
   renderStart(); renderConceptMap(); renderZusammenhang(); renderAll(); freeInit(); updateCounts();
-  showTab("start");
+  einStarten(ort);
 }).catch(e => { $("#loading").textContent = "Die Datenbank konnte nicht geladen werden: " + e.message; });
 </script>
 </body>
