@@ -465,7 +465,7 @@ body.gk .nur-lk{display:none!important}
     <button data-tab="grundlagen" style="--ac:#1d5fa8"><span class="nr">1</span>Grundlagen <span class="count" id="c-grundlagen"></span></button>
     <button data-tab="sql" style="--ac:#1e7a3c"><span class="nr">2</span>SQL-Abfragen <span class="count" id="c-sql"></span></button>
     <button data-tab="entwurf" style="--ac:#7a2e9a"><span class="nr">3</span>Datenbank entwerfen <span class="count" id="c-entwurf"></span></button>
-    <button data-tab="java" style="--ac:#3b4a9c"><span class="nr">4</span>SQL in Java <span class="lk-tag nur-gk">LK</span> <span class="count" id="c-java"></span></button>
+    <button data-tab="java" style="--ac:#3b4a9c"><span class="nr">4</span>SQL in Java <span class="count" id="c-java"></span></button>
     <button data-tab="blueten" style="--ac:#b0306a">✿ Blüten <span class="count" id="c-blueten"></span></button>
     <button data-tab="instahub" style="--ac:#b4500f">InstaHub <span class="count" id="c-instahub"></span></button>
     <button data-tab="frei" class="frei" style="--ac:#0f6e6e">Freies SQL</button>
@@ -485,7 +485,7 @@ body.gk .nur-lk{display:none!important}
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel (Sekundärschlüssel) direkt an der Tabelle üben.</li>
         <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (erst aus Bausteinen, ab Stufe 4 schreibst du selbst), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i> über der Aufgabe. Daneben zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Im Projekt Fahrschule machst du beides selbst, vom Text bis zur 3. NF. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
-        <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.<span class="nur-gk"> Im Grundkurs ist der ganze Bereich ein <span class="lk-tag">LK</span>-Zusatz.</span></li>
+        <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#b4500f">InstaHub:</b> SQL in einem sozialen Netzwerk einsetzen: Ranglisten, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
@@ -1370,11 +1370,11 @@ const CM_NODES = [
    e:"Wir arbeiten ohne installiertes Programm: mit dieser HTML-Übung im Browser und später mit InstaHub.", b:"Reiter „Freies SQL“"},
 
   /* Java */
-  {id:"dbc",   a:"java", lk:true, x:895, y:775, ueb:"java/j-ordnen", t:"DatabaseConnector",
+  {id:"dbc",   a:"java", x:895, y:775, ueb:"java/j-ordnen", t:"DatabaseConnector",
    e:"Klasse aus den Abiturvorgaben: baut die Verbindung zur Datenbank auf und schickt mit executeStatement(...) eine SQL-Anweisung.", b:"connector.executeStatement(\"SELECT Titel FROM Buch\");"},
-  {id:"qr",    a:"java", lk:true, x:895, y:840, ueb:"java/j-vor", t:"QueryResult",
+  {id:"qr",    a:"java", x:895, y:840, ueb:"java/j-vor", t:"QueryResult",
    e:"Enthält das Ergebnis einer Abfrage: getData() liefert ein zweidimensionales String-Array, getColumnNames() die Spaltennamen, getRowCount() die Zeilenzahl.", b:"String[][] daten = connector.getCurrentQueryResult().getData();"},
-  {id:"inj",   a:"java", lk:true, x:895, y:900, ueb:"java/j-sicher", t:"Sicherheit: SQL-Injection",
+  {id:"inj",   a:"java", x:895, y:900, ueb:"java/j-sicher", t:"Sicherheit: SQL-Injection",
    e:"Werden Eingaben ungeprüft in SQL eingebaut, kann ein Angreifer eigene SQL-Befehle einschleusen.", b:"Eingabe: ' OR '1'='1"},
 ];
 
@@ -3265,8 +3265,7 @@ function renderArea(area){
   root.append(...areaKopf(area, bereichNav(area), [merkeOben(area, area === "java" ? MERKEKASTEN.java : MERKEKASTEN.entwurf[sub.merke || sub.gruppe]), area === "entwurf" ? vzKasten(sub.merke || sub.gruppe) : null, api, sub.gruppe === "fs" ? null : datenOben()]));
   const card = el("div",{class:"card"});
   card.append(leiste(sec, i));
-  if (area === "java" && GK()) card.append(lkHinweis("Die Anbindung an Java mit DatabaseConnector und QueryResult machen wir im Leistungskurs. Im Grundkurs kannst du den Bereich freiwillig ausprobieren."));
-  else if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
+  if (sub.lk && GK()) card.append(lkHinweis(sub.lkText || "Das gehört laut Kernlehrplan nur zum Leistungskurs. Im Grundkurs kannst du es freiwillig ausprobieren."));
   if (sub.zusatz) card.append(el("div",{class:"small muted", style:"margin-bottom:8px"},"Zusatz: Sicherheit kommt nach der Vorabiturklausur dran."));
   const stKey = sec+"#"+i, st = S.st[stKey] ||= {};
   const done = () => { if (markDone(sec,i)) card.querySelector(".aufgabenreihe").replaceWith(leiste(sec, i)); };
@@ -5516,7 +5515,7 @@ const tippZeigen = () => document.querySelector("#tab-instahub .ih-tipps").scrol
      "erkunden", "bau", "vor", "fehler", "beurteilen", "erlaeutern", "psv"  Index in der jeweiligen Liste (ab 0)
      "entwurf:<key>", "java:<key>"  Index in items
    Projekt Fahrschule, Blüten und InstaHub stehen für sich und sind weder Pflicht noch Zusatz.
-   Inhalte mit lk:true und der Bereich Java sind im Grundkurs Zusatz.
+   Inhalte mit lk:true sind im Grundkurs Zusatz. Der Bereich Java ist seit 1.1.2027 auch dort Pflicht.
    ===================================================================== */
 const PFLICHT = [
  {key:"g", area:"grundlagen", t:"Grundlagen", k:"Tabelle, Attribut, Primär- und Fremdschlüssel",
@@ -5543,8 +5542,8 @@ const areaVon = sec => sec === "begriffe" ? "grundlagen" : sec in SQL_LISTE ? "s
 const subVon = sec => { const [a,k] = sec.split(":"); return (a === "java" ? JAVA : ENTWURF).find(s => s.key === k); };
 const gleich = (x, sec, i) => x[0] === sec && String(x[1]) === String(i);
 
-/* Pflichtaufgaben einer Station im gewählten Kurs; Stationen ohne Pflicht (Java im GK) fallen weg */
-const pflichtVon = S => S.a.filter(([sec]) => !(GK() && (S.area === "java" || (S.area === "entwurf" && subVon(sec).lk))));
+/* Pflichtaufgaben einer Station im gewählten Kurs; Stationen ohne Pflicht fallen weg */
+const pflichtVon = S => S.a.filter(([sec]) => !(GK() && S.area === "entwurf" && subVon(sec).lk));
 const stationen = () => PFLICHT.filter(S => pflichtVon(S).length);
 const pflichtOrt = (sec, i) => stationen().find(S => pflichtVon(S).some(x => gleich(x, sec, i))) || null;
 const istPflicht = (sec, i) => !!pflichtOrt(sec, i);
@@ -5582,7 +5581,7 @@ function typName(sec, i){
   const area = areaVon(sec);
   return area === "grundlagen" ? B_SUBS.find(([k]) => k === bReiter(i))[1] : area === "sql" ? TYPNAMEN[sec] : subVon(sec).label;
 }
-/* Station, zu der eine Aufgabe gehört, auch wenn sie Zusatz ist. null beim Projekt Fahrschule und bei Java im GK */
+/* Station, zu der eine Aufgabe gehört, auch wenn sie Zusatz ist. null beim Projekt Fahrschule */
 function stationVon(sec, i){
   const area = areaVon(sec);
   return stationen().find(S => S.area === area && (area !== "sql" || S.stufe === sqlStufeVon(sec, i)) && (area !== "entwurf" || S.gruppen.includes(subVon(sec).gruppe))) || null;
