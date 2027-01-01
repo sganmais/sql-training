@@ -5560,7 +5560,9 @@ const gleich = (x, sec, i) => x[0] === sec && String(x[1]) === String(i);
 
 /* Pflichtaufgaben einer Station im gewählten Kurs; Stationen ohne Pflicht fallen weg */
 const pflichtVon = S => GK() ? S.gk : S.a;
-const stationen = () => PFLICHT.filter(S => pflichtVon(S).length);
+/* Reihenfolge der Stationen: LK wie in PFLICHT, GK nach der GK-Reihenplanung (Normalisierung vor Stufe 4) */
+const GK_WEG = ["g","s1","s2","s3","er","nf","s4","s5","j"].map(k => PFLICHT.find(S => S.key === k));
+const stationen = () => (GK() ? GK_WEG : PFLICHT).filter(S => pflichtVon(S).length);
 const pflichtOrt = (sec, i) => stationen().find(S => pflichtVon(S).some(x => gleich(x, sec, i))) || null;
 const istPflicht = (sec, i) => !!pflichtOrt(sec, i);
 const stationSql = stufe => PFLICHT.find(S => S.stufe === stufe);
