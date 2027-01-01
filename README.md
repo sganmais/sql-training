@@ -12,7 +12,8 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 - Auf der Startseite bringt dich „Los geht’s“ zur ersten Aufgabe. Später führt dich „Weitermachen“ zur nächsten offenen Pflichtaufgabe.
 - In jeder Stufe gibt es fünf bis sechs **Pflichtaufgaben**. Die **Zusatzaufgaben** sind freiwillig.
 - Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen.
-- An der Aufgabennummer siehst du, wie du gelöst hast: **✓** selbst, **H** mit Tipp, **L** mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du später ein ✓ daraus machen.
+- An der Aufgabennummer siehst du, wie du gelöst hast: **✓** selbst, **H** mit Hilfe, **L** mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du später ein ✓ daraus machen.
+- Ab Stufe 4 schreibst du deine Abfragen selbst. Bausteine kannst du als Hilfe zuschalten.
 
 ## Die Bereiche
 
@@ -24,4 +25,4 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 - **InstaHub:** Du setzt SQL in einem sozialen Netzwerk ein: Tabellen verknüpfen, Ranglisten erstellen, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis auf der Seite ein. Dafür brauchst du Internet und deinen Hub.
 - **Freies SQL:** Probiere eigene Abfragen aus. Du arbeitest mit einer eigenen Kopie der Datenbank und kannst nichts kaputt machen. Mit „Buchhandlung neu laden“ startest du neu.
 
-Dein Fortschritt wird nur in deinem Browser gespeichert. Auf einem anderen Gerät beginnst du von vorne.
+Dein Fortschritt und angefangene Eingaben werden nur in deinem Browser gespeichert. Auf einem anderen Gerät beginnst du von vorne.
