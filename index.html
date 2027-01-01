@@ -483,14 +483,14 @@ body.gk .nur-lk{display:none!important}
       <div class="zus" id="zus"></div>
       <ul class="tight">
         <li><b style="color:#1d5fa8">1 Grundlagen:</b> Relation, Attribut, Tupel, Primär- und Fremdschlüssel (Sekundärschlüssel) direkt an der Tabelle üben.</li>
-        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (erst aus Bausteinen, ab Stufe 4 schreibst du selbst), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i> über der Aufgabe. Daneben zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
+        <li><b style="color:#1e7a3c">2 SQL-Abfragen:</b> eine Stufenleiter. Jede Stufe baut auf der vorigen auf. Die Stufen 1 bis 4 beginnen mit <i>Erkunden</i>: Du probierst eine Abfrage aus, veränderst sie und findest die Regel selbst. Danach folgen <i>Abfragen bauen</i> (<span class="nur-lk">erst aus Bausteinen, ab Stufe 4 schreibst du selbst</span><span class="nur-gk">aus Bausteinen, ab Stufe 4 danach auch ohne</span>), <i>Ergebnis vorhersagen</i> (ohne Computer, wie im Abitur) und <i>Fehler finden</i>. Außerdem erläuterst du fertige Abfragen in eigenen Worten. Das Fachwissen steht jeweils im gelben <i>Merke-Kasten</i> über der Aufgabe. Daneben zeigt der blaue Kasten <i>Schritt für Schritt</i> in Bildern, wie die Datenbank eine Abfrage abarbeitet.</li>
         <li><b style="color:#7a2e9a">3 Datenbank entwerfen:</b> ER-Modell und Normalisierung. Im Projekt Fahrschule machst du beides selbst, vom Text bis zur 3. NF. <span class="nur-lk">Am Ende wird aus dem Entwurf ein CREATE TABLE.</span><span class="nur-gk">Das Anlegen von Tabellen mit CREATE TABLE ist ein <span class="lk-tag">LK</span>-Zusatz: Du kannst es freiwillig ausprobieren.</span></li>
         <li><b style="color:#3b4a9c">4 SQL in Java:</b> DatabaseConnector und QueryResult. Das SQL ist dasselbe wie in Bereich 2, Java schickt es nur ab.</li>
         <li><b style="color:#b0306a">✿ Blütenaufgaben:</b> fünf Blüten zum Vertiefen. Jede Blüte hat mehrere Blätter zu einem Thema, von geschlossen bis ganz offen. Du wählst selbst, welche Blätter du bearbeitest.</li>
         <li><b style="color:#b4500f">InstaHub:</b> SQL in einem sozialen Netzwerk einsetzen: Ranglisten, Werbung steuern, Datenschutz prüfen, Daten ändern. Du schreibst die Abfrage in deinem eigenen Hub und trägst das Ergebnis hier ein.</li>
         <li><b style="color:#0f6e6e">Freies SQL</b> (rechts oben) ist immer erreichbar: Dort kannst du alles ausprobieren.</li>
       </ul>
-      <p>So kommst du weiter: Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen. An der Aufgabennummer siehst du, wie du sie gelöst hast: <span class="haken h1">✓</span> selbst, <span class="haken h2">H</span> mit Hilfe (Tipp oder zugeschaltete Bausteine), <span class="haken h3">L</span> mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du daraus später ein ✓ machen.</p>
+      <p>So kommst du weiter: Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen. An der Aufgabennummer siehst du, wie du sie gelöst hast: <span class="haken h1">✓</span> selbst, <span class="haken h2">H</span> mit Hilfe (Tipp<span class="nur-lk"> oder zugeschaltete Bausteine</span>), <span class="haken h3">L</span> mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du daraus später ein ✓ machen.</p>
       <p class="small muted">Dein Fortschritt und angefangene Eingaben werden nur in diesem Browser gespeichert. Es werden keine Daten verschickt; die Datei funktioniert offline (nur für die InstaHub-Aufträge brauchst du Internet).</p>
       <button class="b small" id="reset">Fortschritt zurücksetzen</button>
     </details>
@@ -3603,8 +3603,12 @@ function bauRender(){
   let st = bauState[bauIdx];
   if (!st) {
     const all = shuffle([...T.tiles, ...T.extra]).map((t,k)=>({id:k, t}));
-    st = bauState[bauIdx] = {pool:all, answer:[], caret:0, free:T.stufe >= 4, text:""};   // ab Stufe 4 selbst schreiben, Bausteine nur als Hilfe
+    st = bauState[bauIdx] = {pool:all, answer:[], caret:0, free:false, text:""};
   }
+  /* LK: ab Stufe 4 selbst schreiben, Bausteine nur als Hilfe. GK: mit Bausteinen beginnen, selbst schreiben ist der nächste Schritt.
+     Gilt auch nach einem Kurswechsel, solange noch nichts eingegeben und nichts gewählt ist. */
+  const spaet = T.stufe >= 4, selbst = spaet && !GK();
+  if (!st.wahl && !st.text.trim() && !st.answer.length) st.free = selbst;
   const card = el("div",{class:"card"});
   card.append(leiste("bau", bauIdx));
   card.append(el("div",{class:"topic"}, T.topic), el("div",{class:"task"}, el("b",{},`Aufgabe ${nr("bau", bauIdx)}: `), T.task));
@@ -3638,7 +3642,7 @@ function bauRender(){
     const ta = el("textarea",{class:"sql", spellcheck:"false", placeholder:"SELECT …"});
     ta.value = st.text; ta.addEventListener("input",()=>{st.text=ta.value;});
     card.append(el("div",{class:"zone-label"},"Deine Abfrage (frei geschrieben)"), ta);
-    if (T.stufe >= 4) card.append(el("div",{class:"small muted"},"Ab hier schreibst du die Abfrage selbst. Kommst du nicht weiter, hol dir die Bausteine als Hilfe."));
+    if (selbst) card.append(el("div",{class:"small muted"},"Ab hier schreibst du die Abfrage selbst. Kommst du nicht weiter, hol dir die Bausteine als Hilfe."));
   }
   const currentSql = () => st.free ? st.text : st.answer.map(x=>x.t).join(" ");
 
@@ -3647,7 +3651,8 @@ function bauRender(){
     out.innerHTML = "";
     if (!sql) { fb.className="fb bad show"; fb.textContent="Die Abfrage ist noch leer."; return; }
     const c = pruefe(T, sql), got = c.got;
-    if (c.ok) { okFb(fb, "Richtig!", "Deine Abfrage liefert das gesuchte Ergebnis. " + c.hinweis, T.merke); markDone("bau", bauIdx); }
+    if (c.ok) { okFb(fb, "Richtig!", "Deine Abfrage liefert das gesuchte Ergebnis. " + c.hinweis, T.merke); markDone("bau", bauIdx);
+      if (spaet && !selbst && !st.free) fb.append(el("div",{class:"btns"}, el("span",{},"Nächster Schritt: Schaffst du es auch ohne Bausteine?"), el("button",{class:"b small", onclick:()=>{ st.text=""; st.free=st.wahl=true; bauRender(); $("#sql-body textarea").focus(); }},"Ohne Bausteine schreiben"))); }
     else { H.versuch(); badFb(fb, c); }
     if (got && !got.error) out.append(el("div",{class:"zone-label"},"Ergebnis deiner Abfrage"), resultTable(got));
     bauRenderPills();
@@ -3656,7 +3661,7 @@ function bauRender(){
     el("button",{class:"b primary", onclick:check},"Prüfen"),
     el("button",{class:"b", onclick:()=>{ const r=runKopie(currentSql()); out.innerHTML=""; fb.className="fb"; out.append(el("div",{class:"zone-label"},"Ergebnis"), resultTable(r)); if (!r.error && !r.cols.length && sqlKern(currentSql())) out.append(el("div",{class:"small muted"},"Das lief nur auf einer Kopie. Die Daten der Aufgaben bleiben unverändert.")); }},"Nur ausführen"),
     st.free ? null : el("button",{class:"b", onclick:()=>{st.answer=[]; st.caret=0; bauRender();}},"Leeren"),
-    el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; if (!st.free && T.stufe >= 4) H.bausteine(); bauRender(); }}, !st.free ? "Selbst schreiben" : T.stufe >= 4 ? "Bausteine als Hilfe" : "Mit Bausteinen arbeiten"),
+    el("button",{class:"b", onclick:()=>{ if(!st.free && !st.text) st.text=currentSql(); st.free=!st.free; st.wahl=true; if (!st.free && selbst) H.bausteine(); bauRender(); }}, !st.free ? "Selbst schreiben" : selbst ? "Bausteine als Hilfe" : "Mit Bausteinen arbeiten"),
     ...hk.knoepfe,
     ...weiterBtns("bau", bauIdx)
   ), hk.box, fb, out);
@@ -3966,7 +3971,7 @@ function beurtRender(){
 /* =====================================================================
    Hilfe beim Lösen (seit 01.01.2027)
    1. Reihenfolge: eigener Versuch → Tipp → Lösung. hilfeKnoepfe() baut die Knöpfe.
-   2. Der Haken zeigt, wie jemand gelöst hat (ART): 1 selbst, 2 mit Hilfe (Tipp, ab Stufe 4 auch Bausteine), 3 mit Lösung.
+   2. Der Haken zeigt, wie jemand gelöst hat (ART): 1 selbst, 2 mit Hilfe (Tipp, im LK ab Stufe 4 auch Bausteine), 3 mit Lösung.
       Gespeichert wird der beste Stand, prog[Abschnitt][Nummer] = 1 | 2 | 3.
    3. Der Merke-Kasten ist beim ersten Besuch offen (mk…).
    TIPPS: [Abschnitt][Nummer]. Bauaufgaben haben ihren Tipp in data.js (hint), InstaHub in instahub.js (tipps).
@@ -4066,7 +4071,7 @@ const TIPPS = {
 const tippZu = (sec, i) => sec === "bau" ? BAU[i].hint : (TIPPS[sec] || {})[i];
 
 /* ---------- 1. Versuch → Tipp → Lösung ---------- */
-/* hilfe["bau#3"] = {v:1 Versuch gemacht, t:1 Tipp gelesen, l:1 Lösung gesehen, b:1 Bausteine ab Stufe 4 eingeblendet} */
+/* hilfe["bau#3"] = {v:1 Versuch gemacht, t:1 Tipp gelesen, l:1 Lösung gesehen, b:1 Bausteine ab Stufe 4 eingeblendet, zählt nur im LK} */
 const HILFE_STORE = "sqltraining-hilfe-v1";
 let hilfe = {};
 try { hilfe = JSON.parse(localStorage.getItem(HILFE_STORE)) || {}; } catch(e) {}
@@ -4075,7 +4080,7 @@ const hilfeOffen = {};   // aufgeklappte Tipps, nur bis zum Neuladen
 
 const ART = {1:{z:"✓", t:"selbst gelöst"}, 2:{z:"H", t:"mit Hilfe gelöst"}, 3:{z:"L", t:"mit Lösung gelöst"}};
 const wertVon = (sec, i) => (prog[sec] || {})[i] || 0;
-const hilfeArt = (sec, i) => { const h = hilfe[sec+"#"+i] || {}; return h.l ? 3 : h.t || h.b ? 2 : 1; };
+const hilfeArt = (sec, i) => { const h = hilfe[sec+"#"+i] || {}; return h.l ? 3 : h.t || (h.b && !GK()) ? 2 : 1; };
 const artKlasse = w => w ? " done h" + w : "";
 
 /* Hilfestand einer Aufgabe. Wer sie schon selbst gelöst hat, darf alles ansehen, ohne dass sich der Haken ändert. */
@@ -5508,34 +5513,45 @@ const tippZeigen = () => document.querySelector("#tab-instahub .ih-tipps").scrol
 
 /* =====================================================================
    Pflicht und Zusatz: der Weg durch die Übung (seit 28.12.2026)
-   PFLICHT nennt je Station fünf bis sechs Pflichtaufgaben in der Reihenfolge,
-   in der sie bearbeitet werden. Alles, was hier nicht steht, ist Zusatz.
+   PFLICHT nennt je Station die Pflichtaufgaben in der Reihenfolge, in der sie
+   bearbeitet werden: a im Leistungskurs (fünf bis sechs), gk im Grundkurs (drei bis
+   fünf, seit 1.1.2027, weil der GK nur 3 statt 5 Wochenstunden hat).
+   Alles, was hier nicht steht, ist Zusatz.
    Eintrag [Abschnitt, Nummer], wie im gespeicherten Fortschritt:
      "begriffe"  k0… An der Tabelle zeigen, d0… Schlüssel-Detektiv, fk, s0… Schema notieren, z Begriffe zuordnen
      "erkunden", "bau", "vor", "fehler", "beurteilen", "erlaeutern", "psv"  Index in der jeweiligen Liste (ab 0)
      "entwurf:<key>", "java:<key>"  Index in items
    Projekt Fahrschule, Blüten und InstaHub stehen für sich und sind weder Pflicht noch Zusatz.
-   Inhalte mit lk:true sind im Grundkurs Zusatz. Der Bereich Java ist seit 1.1.2027 auch dort Pflicht.
+   Inhalte mit lk:true gehören nicht in gk. Der Bereich Java ist seit 1.1.2027 auch dort Pflicht.
    ===================================================================== */
 const PFLICHT = [
  {key:"g", area:"grundlagen", t:"Grundlagen", k:"Tabelle, Attribut, Primär- und Fremdschlüssel",
-  a:[["begriffe","k1"],["begriffe","k3"],["begriffe","d0"],["begriffe","fk"],["begriffe","s2"],["begriffe","z"]]},
+  a:[["begriffe","k1"],["begriffe","k3"],["begriffe","d0"],["begriffe","fk"],["begriffe","s2"],["begriffe","z"]],
+  gk:[["begriffe","z"],["begriffe","d0"],["begriffe","fk"],["begriffe","s2"]]},
  {key:"s1", area:"sql", stufe:1, t:"Stufe 1: Einfache Abfragen", k:"SELECT, WHERE, ORDER BY, LIKE, NULL",
-  a:[["erkunden",0],["bau",21],["vor",10],["bau",11],["erkunden",1],["fehler",7]]},
+  a:[["erkunden",0],["bau",21],["vor",10],["bau",11],["erkunden",1],["fehler",7]],
+  gk:[["erkunden",0],["bau",11],["erkunden",1],["fehler",7]]},
  {key:"s2", area:"sql", stufe:2, t:"Stufe 2: Joins", k:"JOIN … ON, FROM a, b WHERE, LEFT JOIN",
-  a:[["erkunden",2],["bau",13],["psv",1],["fehler",4],["bau",12],["bau",4]]},
+  a:[["erkunden",2],["bau",13],["psv",1],["fehler",4],["bau",12],["bau",4]],
+  gk:[["erkunden",2],["bau",13],["bau",12],["bau",4]]},
  {key:"s3", area:"sql", stufe:3, t:"Stufe 3: Zählen und Gruppieren", k:"COUNT, SUM, MIN, MAX, GROUP BY",
-  a:[["erkunden",3],["vor",2],["bau",15],["bau",14],["fehler",12],["beurteilen",1]]},
+  a:[["erkunden",3],["vor",2],["bau",15],["bau",14],["fehler",12],["beurteilen",1]],
+  gk:[["erkunden",3],["vor",2],["bau",15],["bau",14]]},
  {key:"er", area:"entwurf", gruppen:["er","ddl"], t:"ER-Modell", k:"Diagramm lesen, Kardinalitäten, in Tabellen umsetzen",
-  a:[["entwurf:er-lesen",1],["entwurf:er-kard",0],["entwurf:er-eab",0],["entwurf:er-umsetzen",0],["entwurf:er-umsetzen",2],["entwurf:create",1]]},
+  a:[["entwurf:er-lesen",1],["entwurf:er-kard",0],["entwurf:er-eab",0],["entwurf:er-umsetzen",0],["entwurf:er-umsetzen",2],["entwurf:create",1]],
+  gk:[["entwurf:er-lesen",1],["entwurf:er-kard",0],["entwurf:er-umsetzen",0],["entwurf:er-umsetzen",2]]},
  {key:"s4", area:"sql", stufe:4, t:"Stufe 4: AVG, HAVING, Unterabfragen", k:"Gruppen filtern, Abfragen in Abfragen",
-  a:[["erkunden",4],["bau",16],["vor",7],["fehler",5],["bau",9],["beurteilen",0]]},
+  a:[["erkunden",4],["bau",16],["vor",7],["fehler",5],["bau",9],["beurteilen",0]],
+  gk:[["erkunden",4],["bau",16],["vor",7],["bau",9]]},
  {key:"nf", area:"entwurf", gruppen:["nf"], t:"Normalisierung", k:"Anomalien, 1. bis 3. Normalform, zerlegen",
-  a:[["entwurf:nf-anom",1],["entwurf:nf-zerlegen",0],["entwurf:nf-bestimmen",1],["entwurf:nf-zerlegen",1],["entwurf:nf-bestimmen",2],["entwurf:nf-zerlegen",2]]},
+  a:[["entwurf:nf-anom",1],["entwurf:nf-zerlegen",0],["entwurf:nf-bestimmen",1],["entwurf:nf-zerlegen",1],["entwurf:nf-bestimmen",2],["entwurf:nf-zerlegen",2]],
+  gk:[["entwurf:nf-anom",1],["entwurf:nf-zerlegen",0],["entwurf:nf-zerlegen",1],["entwurf:nf-bestimmen",2],["entwurf:nf-zerlegen",2]]},
  {key:"s5", area:"sql", stufe:5, t:"Gemischte Runde", k:"Aufgaben, die alle Stufen verbinden",
-  a:[["bau",20],["vor",14],["vor",15],["bau",18],["bau",19],["erlaeutern",6]]},
+  a:[["bau",20],["vor",14],["vor",15],["bau",18],["bau",19],["erlaeutern",6]],
+  gk:[["bau",20],["vor",14],["erlaeutern",6]]},
  {key:"j", area:"java", t:"SQL in Java", k:"DatabaseConnector und QueryResult",
-  a:[["java:j-ordnen",0],["java:j-vor",0],["java:j-fehler",0],["java:j-ordnen",1],["java:j-ordnen",2]]}
+  a:[["java:j-ordnen",0],["java:j-vor",0],["java:j-fehler",0],["java:j-ordnen",1],["java:j-ordnen",2]],
+  gk:[["java:j-ordnen",0],["java:j-vor",0],["java:j-fehler",0]]}
 ];
 const SQL_LISTE = {erkunden:ERKUNDEN, bau:BAU, vor:VOR, fehler:FEHLER, beurteilen:BEURTEIL, erlaeutern:ERLAEUTERN, psv:PSV};
 const areaVon = sec => sec === "begriffe" ? "grundlagen" : sec in SQL_LISTE ? "sql" : sec.split(":")[0];
@@ -5543,7 +5559,7 @@ const subVon = sec => { const [a,k] = sec.split(":"); return (a === "java" ? JAV
 const gleich = (x, sec, i) => x[0] === sec && String(x[1]) === String(i);
 
 /* Pflichtaufgaben einer Station im gewählten Kurs; Stationen ohne Pflicht fallen weg */
-const pflichtVon = S => S.a.filter(([sec]) => !(GK() && S.area === "entwurf" && subVon(sec).lk));
+const pflichtVon = S => GK() ? S.gk : S.a;
 const stationen = () => PFLICHT.filter(S => pflichtVon(S).length);
 const pflichtOrt = (sec, i) => stationen().find(S => pflichtVon(S).some(x => gleich(x, sec, i))) || null;
 const istPflicht = (sec, i) => !!pflichtOrt(sec, i);
