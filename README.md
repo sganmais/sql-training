@@ -10,10 +10,10 @@ Interaktive Übungen zu SQL für den Informatik-Leistungskurs (Q2).
 - Sie funktioniert auf dem Laptop und auf dem Tablet.
 - Grundlage ist eine kleine Datenbank einer Buchhandlung mit echten Buchtiteln.
 - Auf der Startseite bringt dich „Los geht’s“ zur ersten Aufgabe. Später führt dich „Weitermachen“ zur nächsten offenen Pflichtaufgabe.
-- In jeder Stufe gibt es fünf bis sechs **Pflichtaufgaben**. Die **Zusatzaufgaben** sind freiwillig.
+- In jeder Stufe gibt es wenige **Pflichtaufgaben** (Leistungskurs fünf bis sechs, Grundkurs drei bis fünf). Die **Zusatzaufgaben** sind freiwillig.
 - Versuche jede Aufgabe zuerst selbst. Danach hilft dir ein Tipp, und erst dann kannst du die Lösung ansehen.
 - An der Aufgabennummer siehst du, wie du gelöst hast: **✓** selbst, **H** mit Hilfe, **L** mit Lösung. Mit „Noch einmal ohne Hilfe“ kannst du später ein ✓ daraus machen.
-- Ab Stufe 4 schreibst du deine Abfragen selbst. Bausteine kannst du als Hilfe zuschalten.
+- Ab Stufe 4 schreibst du deine Abfragen im Leistungskurs selbst. Bausteine kannst du als Hilfe zuschalten. Im Grundkurs beginnst du mit Bausteinen und versuchst es danach ohne.
 
 ## Die Bereiche
 
